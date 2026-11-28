@@ -1,115 +1,39 @@
 /* ==========================================================================
-   Docqly.com — Shared Enterprise Client-Side PDF Pre-Flight, Compression &
-   Flattening Engine (Powers T1 IRCC, T2 NVC CEAC, T3 USCIS, T4 Flatten)
-   100% Browser RAM Processing | Zero Server Uploads | Works in Airplane Mode
+   Docqly.com — Simple, Calm Client-Side PDF Engine (v5.0)
+   100% On-Device Processing • Progressive Disclosure • On-Demand Preview
    ========================================================================== */
 (function () {
   'use strict';
 
+  var PDFLIB_URL = 'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+  var PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
   var PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   var MAX_CANVAS_SIDE = 2200;
 
-  var PRESET_DEFS = {
-    // T1: Canada IRCC
-    'ircc-4mb': {
-      portalLabel: 'IRCC Secure / PR / Citizenship (4 MB Limit)',
-      portalHardBytes: 4000000,
-      targetBytes: 3850000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    'ircc-2mb': {
-      portalLabel: 'IRCC Web Form / Strict (2 MB Limit)',
-      portalHardBytes: 2000000,
-      targetBytes: 1900000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    'ircc-5mb': {
-      portalLabel: 'IRCC Portal New (5 MB Limit)',
-      portalHardBytes: 5000000,
-      targetBytes: 4800000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    // T2: NVC / CEAC
-    'ceac-2mb': {
-      portalLabel: 'NVC / CEAC Standard (2 MB Limit + Image Fix)',
-      portalHardBytes: 2000000,
-      targetBytes: 1900000,
-      mode: 'compress',
-      forceRebuild: true
-    },
-    'ceac-1mb': {
-      portalLabel: 'NVC / CEAC Ultra-Safe (1 MB Target)',
-      portalHardBytes: 1000000,
-      targetBytes: 940000,
-      mode: 'compress',
-      forceRebuild: true
-    },
-    'ceac-500kb': {
-      portalLabel: 'NVC Single-Page Compact (500 KB Target)',
-      portalHardBytes: 500000,
-      targetBytes: 470000,
-      mode: 'compress',
-      forceRebuild: true
-    },
-    // T3: USCIS Online Filing
-    'uscis-6mb': {
-      portalLabel: 'USCIS Form I-765 / OPT (6 MB Limit)',
-      portalHardBytes: 6000000,
-      targetBytes: 5750000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    'uscis-12mb': {
-      portalLabel: 'USCIS Online Filing Max (12 MB Limit)',
-      portalHardBytes: 12000000,
-      targetBytes: 11500000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    'uscis-4mb': {
-      portalLabel: 'USCIS Compact Packet (4 MB Target)',
-      portalHardBytes: 4000000,
-      targetBytes: 3850000,
-      mode: 'compress',
-      forceRebuild: false
-    },
-    // T4: Offline Fillable PDF Flattener
-    'flatten-150': {
-      portalLabel: 'Standard Flatten (150 DPI Crisp Text)',
-      portalHardBytes: 12000000,
-      targetBytes: 12000000,
-      mode: 'flatten',
-      fixedScale: 2.08, // ~150 DPI
-      fixedQuality: 0.86,
-      forceRebuild: true
-    },
-    'flatten-200': {
-      portalLabel: 'High-Clarity Flatten (200 DPI Archival)',
-      portalHardBytes: 20000000,
-      targetBytes: 20000000,
-      mode: 'flatten',
-      fixedScale: 2.75, // ~198 DPI (clamped by MAX_CANVAS_SIDE on mobile)
-      fixedQuality: 0.88,
-      forceRebuild: true
-    },
-    'flatten-4mb': {
-      portalLabel: 'Flatten + Compress Under 4 MB (IRCC)',
-      portalHardBytes: 4000000,
-      targetBytes: 3850000,
-      mode: 'compress',
-      forceRebuild: true
-    },
-    'flatten-2mb': {
-      portalLabel: 'Flatten + Compress Under 2 MB (CEAC)',
-      portalHardBytes: 2000000,
-      targetBytes: 1900000,
-      mode: 'compress',
-      forceRebuild: true
-    }
+  var TOOL_DEFAULTS = {
+    ircc: { preset: 'ircc-4mb', cta: 'Compress PDF Now', stickyCta: 'Compress Now', shortTarget: 'Safe under 4 MB' },
+    ceac: { preset: 'ceac-2mb', cta: 'Fix PDF Now', stickyCta: 'Fix Now', shortTarget: 'Safe under 2 MB' },
+    uscis: { preset: 'uscis-6mb', cta: 'Prepare PDF Now', stickyCta: 'Prepare Now', shortTarget: 'Safe under 6 MB' },
+    flatten: { preset: 'flatten-150', cta: 'Flatten PDF Now', stickyCta: 'Flatten Now', shortTarget: 'Locked Static PDF' }
   };
+
+  var PRESET_DEFS = {
+    'ircc-4mb': { label: 'Safe under 4 MB', portalHardBytes: 4000000, targetBytes: 3850000, mode: 'compress', forceRebuild: false },
+    'ircc-2mb': { label: 'Safe under 2 MB', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: false },
+    'ircc-5mb': { label: 'Safe under 5 MB', portalHardBytes: 5000000, targetBytes: 4800000, mode: 'compress', forceRebuild: false },
+    'ceac-2mb': { label: 'Safe under 2 MB + Image Fix', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: true },
+    'ceac-1mb': { label: 'Safe under 1 MB + Image Fix', portalHardBytes: 1000000, targetBytes: 940000, mode: 'compress', forceRebuild: true },
+    'ceac-500kb': { label: 'Under 500 KB (Single Page)', portalHardBytes: 500000, targetBytes: 470000, mode: 'compress', forceRebuild: true },
+    'uscis-6mb': { label: 'Safe under 6 MB (OPT)', portalHardBytes: 6000000, targetBytes: 5750000, mode: 'compress', forceRebuild: false },
+    'uscis-12mb': { label: 'Safe under 12 MB', portalHardBytes: 12000000, targetBytes: 11500000, mode: 'compress', forceRebuild: false },
+    'uscis-4mb': { label: 'Safe under 4 MB', portalHardBytes: 4000000, targetBytes: 3850000, mode: 'compress', forceRebuild: false },
+    'flatten-150': { label: 'Standard Quality (150 DPI)', portalHardBytes: 12000000, targetBytes: 12000000, mode: 'flatten', fixedScale: 2.08, fixedQuality: 0.86, forceRebuild: true },
+    'flatten-200': { label: 'High Quality (200 DPI)', portalHardBytes: 20000000, targetBytes: 20000000, mode: 'flatten', fixedScale: 2.75, fixedQuality: 0.88, forceRebuild: true },
+    'flatten-4mb': { label: 'Flatten under 4 MB', portalHardBytes: 4000000, targetBytes: 3850000, mode: 'compress', forceRebuild: true },
+    'flatten-2mb': { label: 'Flatten under 2 MB', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: true }
+  };
+
+  var libsPromise = null;
 
   var state = {
     toolId: 'ircc',
@@ -131,10 +55,11 @@
     previewRenderTask: null,
     previewPageNum: 1,
     previewZoom2x: false,
-    previewBaseCssWidth: 520,
+    previewBaseCssWidth: 500,
+    previewLoaded: false,
     isProcessing: false,
     cancelRequested: false,
-    totalLocalBytesProcessed: 0
+    totalLocalBytes: 0
   };
 
   function $(id) {
@@ -143,18 +68,66 @@
 
   function formatBytes(bytes) {
     if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1000000) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / 1000000).toFixed(2) + ' MB';
+    if (bytes < 1000000) return (bytes / 1024).toFixed(0) + ' KB';
+    return (bytes / 1000000).toFixed(1) + ' MB';
   }
 
-  function formatMiB(bytes) {
-    return (bytes / (1024 * 1024)).toFixed(2) + ' MiB';
+  function formatBytesExact(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1000000) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1000000).toFixed(2) + ' MB';
   }
 
   function yieldToUi() {
     return new Promise(function (resolve) {
       setTimeout(resolve, 0);
     });
+  }
+
+  function loadExternalScript(src) {
+    return new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing && existing.getAttribute('data-loaded') === '1') {
+        resolve();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () {
+        s.setAttribute('data-loaded', '1');
+        resolve();
+      };
+      s.onerror = function () {
+        reject(new Error('Could not load PDF engine script. Please check your connection once to cache it.'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensurePdfLibsLoaded() {
+    if (window.PDFLib && window.pdfjsLib) {
+      configurePdfJsWorker();
+      return Promise.resolve();
+    }
+    if (!libsPromise) {
+      libsPromise = Promise.all([
+        window.PDFLib ? Promise.resolve() : loadExternalScript(PDFLIB_URL),
+        window.pdfjsLib ? Promise.resolve() : loadExternalScript(PDFJS_URL)
+      ]).then(function () {
+        configurePdfJsWorker();
+      }).catch(function (err) {
+        libsPromise = null;
+        throw err;
+      });
+    }
+    return libsPromise;
+  }
+
+  function configurePdfJsWorker() {
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+    }
   }
 
   function sanitizeFilename(originalName) {
@@ -168,10 +141,8 @@
       .replace(/_+/g, '_')
       .replace(/^[_.\s-]+|[_.\s-]+$/g, '');
 
-    if (!cleaned) cleaned = 'document_portal_ready';
-    if (cleaned.length > 82) {
-      cleaned = cleaned.slice(0, 82).replace(/[_.\s-]+$/, '');
-    }
+    if (!cleaned) cleaned = 'document_ready';
+    if (cleaned.length > 80) cleaned = cleaned.slice(0, 80).replace(/[_.\s-]+$/, '');
     var suffix = state.toolId === 'flatten' ? '_flattened.pdf' : '_docqly.pdf';
     return cleaned + suffix;
   }
@@ -201,25 +172,15 @@
     return false;
   }
 
-  function configurePdfJsWorker() {
-    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-    }
-  }
-
-  function updateLocalProofCounter(addedBytes) {
-    state.totalLocalBytesProcessed += addedBytes;
-    var el = $('dq-proof-bytes-local');
-    if (el) {
-      el.textContent = formatBytes(state.totalLocalBytesProcessed) + ' in RAM';
-    }
+  function disposeCanvas(canvas) {
+    if (!canvas) return;
+    canvas.width = 0;
+    canvas.height = 0;
   }
 
   function revokeOutputResources() {
     if (state.previewRenderTask) {
-      try {
-        state.previewRenderTask.cancel();
-      } catch (e) {}
+      try { state.previewRenderTask.cancel(); } catch (e) {}
       state.previewRenderTask = null;
     }
     if (state.outputBlobUrl) {
@@ -227,11 +188,10 @@
       state.outputBlobUrl = null;
     }
     if (state.previewPdfDoc) {
-      try {
-        state.previewPdfDoc.destroy();
-      } catch (e) {}
+      try { state.previewPdfDoc.destroy(); } catch (e) {}
       state.previewPdfDoc = null;
     }
+    state.previewLoaded = false;
   }
 
   function showError(msg) {
@@ -246,19 +206,17 @@
     }
   }
 
-  function updateProgress(percent, label, detail) {
+  function updateProgress(percent, label) {
     var box = $('dq-progress-box');
     var fill = $('dq-progress-fill');
     var pct = $('dq-progress-pct');
     var txt = $('dq-progress-label');
-    var sub = $('dq-progress-sub');
     if (!box) return;
     box.classList.add('is-visible');
     var clamped = Math.max(0, Math.min(100, Math.round(percent)));
     fill.style.width = clamped + '%';
-    pct.textContent = clamped + '%';
-    if (label) txt.textContent = label;
-    if (detail !== undefined) sub.textContent = detail;
+    if (pct) pct.textContent = clamped + '%';
+    if (txt && label) txt.textContent = label;
   }
 
   function hideProgress() {
@@ -266,9 +224,6 @@
     if (box) box.classList.remove('is-visible');
   }
 
-  // =========================================================================
-  // Mobile Sticky Bottom Action Bar Sync
-  // =========================================================================
   function syncStickyBar() {
     var bar = $('dq-sticky-bar');
     if (!bar) return;
@@ -288,8 +243,8 @@
     document.body.classList.add('dq-has-sticky-bar');
 
     if (state.outputBlobUrl && state.outputBytes) {
-      statusEl.textContent = 'Ready to Download';
-      sizeEl.textContent = formatBytes(state.outputBytes.length) + ' (' + formatMiB(state.outputBytes.length) + ')';
+      statusEl.textContent = 'Ready to save';
+      sizeEl.textContent = formatBytesExact(state.outputBytes.length);
       actionBtn.style.display = 'none';
       dlLink.style.display = 'inline-flex';
       dlLink.href = state.outputBlobUrl;
@@ -297,16 +252,21 @@
     } else {
       dlLink.style.display = 'none';
       actionBtn.style.display = 'inline-flex';
-      statusEl.textContent = state.isProcessing ? 'Processing Locally...' : 'Loaded Locally';
+      var toolDef = TOOL_DEFAULTS[state.toolId] || TOOL_DEFAULTS.ircc;
+      actionBtn.textContent = toolDef.stickyCta;
+      statusEl.textContent = state.isProcessing ? 'Working on your device...' : state.preset.label;
       sizeEl.textContent = formatBytes(state.file.size) + (state.pageCount ? ' • ' + state.pageCount + 'p' : '');
       var mainBtn = $('dq-compress-btn');
       actionBtn.disabled = mainBtn ? mainBtn.disabled : true;
     }
   }
 
-  function updateCompressButtonState() {
+  function updatePrimaryButtonState() {
     var btn = $('dq-compress-btn');
     if (!btn) return;
+    var toolDef = TOOL_DEFAULTS[state.toolId] || TOOL_DEFAULTS.ircc;
+    btn.textContent = state.isProcessing ? 'Working...' : toolDef.cta;
+
     if (!state.file || state.isProcessing || state.isEncrypted) {
       btn.disabled = true;
       syncStickyBar();
@@ -323,250 +283,143 @@
   }
 
   // =========================================================================
-  // 6-Point Pre-Flight Compliance Inspector (Portal-Aware)
+  // Plain-English Summary + Detailed File Check (Inside Advanced Settings)
   // =========================================================================
-  function renderPreflightChecks() {
-    var list = $('dq-preflight-list');
-    var summaryBadge = $('dq-preflight-badge');
-    if (!list || !state.file) return;
+  function renderFileStatus() {
+    if (!state.file) return;
 
-    var checks = [];
-    var failCount = 0;
-    var warnCount = 0;
-    var sizeBytes = state.file.size;
-    var hard = state.preset.portalHardBytes;
-    var target = state.preset.targetBytes;
-
-    // 1. File Size / Portal Limit Check
-    if (state.preset.mode === 'flatten') {
-      checks.push({
-        status: 'info',
-        label: 'FLATTEN',
-        title: '1. Static Flatten Mode (' + state.preset.portalLabel + ')',
-        detail: 'Input size: ' + formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + '). Every page will be locked into clean non-editable visual pages.'
-      });
-    } else if (sizeBytes <= target) {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '1. File Size vs Portal Ceiling (' + state.preset.portalLabel + ')',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') is safely under the ' + formatBytes(hard) + ' ceiling.'
-      });
-    } else if (sizeBytes <= hard) {
-      warnCount++;
-      checks.push({
-        status: 'warn',
-        label: 'WARN',
-        title: '1. File Size Very Close to Portal Ceiling',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') sits near the ' + formatBytes(hard) + ' cap. Calibrating to ' + formatBytes(target) + ' prevents MiB/MB rounding errors.'
-      });
-    } else {
-      failCount++;
-      checks.push({
-        status: 'fail',
-        label: 'OVER',
-        title: '1. File Size Exceeds Portal Limit',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') exceeds ' + formatBytes(hard) + ' by ' + formatBytes(sizeBytes - hard) + '. Target: ' + formatBytes(target) + '.'
-      });
+    // 1. Clean 1-line File Summary: "passport.pdf • 5.1 MB → Safe under 4 MB"
+    var nameEl = $('dq-file-name');
+    var statsEl = $('dq-file-stats');
+    if (nameEl) nameEl.textContent = state.file.name;
+    if (statsEl) {
+      statsEl.textContent = formatBytes(state.file.size) +
+        (state.pageCount ? ' (' + state.pageCount + ' page' + (state.pageCount === 1 ? '' : 's') + ')' : '') +
+        ' → ' + state.preset.label;
     }
 
-    // 2. Adobe XFA Dynamic Form Detection
+    // 2. Critical Alerts (Shown in Normal View ONLY if Encrypted or XFA)
     var xfaAlert = $('dq-xfa-alert');
-    if (state.isXfa) {
-      failCount++;
-      checks.push({
-        status: 'fail',
-        label: 'XFA',
-        title: '2. Adobe XFA Dynamic Form Detected (IMM Protection)',
-        detail: 'Official dynamic XFA forms (such as IRCC IMM5257/IMM1295/IMM5645) embed interactive XML and 2D validation barcodes. Review the red warning above before proceeding.'
-      });
-      if (xfaAlert) xfaAlert.classList.add('is-visible');
-    } else {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '2. Adobe XFA Dynamic Form Check',
-        detail: 'No dynamic Adobe XFA XML layer detected. Safe to compress and flatten.'
-      });
-      if (xfaAlert) xfaAlert.classList.remove('is-visible');
-    }
+    var lockAlert = $('dq-lock-alert');
+    var readyLine = $('dq-ready-status');
 
-    // 3. Encryption / Password Lock Check
-    if (state.isEncrypted) {
-      failCount++;
-      checks.push({
-        status: 'fail',
-        label: 'LOCKED',
-        title: '3. Encryption / Password Protection',
-        detail: 'This PDF is encrypted or password-locked. Government portals strictly reject encrypted PDFs. Print to PDF without a password in Chrome/Edge, then re-select.'
-      });
-    } else {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '3. Encryption / Password Protection',
-        detail: 'Unencrypted standard PDF — satisfies strict portal non-encryption rules.'
-      });
-    }
+    if (xfaAlert) xfaAlert.classList.toggle('is-visible', state.isXfa);
+    if (lockAlert) lockAlert.classList.toggle('is-visible', state.isEncrypted);
 
-    // 4. Fillable AcroForm Fields & Image Layer Compatibility Check
-    if (state.isEncrypted) {
-      checks.push({
-        status: 'info',
-        label: 'SKIP',
-        title: '4. Fillable Form Fields & Image Encoding',
-        detail: 'Unlock the PDF first to inspect AcroForm fields.'
-      });
-    } else if (state.formFieldCount > 0) {
-      warnCount++;
-      var ceacNote = state.toolId === 'ceac'
-        ? ' Unflattened Form I-864 fields frequently trigger NVC CEAC "Invalid Image Detected" rejections — our engine flattens & re-encodes them cleanly.'
-        : ' Interactive form layers can render blank in portal viewers — our engine locks them into static visual pages.';
-      checks.push({
-        status: 'warn',
-        label: 'FLATTEN',
-        title: '4. Fillable Form Fields Detected (' + state.formFieldCount + ' field' + (state.formFieldCount === 1 ? '' : 's') + ')',
-        detail: ceacNote.trim()
-      });
-    } else if (state.toolId === 'ceac') {
-      checks.push({
-        status: 'info',
-        label: 'CEAC FIX',
-        title: '4. CEAC Image & Layer Re-Encoding Ready',
-        detail: 'Every page will be cleanly rebuilt as standard sRGB baseline JPEG inside a fresh PDF to eliminate "Invalid Image Detected" errors.'
-      });
-    } else {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '4. Fillable Form Fields & Annotations',
-        detail: 'No interactive AcroForm fields detected' + (state.annotationCount > 0 ? ' (' + state.annotationCount + ' annotation(s) will be flattened).' : '.')
-      });
-    }
-
-    // 5. Filename Compliance & Sanitizer Check (Strict USCIS / ASCII Rule)
-    if (state.filenameClean) {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '5. Portal-Safe Filename Check (ASCII Rule)',
-        detail: '"' + state.file.name + '" uses allowed English letters, numbers, spaces, and safe punctuation.'
-      });
-    } else {
-      if (state.toolId === 'uscis') failCount++; else warnCount++;
-      checks.push({
-        status: state.toolId === 'uscis' ? 'fail' : 'warn',
-        label: 'SANITIZE',
-        title: '5. Restricted Characters in Filename',
-        detail: 'Portals like USCIS reject characters outside [A-Za-z0-9 ._-()]. Auto-sanitized output name ready: ' + state.sanitizedFilename
-      });
-    }
-
-    // 6. Page Count & Mobile RAM Safety Check
-    if (state.isEncrypted) {
-      checks.push({
-        status: 'info',
-        label: 'SKIP',
-        title: '6. Page Count & Mobile RAM Guard',
-        detail: 'Unlock the PDF first to count pages.'
-      });
-    } else if (state.pageCount > 45 || state.file.size > 35000000) {
-      checks.push({
-        status: 'info',
-        label: 'SAFE',
-        title: '6. Page Count & Mobile RAM Guard (' + state.pageCount + ' pages)',
-        detail: 'Large scan detected. Mobile-Safe Sampling calibrates on 4 sample pages and frees canvas memory after every page.'
-      });
-    } else {
-      checks.push({
-        status: 'pass',
-        label: 'PASS',
-        title: '6. Page Count & Mobile RAM Guard (' + state.pageCount + ' page' + (state.pageCount === 1 ? '' : 's') + ')',
-        detail: 'Mobile-Safe Sampling engine ready with automatic per-page RAM cleanup.'
-      });
-    }
-
-    list.textContent = '';
-    checks.forEach(function (chk) {
-      var li = document.createElement('li');
-      li.className = 'dq-check-item';
-
-      var pill = document.createElement('span');
-      pill.className = 'dq-check-pill dq-check-' + chk.status;
-      pill.textContent = chk.label;
-
-      var body = document.createElement('div');
-      var titleEl = document.createElement('div');
-      titleEl.className = 'dq-check-title';
-      titleEl.textContent = chk.title;
-
-      var detailEl = document.createElement('div');
-      detailEl.className = 'dq-check-detail';
-      detailEl.textContent = chk.detail;
-
-      body.appendChild(titleEl);
-      body.appendChild(detailEl);
-      li.appendChild(pill);
-      li.appendChild(body);
-      list.appendChild(li);
-    });
-
-    if (summaryBadge) {
-      if (failCount > 0) {
-        summaryBadge.className = 'dq-preflight-badge dq-badge-fail';
-        summaryBadge.textContent = failCount + ' Issue' + (failCount > 1 ? 's' : '') + ' to Fix';
-      } else if (warnCount > 0) {
-        summaryBadge.className = 'dq-preflight-badge dq-badge-warn';
-        summaryBadge.textContent = warnCount + ' Warning' + (warnCount > 1 ? 's' : '');
+    if (readyLine) {
+      if (state.isEncrypted || state.isXfa) {
+        readyLine.style.display = 'none';
       } else {
-        summaryBadge.className = 'dq-preflight-badge dq-badge-pass';
-        summaryBadge.textContent = 'All 6 Checks Ready';
+        readyLine.style.display = 'inline-flex';
+        if (!state.filenameClean) {
+          readyLine.textContent = '✓ Ready to optimize • Filename will be cleaned';
+        } else if (state.formFieldCount > 0) {
+          readyLine.textContent = '✓ Ready to optimize • Fillable form fields will be locked';
+        } else {
+          readyLine.textContent = '✓ Ready to optimize';
+        }
       }
     }
 
-    updateCompressButtonState();
+    // 3. Detailed 6-Point File Check inside collapsed "Advanced Settings"
+    var list = $('dq-preflight-list');
+    if (list) {
+      var checks = [];
+      var sizeBytes = state.file.size;
+      var hard = state.preset.portalHardBytes;
+
+      if (state.preset.mode === 'flatten') {
+        checks.push({ status: 'info', label: 'FLATTEN', title: 'File Size', detail: formatBytesExact(sizeBytes) + ' — pages will be locked as static pages.' });
+      } else if (sizeBytes <= state.preset.targetBytes) {
+        checks.push({ status: 'pass', label: 'OK', title: 'File Size', detail: formatBytesExact(sizeBytes) + ' is already under ' + formatBytes(hard) + '.' });
+      } else {
+        checks.push({ status: 'warn', label: 'SHRINK', title: 'File Size', detail: formatBytesExact(sizeBytes) + ' is over ' + formatBytes(hard) + ' — will be reduced safely.' });
+      }
+
+      checks.push(state.isXfa
+        ? { status: 'fail', label: 'XFA', title: 'Official IRCC Form Check', detail: 'Special interactive form detected (such as IMM 5257). See warning above.' }
+        : { status: 'pass', label: 'OK', title: 'Official IRCC Form Check', detail: 'Standard PDF — safe to process.' });
+
+      checks.push(state.isEncrypted
+        ? { status: 'fail', label: 'LOCKED', title: 'Password Lock', detail: 'Password-protected PDF. Unlock by printing to PDF in Chrome, then select again.' }
+        : { status: 'pass', label: 'OK', title: 'Password Lock', detail: 'Unlocked PDF — accepted by portals.' });
+
+      checks.push(state.formFieldCount > 0
+        ? { status: 'warn', label: 'LOCK', title: 'Fillable Form Fields', detail: state.formFieldCount + ' editable field(s) found — will be locked so answers stay visible.' }
+        : { status: 'pass', label: 'OK', title: 'Fillable Form Fields', detail: 'No editable form fields found.' });
+
+      checks.push(state.filenameClean
+        ? { status: 'pass', label: 'OK', title: 'Filename Check', detail: 'Clean filename accepted by immigration portals.' }
+        : { status: 'warn', label: 'CLEAN', title: 'Filename Check', detail: 'Special symbols found — will save as: ' + state.sanitizedFilename });
+
+      checks.push({ status: 'pass', label: 'OK', title: 'Pages & Speed', detail: (state.pageCount || '?') + ' page(s) — mobile-safe processing ready.' });
+
+      list.textContent = '';
+      checks.forEach(function (chk) {
+        var li = document.createElement('li');
+        li.className = 'dq-check-item';
+        var pill = document.createElement('span');
+        pill.className = 'dq-check-pill dq-check-' + chk.status;
+        pill.textContent = chk.label;
+        var body = document.createElement('div');
+        var t = document.createElement('div');
+        t.className = 'dq-check-title';
+        t.textContent = chk.title;
+        var d = document.createElement('div');
+        d.className = 'dq-check-detail';
+        d.textContent = chk.detail;
+        body.appendChild(t);
+        body.appendChild(d);
+        li.appendChild(pill);
+        li.appendChild(body);
+        list.appendChild(li);
+      });
+    }
+
+    var localBytesEl = $('dq-proof-bytes-local');
+    if (localBytesEl) localBytesEl.textContent = formatBytesExact(state.totalLocalBytes) + ' on your device';
+
+    updatePrimaryButtonState();
   }
 
   async function inspectFile(file) {
     showError('');
     revokeOutputResources();
     state.outputBytes = null;
-    $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
     hideProgress();
 
     if (!file) return;
     if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-      showError('Please select a valid PDF file (.pdf).');
+      showError('Please choose a PDF file (.pdf).');
       return;
     }
 
-    if (!window.PDFLib || !window.pdfjsLib) {
-      showError('PDF libraries are still loading. Please wait a second and try again.');
+    try {
+      await ensurePdfLibsLoaded();
+    } catch (libErr) {
+      showError(libErr.message);
       return;
     }
-
-    configurePdfJsWorker();
 
     var arrayBuffer;
     try {
       arrayBuffer = await file.arrayBuffer();
     } catch (err) {
-      showError('Could not read the selected file from your device.');
+      showError('Could not read that file from your device.');
       return;
     }
 
     var bytes = new Uint8Array(arrayBuffer);
     var headerStr = '';
-    for (var i = 0; i < Math.min(bytes.length, 1024); i++) {
-      headerStr += String.fromCharCode(bytes[i]);
-    }
+    for (var i = 0; i < Math.min(bytes.length, 1024); i++) headerStr += String.fromCharCode(bytes[i]);
     if (headerStr.indexOf('%PDF-') === -1) {
-      showError('The selected file does not appear to be a valid PDF document.');
+      showError('That file is not a valid PDF document.');
       return;
     }
 
-    updateLocalProofCounter(bytes.length);
-
+    state.totalLocalBytes += bytes.length;
     state.file = file;
     state.inputBytes = bytes;
     state.pageCount = 0;
@@ -588,17 +441,14 @@
         ignoreEncryption: false,
         updateMetadata: false
       });
-
       state.pageCount = pdfDoc.getPageCount();
 
       try {
         var acroFormRef = pdfDoc.catalog.get(window.PDFLib.PDFName.of('AcroForm'));
         if (acroFormRef) {
           var acroFormDict = pdfDoc.context.lookup(acroFormRef);
-          if (acroFormDict && typeof acroFormDict.has === 'function') {
-            if (acroFormDict.has(window.PDFLib.PDFName.of('XFA'))) {
-              state.isXfa = true;
-            }
+          if (acroFormDict && typeof acroFormDict.has === 'function' && acroFormDict.has(window.PDFLib.PDFName.of('XFA'))) {
+            state.isXfa = true;
           }
         }
       } catch (e) {}
@@ -606,25 +456,9 @@
       if (rawHasXfa) state.isXfa = true;
 
       try {
-        var form = pdfDoc.getForm();
-        state.formFieldCount = form.getFields().length;
+        state.formFieldCount = pdfDoc.getForm().getFields().length;
       } catch (e) {
         state.formFieldCount = 0;
-      }
-
-      try {
-        var pages = pdfDoc.getPages();
-        var annots = 0;
-        for (var p = 0; p < Math.min(pages.length, 30); p++) {
-          var aRef = pages[p].node.get(window.PDFLib.PDFName.of('Annots'));
-          if (aRef) {
-            var aObj = pdfDoc.context.lookup(aRef);
-            if (aObj && typeof aObj.size === 'function') annots += aObj.size();
-          }
-        }
-        state.annotationCount = annots;
-      } catch (e) {
-        state.annotationCount = 0;
       }
     } catch (loadErr) {
       var errMsg = String(loadErr && loadErr.message ? loadErr.message : loadErr).toLowerCase();
@@ -633,8 +467,7 @@
         state.isXfa = rawHasXfa;
       } else {
         try {
-          var fallbackTask = window.pdfjsLib.getDocument({ data: bytes.slice(0) });
-          var fallbackDoc = await fallbackTask.promise;
+          var fallbackDoc = await window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
           state.pageCount = fallbackDoc.numPages;
           state.isXfa = rawHasXfa;
           fallbackDoc.destroy();
@@ -643,27 +476,21 @@
           if (jsMsg.indexOf('password') !== -1) {
             state.isEncrypted = true;
           } else {
-            showError('Could not parse this PDF. The file may be corrupted or non-standard.');
+            showError('Could not open this PDF. It may be damaged.');
             return;
           }
         }
       }
     }
 
-    $('dq-file-name').textContent = file.name;
-    $('dq-file-stats').textContent =
-      formatBytes(file.size) + ' (' + formatMiB(file.size) + ')' +
-      (state.pageCount ? ' • ' + state.pageCount + ' page' + (state.pageCount === 1 ? '' : 's') : '');
-
     $('dq-workspace').classList.add('is-visible');
-    renderPreflightChecks();
-    $('dq-workspace').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    renderFileStatus();
   }
 
   // =========================================================================
-  // In-Browser "Try With Sample PDF" Generator (Zero Upload, Works Offline!)
+  // Demo File Generator (100% On-Device)
   // =========================================================================
-  function createScannedPagePngBytes(pageIndex, totalPages, docTitle, metaLines, heavyScan) {
+  function createDemoPagePng(pageIndex, totalPages, title, lines, heavyScan) {
     return new Promise(function (resolve, reject) {
       var w = heavyScan ? 860 : 612;
       var h = heavyScan ? 1110 : 792;
@@ -673,7 +500,6 @@
       var ctx = canvas.getContext('2d', { alpha: false });
 
       if (heavyScan) {
-        // Fill with realistic subtle paper grain noise so PNG simulates a 300 DPI color scan (>1.5 MB/page)
         var img = ctx.createImageData(w, h);
         var data = img.data;
         var seed = (pageIndex + 1) * 2654435761;
@@ -691,127 +517,108 @@
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Draw crisp realistic document layout for 2x Zoom verification
       var pad = Math.round(w * 0.08);
       ctx.fillStyle = '#1D4ED8';
       ctx.fillRect(pad, pad, w - pad * 2, Math.round(h * 0.075));
-
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold ' + Math.round(w * 0.032) + 'px sans-serif';
-      ctx.fillText(docTitle, pad + 18, pad + Math.round(h * 0.048));
+      ctx.fillText(title, pad + 18, pad + Math.round(h * 0.048));
 
       ctx.fillStyle = '#0F172A';
       ctx.font = 'bold ' + Math.round(w * 0.025) + 'px sans-serif';
-      ctx.fillText('DEMO SAMPLE ONLY — GENERATED LOCALLY IN YOUR BROWSER', pad, pad + Math.round(h * 0.125));
+      ctx.fillText('DEMO DOCUMENT — CREATED ON YOUR DEVICE', pad, pad + Math.round(h * 0.125));
 
       ctx.fillStyle = '#334155';
       ctx.font = Math.round(w * 0.021) + 'px monospace';
       var y = pad + Math.round(h * 0.18);
-      metaLines.forEach(function (line) {
+      lines.forEach(function (line) {
         ctx.fillText(line, pad, y);
         y += Math.round(h * 0.042);
       });
 
-      // Simulated Verification Stamp Box
-      ctx.strokeStyle = '#0F766E';
+      ctx.strokeStyle = '#047857';
       ctx.lineWidth = 3;
       ctx.strokeRect(pad, y + 16, w - pad * 2, Math.round(h * 0.14));
-      ctx.fillStyle = '#0F766E';
+      ctx.fillStyle = '#047857';
       ctx.font = 'bold ' + Math.round(w * 0.024) + 'px sans-serif';
-      ctx.fillText('2X ZOOM LEGIBILITY CHECK TARGET', pad + 18, y + 54);
+      ctx.fillText('ZOOM PREVIEW CHECK AREA', pad + 18, y + 54);
       ctx.fillStyle = '#0F172A';
       ctx.font = Math.round(w * 0.02) + 'px monospace';
       ctx.fillText('ID: DOCQLY-2026-00' + (pageIndex + 1) + '  |  DOB: 1994-08-19  |  REF: 8849201', pad + 18, y + 92);
 
-      // Footer
       ctx.fillStyle = '#64748B';
       ctx.font = Math.round(w * 0.018) + 'px sans-serif';
-      ctx.fillText('Page ' + (pageIndex + 1) + ' of ' + totalPages + ' • Zero-Upload Sample Document • docqly.com', pad, h - pad);
+      ctx.fillText('Page ' + (pageIndex + 1) + ' of ' + totalPages + ' • Demo PDF • docqly.com', pad, h - pad);
 
       canvas.toBlob(function (blob) {
         disposeCanvas(canvas);
-        if (!blob) {
-          reject(new Error('Sample PNG failed'));
-          return;
-        }
-        blob.arrayBuffer().then(function (buf) {
-          resolve(new Uint8Array(buf));
-        }).catch(reject);
+        if (!blob) { reject(new Error('Demo creation failed')); return; }
+        blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }).catch(reject);
       }, 'image/png');
     });
   }
 
-  async function loadSamplePdf() {
-    if (!window.PDFLib || !window.pdfjsLib) {
-      showError('PDF libraries are still loading. Please wait a moment and try again.');
-      return;
-    }
-
+  async function loadDemoPdf() {
     var sampleBtn = $('dq-sample-btn');
     if (sampleBtn) {
       sampleBtn.disabled = true;
-      sampleBtn.textContent = 'Generating Local Sample PDF...';
+      sampleBtn.textContent = 'Creating Demo File...';
     }
     showError('');
 
     try {
+      await ensurePdfLibsLoaded();
       var doc = await window.PDFLib.PDFDocument.create();
       var tool = state.toolId;
-      var filename = 'Sample_IRCC_Passport & Bank #1 (é).pdf';
+      var filename = 'Demo_IRCC_Passport & Bank #1.pdf';
       var pagesNeeded = 3;
       var heavyScan = true;
       var addFormFields = false;
-      var title = 'SAMPLE IRCC SUPPORTING SCAN (DEMO)';
+      var title = 'DEMO IRCC DOCUMENT SCAN';
       var lines = [
-        'DOCUMENT TYPE : Passport Biographic & Bank Statement Demo',
-        'PORTAL LIMIT  : Canada IRCC 4 MB Secure / PR Ceiling',
-        'PASSPORT NO   : P04928174 (Verify sharpness at 2x Zoom)',
-        'ISSUE DATE    : 14 MAR 2024   |   EXPIRY: 13 MAR 2034',
-        'NOTES         : Generated 100% locally with 0 bytes uploaded.'
+        'DOCUMENT : Passport & Bank Statement Demo',
+        'LIMIT    : Canada IRCC Safe Under 4 MB',
+        'ID NO    : P04928174 (Check at 2x Zoom)',
+        'DATE     : 14 MAR 2024 | EXP: 13 MAR 2034'
       ];
 
       if (tool === 'ceac') {
-        filename = 'Sample_I-864_Affidavit & Tax #1.pdf';
+        filename = 'Demo_I-864_Sponsor & Tax.pdf';
         pagesNeeded = 2;
-        heavyScan = true;
         addFormFields = true;
-        title = 'SAMPLE NVC / CEAC FORM I-864 PACKET (DEMO)';
+        title = 'DEMO NVC FORM I-864 PACKET';
         lines = [
-          'DOCUMENT TYPE : Affidavit of Support (Form I-864 Demo)',
-          'PORTAL LIMIT  : NVC / CEAC 2 MB Strict Cap + Clean Image',
-          'CASE NUMBER   : NVC2026849102 (Check sharpness at 2x Zoom)',
-          'ERROR TARGET  : Eliminates "Invalid Image Detected" uploads',
-          'NOTES         : Contains interactive form fields to flatten.'
+          'DOCUMENT : Form I-864 Affidavit Demo',
+          'LIMIT    : NVC / CEAC Safe Under 2 MB',
+          'CASE NO  : NVC2026849102',
+          'PURPOSE  : Fixes Invalid Image upload error'
         ];
       } else if (tool === 'uscis') {
-        filename = 'I-765_OPT_Evidence & Receipt #2 (é).pdf';
+        filename = 'Demo_I-765_OPT & I-20 #2 (é).pdf';
         pagesNeeded = 4;
-        heavyScan = true;
         addFormFields = true;
-        title = 'SAMPLE USCIS I-765 / OPT EVIDENCE PACKET';
+        title = 'DEMO USCIS I-765 OPT PACKET';
         lines = [
-          'DOCUMENT TYPE : Form I-765 OPT Evidence & I-20 Scan Demo',
-          'PORTAL LIMIT  : USCIS 6 MB (I-765) / 12 MB Online Filing',
-          'FILENAME TEST : Contains &, #, and é to test Auto-Sanitizer',
-          'RECEIPT REF   : IOE0928471625 (Check sharpness at 2x Zoom)',
-          'NOTES         : Generated locally — zero server upload.'
+          'DOCUMENT : Form I-765 OPT & I-20 Demo',
+          'LIMIT    : USCIS Safe Under 6 MB',
+          'FILENAME : Auto-cleans &, #, and é',
+          'RECEIPT  : IOE0928471625'
         ];
       } else if (tool === 'flatten') {
-        filename = 'Sample_Fillable_Application_Form.pdf';
+        filename = 'Demo_Fillable_Form.pdf';
         pagesNeeded = 2;
         heavyScan = false;
         addFormFields = true;
-        title = 'SAMPLE FILLABLE GOVERNMENT FORM (DEMO)';
+        title = 'DEMO FILLABLE FORM';
         lines = [
-          'DOCUMENT TYPE : Interactive Fillable AcroForm Demo PDF',
-          'FLATTEN GOAL  : Lock editable text & checkboxes permanently',
-          'APPLICANT REF : APP-2026-77319 (Verify at 2x Zoom)',
-          'SECURITY      : 100% offline browser flattening in RAM'
+          'DOCUMENT : Interactive Fillable PDF Demo',
+          'GOAL     : Lock editable answers permanently',
+          'REF ID   : APP-2026-77319'
         ];
       }
 
       for (var i = 0; i < pagesNeeded; i++) {
-        var pngBytes = await createScannedPagePngBytes(i, pagesNeeded, title, lines, heavyScan);
+        var pngBytes = await createDemoPagePng(i, pagesNeeded, title, lines, heavyScan);
         var embedded = await doc.embedPng(pngBytes);
         var pg = doc.addPage([612, 792]);
         pg.drawImage(embedded, { x: 0, y: 0, width: 612, height: 792 });
@@ -821,64 +628,45 @@
       if (addFormFields) {
         var form = doc.getForm();
         var firstPage = doc.getPages()[0];
-        var f1 = form.createTextField('Applicant_Full_Name');
-        f1.setText('SAMPLE APPLICANT (EDITABLE FIELD)');
-        f1.addToPage(firstPage, { x: 52, y: 185, width: 320, height: 24 });
-
-        var f2 = form.createTextField('Case_Reference_ID');
+        var f1 = form.createTextField('Applicant_Name');
+        f1.setText('DEMO APPLICANT');
+        f1.addToPage(firstPage, { x: 52, y: 185, width: 280, height: 24 });
+        var f2 = form.createTextField('Reference_ID');
         f2.setText('REF-2026-99412');
         f2.addToPage(firstPage, { x: 52, y: 150, width: 220, height: 24 });
-
-        if (tool === 'flatten') {
-          var f3 = form.createTextField('Declaration_Date');
-          f3.setText('2026-11-27');
-          f3.addToPage(firstPage, { x: 300, y: 150, width: 140, height: 24 });
-
-          var cb = form.createCheckBox('Applicant_Declaration');
-          cb.check();
-          cb.addToPage(firstPage, { x: 52, y: 118, width: 18, height: 18 });
-        }
       }
 
       var pdfBytes = await doc.save();
-      var sampleFile = new File([pdfBytes], filename, { type: 'application/pdf' });
-      await inspectFile(sampleFile);
+      var demoFile = new File([pdfBytes], filename, { type: 'application/pdf' });
+      await inspectFile(demoFile);
     } catch (err) {
-      showError('Could not generate the local sample PDF: ' + (err && err.message ? err.message : 'Unknown error'));
+      showError('Could not create demo file: ' + (err && err.message ? err.message : 'Please try again.'));
     } finally {
       if (sampleBtn) {
         sampleBtn.disabled = false;
-        sampleBtn.textContent = 'Try With Sample PDF';
+        sampleBtn.textContent = 'Try Demo File';
       }
     }
   }
 
   // =========================================================================
-  // Canvas Rendering, Grayscale & Mobile-Safe Sampling Engine
+  // Mobile-Safe Compression & Flattening Engine
   // =========================================================================
   function canvasToJpegBytes(canvas, quality) {
     return new Promise(function (resolve, reject) {
       if (canvas.toBlob) {
         canvas.toBlob(function (blob) {
-          if (!blob) {
-            reject(new Error('Canvas JPEG encoding failed'));
-            return;
-          }
-          blob.arrayBuffer().then(function (buf) {
-            resolve(new Uint8Array(buf));
-          }).catch(reject);
+          if (!blob) { reject(new Error('Image encoding failed')); return; }
+          blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }).catch(reject);
         }, 'image/jpeg', quality);
       } else {
         try {
-          var dataUrl = canvas.toDataURL('image/jpeg', quality);
-          var base64 = dataUrl.split(',')[1];
+          var base64 = canvas.toDataURL('image/jpeg', quality).split(',')[1];
           var bin = atob(base64);
           var out = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
           resolve(out);
-        } catch (e) {
-          reject(e);
-        }
+        } catch (e) { reject(e); }
       }
     });
   }
@@ -895,12 +683,6 @@
     ctx.putImageData(imgData, 0, 0);
   }
 
-  function disposeCanvas(canvas) {
-    if (!canvas) return;
-    canvas.width = 0;
-    canvas.height = 0;
-  }
-
   async function renderPdfPageToCanvas(pdfJsDoc, pageNum, scale, grayscale) {
     var page = await pdfJsDoc.getPage(pageNum);
     var baseVp = page.getViewport({ scale: 1.0 });
@@ -908,10 +690,7 @@
     var origHeightPt = baseVp.height;
 
     var maxDim = Math.max(origWidthPt * scale, origHeightPt * scale);
-    var safeScale = scale;
-    if (maxDim > MAX_CANVAS_SIDE) {
-      safeScale = MAX_CANVAS_SIDE / Math.max(origWidthPt, origHeightPt);
-    }
+    var safeScale = maxDim > MAX_CANVAS_SIDE ? (MAX_CANVAS_SIDE / Math.max(origWidthPt, origHeightPt)) : scale;
 
     var vp = page.getViewport({ scale: safeScale });
     var canvas = document.createElement('canvas');
@@ -922,23 +701,11 @@
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    await page.render({
-      canvasContext: ctx,
-      viewport: vp,
-      intent: 'print'
-    }).promise;
-
-    if (grayscale) {
-      applyGrayscale(ctx, canvas.width, canvas.height);
-    }
-
+    await page.render({ canvasContext: ctx, viewport: vp, intent: 'print' }).promise;
+    if (grayscale) applyGrayscale(ctx, canvas.width, canvas.height);
     if (typeof page.cleanup === 'function') page.cleanup();
 
-    return {
-      canvas: canvas,
-      origWidthPt: origWidthPt,
-      origHeightPt: origHeightPt
-    };
+    return { canvas: canvas, origWidthPt: origWidthPt, origHeightPt: origHeightPt };
   }
 
   function pickSamplePages(totalPages) {
@@ -947,14 +714,8 @@
       for (var i = 1; i <= totalPages; i++) all.push(i);
       return all;
     }
-    var raw = [
-      1,
-      Math.max(2, Math.round(totalPages * 0.34)),
-      Math.min(totalPages - 1, Math.round(totalPages * 0.67)),
-      totalPages
-    ];
     var uniq = [];
-    raw.forEach(function (n) {
+    [1, Math.max(2, Math.round(totalPages * 0.34)), Math.min(totalPages - 1, Math.round(totalPages * 0.67)), totalPages].forEach(function (n) {
       if (uniq.indexOf(n) === -1) uniq.push(n);
     });
     return uniq;
@@ -966,57 +727,39 @@
     var scaleTiers = [2.0, 1.65, 1.35, 1.1, 0.88, 0.7];
     var minQ = 0.36;
     var maxQ = 0.88;
-
     var chosenScale = scaleTiers[scaleTiers.length - 1];
     var chosenQuality = minQ;
 
     function estimateTotalBytes(sampleJpegSum) {
-      var avgPageBytes = sampleJpegSum / samplePages.length;
-      return Math.round(avgPageBytes * pageCount + pageCount * 1600 + 10000);
+      return Math.round((sampleJpegSum / samplePages.length) * pageCount + pageCount * 1600 + 10000);
     }
 
     for (var t = 0; t < scaleTiers.length; t++) {
       if (state.cancelRequested) throw new Error('CANCELLED');
       var scale = scaleTiers[t];
-      var approxDpi = Math.round(scale * 72);
-
-      updateProgress(
-        6 + (t * 4),
-        'Calibrating quality via mobile-safe sampling...',
-        'Testing ' + samplePages.length + ' sample page' + (samplePages.length > 1 ? 's' : '') + ' at ~' + approxDpi + ' DPI'
-      );
+      updateProgress(8 + t * 4, 'Finding best quality for your file...');
 
       var renderedSamples = [];
       try {
         for (var s = 0; s < samplePages.length; s++) {
           if (state.cancelRequested) throw new Error('CANCELLED');
-          var r = await renderPdfPageToCanvas(pdfJsDoc, samplePages[s], scale, grayscale);
-          renderedSamples.push(r);
+          renderedSamples.push(await renderPdfPageToCanvas(pdfJsDoc, samplePages[s], scale, grayscale));
           await yieldToUi();
         }
-
         var floorSum = 0;
         for (var a = 0; a < renderedSamples.length; a++) {
-          var jBytes = await canvasToJpegBytes(renderedSamples[a].canvas, minQ);
-          floorSum += jBytes.length;
+          floorSum += (await canvasToJpegBytes(renderedSamples[a].canvas, minQ)).length;
         }
-
-        if (estimateTotalBytes(floorSum) > calibrationBudget && t < scaleTiers.length - 1) {
-          continue;
-        }
+        if (estimateTotalBytes(floorSum) > calibrationBudget && t < scaleTiers.length - 1) continue;
 
         chosenScale = scale;
-        var low = minQ;
-        var high = maxQ;
-        var bestQ = minQ;
-
+        var low = minQ, high = maxQ, bestQ = minQ;
         for (var iter = 0; iter < 5; iter++) {
           if (state.cancelRequested) throw new Error('CANCELLED');
           var mid = (low + high) / 2;
           var sumBytes = 0;
           for (var b = 0; b < renderedSamples.length; b++) {
-            var midJpg = await canvasToJpegBytes(renderedSamples[b].canvas, mid);
-            sumBytes += midJpg.length;
+            sumBytes += (await canvasToJpegBytes(renderedSamples[b].canvas, mid)).length;
           }
           if (estimateTotalBytes(sumBytes) <= calibrationBudget) {
             bestQ = mid;
@@ -1026,61 +769,39 @@
           }
           await yieldToUi();
         }
-
         chosenQuality = Math.round(bestQ * 100) / 100;
         break;
       } finally {
-        renderedSamples.forEach(function (item) {
-          disposeCanvas(item.canvas);
-        });
+        renderedSamples.forEach(function (item) { disposeCanvas(item.canvas); });
       }
     }
-
     return { scale: chosenScale, quality: chosenQuality };
   }
 
   async function buildPdfPass(pdfJsDoc, pageCount, scale, quality, grayscale, stripMetadata, progressBase, progressSpan) {
     var outDoc = await window.PDFLib.PDFDocument.create();
-    var approxDpi = Math.round(scale * 72);
-    var qualityPct = Math.round(quality * 100);
-    var verb = state.preset.mode === 'flatten' ? 'Flattening' : 'Processing';
-
     for (var p = 1; p <= pageCount; p++) {
       if (state.cancelRequested) throw new Error('CANCELLED');
-      var pct = progressBase + ((p - 1) / pageCount) * progressSpan;
-      updateProgress(
-        pct,
-        verb + ' page ' + p + ' of ' + pageCount + '...',
-        '~' + approxDpi + ' DPI @ ' + qualityPct + '% clean sRGB JPEG' + (grayscale ? ' • Grayscale' : ' • Color')
-      );
-
+      updateProgress(progressBase + ((p - 1) / pageCount) * progressSpan, 'Processing page ' + p + ' of ' + pageCount + '...');
       var rendered = await renderPdfPageToCanvas(pdfJsDoc, p, scale, grayscale);
       try {
         var jpgBytes = await canvasToJpegBytes(rendered.canvas, quality);
         var embeddedImg = await outDoc.embedJpg(jpgBytes);
         var page = outDoc.addPage([rendered.origWidthPt, rendered.origHeightPt]);
-        page.drawImage(embeddedImg, {
-          x: 0,
-          y: 0,
-          width: rendered.origWidthPt,
-          height: rendered.origHeightPt
-        });
+        page.drawImage(embeddedImg, { x: 0, y: 0, width: rendered.origWidthPt, height: rendered.origHeightPt });
       } finally {
         disposeCanvas(rendered.canvas);
       }
-
       await yieldToUi();
     }
-
     if (stripMetadata) {
       outDoc.setTitle('');
       outDoc.setAuthor('');
       outDoc.setSubject('');
       outDoc.setKeywords([]);
-      outDoc.setProducer('Docqly Client-Side PDF Engine');
+      outDoc.setProducer('Docqly');
       outDoc.setCreator('');
     }
-
     return await outDoc.save({ useObjectStreams: true });
   }
 
@@ -1091,10 +812,11 @@
     state.cancelRequested = false;
     state.outputBytes = null;
     showError('');
-    $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
     $('dq-compress-btn').disabled = true;
-    $('dq-cancel-btn').style.display = 'inline-flex';
-    syncStickyBar();
+    if ($('dq-cancel-btn')) $('dq-cancel-btn').style.display = 'inline-flex';
+    updatePrimaryButtonState();
 
     var grayscale = $('dq-opt-grayscale') ? $('dq-opt-grayscale').checked : false;
     var stripMetadata = $('dq-opt-metadata') ? $('dq-opt-metadata').checked : true;
@@ -1102,183 +824,143 @@
 
     var pdfJsDoc = null;
     try {
-      configurePdfJsWorker();
-      updateProgress(3, 'Loading PDF in browser RAM...', '0 bytes uploaded — running locally');
-
-      var loadingTask = window.pdfjsLib.getDocument({ data: state.inputBytes.slice(0) });
-      pdfJsDoc = await loadingTask.promise;
+      await ensurePdfLibsLoaded();
+      updateProgress(4, 'Opening PDF on your device...');
+      pdfJsDoc = await window.pdfjsLib.getDocument({ data: state.inputBytes.slice(0) }).promise;
       var pageCount = pdfJsDoc.numPages;
 
       var currentScale, currentQuality, outputBytes;
-
       if (state.preset.mode === 'flatten') {
         currentScale = state.preset.fixedScale || 2.08;
         currentQuality = state.preset.fixedQuality || 0.86;
-        outputBytes = await buildPdfPass(
-          pdfJsDoc,
-          pageCount,
-          currentScale,
-          currentQuality,
-          grayscale,
-          stripMetadata,
-          10,
-          85
-        );
+        outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 12, 84);
       } else {
         var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.preset.targetBytes, grayscale);
         currentScale = params.scale;
         currentQuality = params.quality;
-
-        outputBytes = await buildPdfPass(
-          pdfJsDoc,
-          pageCount,
-          currentScale,
-          currentQuality,
-          grayscale,
-          stripMetadata,
-          28,
-          62
-        );
+        outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 28, 62);
 
         var attempts = 0;
         while (outputBytes.length > state.preset.targetBytes && attempts < 2) {
           if (state.cancelRequested) throw new Error('CANCELLED');
           attempts++;
           var ratio = (state.preset.targetBytes * 0.90) / outputBytes.length;
-          if (currentQuality > 0.36) {
-            currentQuality = Math.max(0.30, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
-          }
-          if (ratio < 0.78 || currentQuality <= 0.36) {
-            currentScale = Math.max(0.58, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
-          }
-          updateProgress(91, 'Fine-tuning to guarantee portal ceiling...', 'Precision adjustment pass #' + attempts);
-          outputBytes = await buildPdfPass(
-            pdfJsDoc,
-            pageCount,
-            currentScale,
-            currentQuality,
-            grayscale,
-            stripMetadata,
-            91,
-            7
-          );
+          if (currentQuality > 0.36) currentQuality = Math.max(0.30, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
+          if (ratio < 0.78 || currentQuality <= 0.36) currentScale = Math.max(0.58, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
+          updateProgress(91, 'Fine-tuning file size...');
+          outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 91, 7);
         }
       }
 
-      // Mandatory Never-Bigger-File Guard (applies to pure size compression, never blocks explicit Flatten or CEAC Image Re-Encode)
       var guardTriggered = false;
       var finalBytes = outputBytes;
       var needsStructuralRebuild = state.preset.forceRebuild || grayscale || state.formFieldCount > 0;
-
       if (outputBytes.length >= state.inputBytes.length && !needsStructuralRebuild) {
         guardTriggered = true;
         finalBytes = state.inputBytes;
       }
 
-      updateProgress(100, 'Preparing 2x Zoom legibility preview...', 'Verifying output PDF in local RAM');
-
       revokeOutputResources();
       state.outputBytes = finalBytes;
       state.outputFilename = useSanitizedName ? state.sanitizedFilename : state.file.name;
-      var blob = new Blob([finalBytes], { type: 'application/pdf' });
-      state.outputBlobUrl = URL.createObjectURL(blob);
+      state.outputBlobUrl = URL.createObjectURL(new Blob([finalBytes], { type: 'application/pdf' }));
 
-      renderResults({
+      renderResultPanel({
         originalSize: state.inputBytes.length,
         outputSize: finalBytes.length,
         guardTriggered: guardTriggered,
         filename: state.outputFilename,
-        flattened: !guardTriggered,
-        meetsPortalLimit: state.preset.mode === 'flatten' ? true : finalBytes.length <= state.preset.portalHardBytes
+        meetsLimit: state.preset.mode === 'flatten' ? true : finalBytes.length <= state.preset.portalHardBytes
       });
 
-      await initLegibilityPreview(finalBytes);
       hideProgress();
     } catch (err) {
       hideProgress();
       if (err && err.message === 'CANCELLED') {
-        showError('Processing was cancelled. Your original file remains untouched.');
+        showError('Cancelled. Your original file was not changed.');
       } else {
-        showError('Processing encountered an error: ' + (err && err.message ? err.message : 'Unexpected browser error.'));
+        showError('Something went wrong: ' + (err && err.message ? err.message : 'Please try again.'));
       }
     } finally {
-      if (pdfJsDoc) {
-        try { pdfJsDoc.destroy(); } catch (e) {}
-      }
+      if (pdfJsDoc) { try { pdfJsDoc.destroy(); } catch (e) {} }
       state.isProcessing = false;
-      $('dq-cancel-btn').style.display = 'none';
-      updateCompressButtonState();
+      if ($('dq-cancel-btn')) $('dq-cancel-btn').style.display = 'none';
+      updatePrimaryButtonState();
     }
   }
 
-  // =========================================================================
-  // Results & 2x Zoom Actual-Output Legibility Inspector
-  // =========================================================================
-  function renderResults(info) {
+  function renderResultPanel(info) {
     var panel = $('dq-result-panel');
-    var banner = $('dq-result-banner');
-    var titleEl = $('dq-result-title');
-    var msgEl = $('dq-result-msg');
+    var headline = $('dq-result-headline');
+    var sub = $('dq-result-sub');
+    var dlBtn = $('dq-download-btn');
+    var previewToggle = $('dq-toggle-preview-btn');
+    var nameTag = $('dq-output-filename');
 
-    var deltaBytes = info.originalSize - info.outputSize;
-    var savedPct = info.originalSize > 0 ? (deltaBytes / info.originalSize) * 100 : 0;
+    var origStr = formatBytes(info.originalSize);
+    var outStr = formatBytes(info.outputSize);
 
     if (info.guardTriggered) {
-      banner.className = 'dq-result-banner is-guard';
-      titleEl.textContent = 'Never-Bigger-File Guard Activated';
-      msgEl.textContent = 'Your original PDF (' + formatBytes(info.originalSize) + ') is already more compact than rasterized re-compression. Returning your crisp original file untouched.';
+      headline.textContent = origStr + ' (Already Optimal) • Ready!';
+      sub.textContent = 'Your original file is already smaller, so we kept it untouched.';
     } else if (state.preset.mode === 'flatten') {
-      banner.className = 'dq-result-banner';
-      titleEl.textContent = 'PDF Flattened Offline — All Interactive Fields Locked';
-      msgEl.textContent = 'Rebuilt cleanly into static visual pages (' + formatBytes(info.outputSize) + ') with metadata stripped. Inspect the 2x Zoom preview below before saving.';
-    } else if (info.meetsPortalLimit) {
-      banner.className = 'dq-result-banner';
-      var toolHeadline = state.toolId === 'ceac'
-        ? 'CEAC-Ready PDF Created — Clean sRGB Image & Under ' + formatBytes(state.preset.portalHardBytes)
-        : 'Portal-Ready PDF Created — Safely Under ' + formatBytes(state.preset.portalHardBytes);
-      titleEl.textContent = toolHeadline;
-      msgEl.textContent = 'Original: ' + formatBytes(info.originalSize) + ' → Final: ' + formatBytes(info.outputSize) +
-        (savedPct > 0 ? ' (-' + savedPct.toFixed(1) + '%)' : ' (Re-encoded & Flattened)') +
-        '. Use 2x Zoom below to inspect small passport digits, dates, and stamps.';
+      headline.textContent = outStr + ' • Flattened & Ready!';
+      sub.textContent = 'All form answers are permanently locked for portal upload.';
+    } else if (info.meetsLimit) {
+      headline.textContent = origStr + ' → ' + outStr + ' • Ready!';
+      sub.textContent = 'Safely under the portal limit. Tap Download PDF to save.';
     } else {
-      banner.className = 'dq-result-banner is-guard';
-      titleEl.textContent = 'Compressed as Small as Legibly Possible (' + formatBytes(info.outputSize) + ')';
-      msgEl.textContent = 'This multi-page document is dense for ' + formatBytes(state.preset.portalHardBytes) + '. Try enabling Grayscale Scan Mode or splitting blank pages.';
+      headline.textContent = origStr + ' → ' + outStr + ' (Try Grayscale)';
+      sub.textContent = 'Open Advanced Settings and turn on Black & White mode for a smaller file.';
     }
 
-    $('dq-stat-original').textContent = formatBytes(info.originalSize);
-    $('dq-stat-output').textContent = formatBytes(info.outputSize) + ' (' + formatMiB(info.outputSize) + ')';
-    if (info.guardTriggered) {
-      $('dq-stat-saved').textContent = '0% (Original Kept)';
-    } else if (savedPct >= 0.1) {
-      $('dq-stat-saved').textContent = '-' + savedPct.toFixed(1) + '%';
-    } else {
-      $('dq-stat-saved').textContent = 'Flattened';
+    dlBtn.href = state.outputBlobUrl;
+    dlBtn.download = info.filename;
+    if (nameTag) nameTag.textContent = info.filename;
+    if (previewToggle) {
+      previewToggle.textContent = 'Preview PDF';
+      previewToggle.setAttribute('aria-expanded', 'false');
     }
-    $('dq-stat-portal').textContent = state.preset.mode === 'flatten'
-      ? 'Flattened Static PDF'
-      : (info.meetsPortalLimit ? 'PASS (Under Limit)' : 'Above Limit');
-
-    $('dq-output-filename').textContent = info.filename;
-    var dlLink = $('dq-download-btn');
-    dlLink.href = state.outputBlobUrl;
-    dlLink.download = info.filename;
 
     panel.classList.add('is-visible');
     syncStickyBar();
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  async function initLegibilityPreview(pdfBytes) {
-    state.previewPageNum = 1;
-    state.previewZoom2x = false;
-    $('dq-preview-viewport').classList.remove('is-zoomed');
-    $('dq-zoom-1x-btn').classList.add('is-active');
-    $('dq-zoom-2x-btn').classList.remove('is-active');
+  // =========================================================================
+  // On-Demand PDF Preview (Only loads when user clicks "Preview PDF")
+  // =========================================================================
+  async function togglePreview() {
+    var box = $('dq-preview-box');
+    var btn = $('dq-toggle-preview-btn');
+    if (!box || !state.outputBytes) return;
 
-    var task = window.pdfjsLib.getDocument({ data: pdfBytes.slice(0) });
-    state.previewPdfDoc = await task.promise;
-    await renderPreviewPage(1);
+    var isHidden = box.hasAttribute('hidden');
+    if (!isHidden) {
+      box.setAttribute('hidden', '');
+      if (btn) {
+        btn.textContent = 'Preview PDF';
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      return;
+    }
+
+    box.removeAttribute('hidden');
+    if (btn) {
+      btn.textContent = 'Hide Preview';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+
+    if (!state.previewLoaded) {
+      state.previewPageNum = 1;
+      state.previewZoom2x = false;
+      $('dq-preview-viewport').classList.remove('is-zoomed');
+      $('dq-zoom-1x-btn').classList.add('is-active');
+      $('dq-zoom-2x-btn').classList.remove('is-active');
+      state.previewPdfDoc = await window.pdfjsLib.getDocument({ data: state.outputBytes.slice(0) }).promise;
+      state.previewLoaded = true;
+      await renderPreviewPage(1);
+    }
   }
 
   async function renderPreviewPage(pageNum) {
@@ -1302,14 +984,12 @@
     try {
       var page = await activeDoc.getPage(state.previewPageNum);
       if (state.previewPdfDoc !== activeDoc) return;
-
       var baseVp = page.getViewport({ scale: 1.0 });
       var backingScale = Math.min(2.2, 1600 / Math.max(baseVp.width, baseVp.height));
       var vp = page.getViewport({ scale: backingScale });
 
       canvas.width = Math.round(vp.width);
       canvas.height = Math.round(vp.height);
-
       var ctx = canvas.getContext('2d', { alpha: false });
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1317,21 +997,15 @@
       var renderTask = page.render({ canvasContext: ctx, viewport: vp });
       state.previewRenderTask = renderTask;
       await renderTask.promise;
-      if (state.previewRenderTask === renderTask) {
-        state.previewRenderTask = null;
-      }
-
+      if (state.previewRenderTask === renderTask) state.previewRenderTask = null;
       if (typeof page.cleanup === 'function') page.cleanup();
 
       var viewportBox = $('dq-preview-viewport');
-      var availWidth = Math.max(240, Math.min(540, viewportBox.clientWidth - 28));
-      state.previewBaseCssWidth = availWidth;
+      state.previewBaseCssWidth = Math.max(240, Math.min(520, viewportBox.clientWidth - 28));
       applyPreviewZoomStyle();
       canvas.setAttribute('data-preview-ready', 'true');
     } catch (err) {
-      if (err && (err.name === 'RenderingCancelledException' || String(err).indexOf('RenderingCancelled') !== -1)) {
-        return;
-      }
+      if (err && (err.name === 'RenderingCancelledException' || String(err).indexOf('RenderingCancelled') !== -1)) return;
     }
   }
 
@@ -1352,8 +1026,24 @@
   }
 
   // =========================================================================
-  // Preset Selection & Event Wiring
+  // Mode / Preset Switching & Event Wiring
   // =========================================================================
+  function switchToolMode(toolId) {
+    if (!TOOL_DEFAULTS[toolId]) return;
+    state.toolId = toolId;
+    document.querySelectorAll('.dq-portal-tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-switch-tool') === toolId;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    applyPreset(TOOL_DEFAULTS[toolId].preset);
+    updatePrimaryButtonState();
+    if (state.file) {
+      state.sanitizedFilename = sanitizeFilename(state.file.name);
+      renderFileStatus();
+    }
+  }
+
   function applyPreset(presetId) {
     state.presetId = presetId;
     document.querySelectorAll('.dq-preset-btn').forEach(function (b) {
@@ -1362,40 +1052,35 @@
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    var customWrap = $('dq-custom-target');
     if (presetId === 'custom') {
-      if (customWrap) customWrap.classList.add('is-visible');
-      updateCustomTargetFromInput();
+      updateCustomTarget();
       return;
     }
 
-    if (customWrap) customWrap.classList.remove('is-visible');
     if (PRESET_DEFS[presetId]) {
       state.preset = PRESET_DEFS[presetId];
     }
 
-    if (state.file) {
-      renderPreflightChecks();
-    }
+    if (state.file) renderFileStatus();
   }
 
-  function updateCustomTargetFromInput() {
+  function updateCustomTarget() {
     var valEl = $('dq-custom-value');
     var unitEl = $('dq-custom-unit');
     if (!valEl || !unitEl) return;
     var val = parseFloat(valEl.value);
     var unit = unitEl.value;
-    if (isNaN(val) || val <= 0) val = 3.5;
+    if (isNaN(val) || val <= 0) return;
     var bytes = unit === 'KB' ? Math.round(val * 1000) : Math.round(val * 1000000);
     bytes = Math.max(100000, bytes);
     state.preset = {
-      portalLabel: 'Custom Target (' + val + ' ' + unit + ')',
+      label: 'Custom under ' + val + ' ' + unit,
       portalHardBytes: bytes,
       targetBytes: Math.round(bytes * 0.96),
       mode: 'compress',
       forceRebuild: state.toolId === 'ceac' || state.toolId === 'flatten'
     };
-    if (state.file) renderPreflightChecks();
+    if (state.file) renderFileStatus();
   }
 
   function resetAll() {
@@ -1408,8 +1093,10 @@
     state.isXfa = false;
     $('dq-file-input').value = '';
     $('dq-workspace').classList.remove('is-visible');
-    $('dq-result-panel').classList.remove('is-visible');
-    $('dq-xfa-alert').classList.remove('is-visible');
+    if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
+    if ($('dq-xfa-alert')) $('dq-xfa-alert').classList.remove('is-visible');
+    if ($('dq-lock-alert')) $('dq-lock-alert').classList.remove('is-visible');
     hideProgress();
     showError('');
     syncStickyBar();
@@ -1422,107 +1109,92 @@
     if (!root || !dropzone || !fileInput) return;
 
     state.toolId = root.getAttribute('data-tool') || 'ircc';
-    var defaultPreset = root.getAttribute('data-default-preset') || 'ircc-4mb';
+    var defaultPreset = root.getAttribute('data-default-preset') || TOOL_DEFAULTS[state.toolId].preset;
     applyPreset(defaultPreset);
+    updatePrimaryButtonState();
 
-    // Preset clicks
+    // Homepage 4-Tab Switcher
+    document.querySelectorAll('.dq-portal-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        switchToolMode(tab.getAttribute('data-switch-tool'));
+      });
+    });
+
+    // Preset Chips
     document.querySelectorAll('.dq-preset-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyPreset(btn.getAttribute('data-preset'));
       });
     });
 
+    // Custom Target inside Advanced Settings
     var customVal = $('dq-custom-value');
     var customUnit = $('dq-custom-unit');
-    if (customVal) customVal.addEventListener('input', updateCustomTargetFromInput);
-    if (customUnit) customUnit.addEventListener('change', updateCustomTargetFromInput);
+    if (customVal) {
+      customVal.addEventListener('input', function () {
+        state.presetId = 'custom';
+        document.querySelectorAll('.dq-preset-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        updateCustomTarget();
+      });
+    }
+    if (customUnit) {
+      customUnit.addEventListener('change', function () {
+        if ($('dq-custom-value') && $('dq-custom-value').value) updateCustomTarget();
+      });
+    }
 
-    // Dropzone & Sample PDF button
-    var selectBtn = $('dq-select-file-btn');
-    if (selectBtn) {
-      selectBtn.addEventListener('click', function (e) {
+    // File Selection & Demo Button
+    if ($('dq-select-file-btn')) {
+      $('dq-select-file-btn').addEventListener('click', function (e) {
         e.stopPropagation();
         fileInput.click();
       });
     }
-
-    var sampleBtn = $('dq-sample-btn');
-    if (sampleBtn) {
-      sampleBtn.addEventListener('click', function (e) {
+    if ($('dq-sample-btn')) {
+      $('dq-sample-btn').addEventListener('click', function (e) {
         e.stopPropagation();
-        loadSamplePdf();
+        loadDemoPdf();
       });
     }
-
-    dropzone.addEventListener('click', function () {
-      fileInput.click();
-    });
-
+    dropzone.addEventListener('click', function () { fileInput.click(); });
     dropzone.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        fileInput.click();
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
     });
-
     fileInput.addEventListener('change', function () {
-      if (fileInput.files && fileInput.files[0]) {
-        inspectFile(fileInput.files[0]);
-      }
+      if (fileInput.files && fileInput.files[0]) inspectFile(fileInput.files[0]);
     });
 
     ['dragenter', 'dragover'].forEach(function (evtName) {
       dropzone.addEventListener(evtName, function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone.classList.add('is-dragover');
+        e.preventDefault(); e.stopPropagation(); dropzone.classList.add('is-dragover');
       });
     });
-
     ['dragleave', 'drop'].forEach(function (evtName) {
       dropzone.addEventListener(evtName, function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone.classList.remove('is-dragover');
+        e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('is-dragover');
       });
     });
-
     dropzone.addEventListener('drop', function (e) {
       var files = e.dataTransfer && e.dataTransfer.files;
       if (files && files[0]) inspectFile(files[0]);
     });
 
-    var xfaCheck = $('dq-xfa-confirm-checkbox');
-    if (xfaCheck) xfaCheck.addEventListener('change', updateCompressButtonState);
+    if ($('dq-xfa-confirm-checkbox')) {
+      $('dq-xfa-confirm-checkbox').addEventListener('change', updatePrimaryButtonState);
+    }
 
     $('dq-compress-btn').addEventListener('click', runProcess);
-    var stickyActionBtn = $('dq-sticky-action-btn');
-    if (stickyActionBtn) stickyActionBtn.addEventListener('click', runProcess);
+    if ($('dq-sticky-action-btn')) $('dq-sticky-action-btn').addEventListener('click', runProcess);
+    if ($('dq-cancel-btn')) $('dq-cancel-btn').addEventListener('click', function () { state.cancelRequested = true; });
+    if ($('dq-change-file-btn')) $('dq-change-file-btn').addEventListener('click', function () { fileInput.value = ''; fileInput.click(); });
+    if ($('dq-reset-btn')) $('dq-reset-btn').addEventListener('click', resetAll);
 
-    $('dq-cancel-btn').addEventListener('click', function () {
-      state.cancelRequested = true;
-    });
-    $('dq-change-file-btn').addEventListener('click', function () {
-      fileInput.value = '';
-      fileInput.click();
-    });
-    $('dq-reset-btn').addEventListener('click', resetAll);
-
-    // 2x Zoom Preview controls
-    $('dq-zoom-1x-btn').addEventListener('click', function () {
-      state.previewZoom2x = false;
-      applyPreviewZoomStyle();
-    });
-    $('dq-zoom-2x-btn').addEventListener('click', function () {
-      state.previewZoom2x = true;
-      applyPreviewZoomStyle();
-    });
-    $('dq-prev-page-btn').addEventListener('click', function () {
-      renderPreviewPage(state.previewPageNum - 1);
-    });
-    $('dq-next-page-btn').addEventListener('click', function () {
-      renderPreviewPage(state.previewPageNum + 1);
-    });
+    // On-Demand Preview & 2x Zoom
+    if ($('dq-toggle-preview-btn')) $('dq-toggle-preview-btn').addEventListener('click', togglePreview);
+    if ($('dq-zoom-1x-btn')) $('dq-zoom-1x-btn').addEventListener('click', function () { state.previewZoom2x = false; applyPreviewZoomStyle(); });
+    if ($('dq-zoom-2x-btn')) $('dq-zoom-2x-btn').addEventListener('click', function () { state.previewZoom2x = true; applyPreviewZoomStyle(); });
+    if ($('dq-prev-page-btn')) $('dq-prev-page-btn').addEventListener('click', function () { renderPreviewPage(state.previewPageNum - 1); });
+    if ($('dq-next-page-btn')) $('dq-next-page-btn').addEventListener('click', function () { renderPreviewPage(state.previewPageNum + 1); });
   }
 
   if (document.readyState === 'loading') {

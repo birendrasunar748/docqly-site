@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,11 +132,10 @@
       </a>
       <nav class="dq-nav" aria-label="Primary Navigation">
         <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
-        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
-        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
-        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/guides/" aria-current="page">Guides</a>
-        <a href="/about/">About</a>
       </nav>
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -148,14 +147,14 @@
     </div>
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
-      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
-      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
-      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/guides/" aria-current="page">Guides</a>
       <div class="dq-nav-divider"></div>
-      <a href="/guides/" aria-current="page">Official Portal Guides</a>
-      <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact Support</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
     </nav>
   </header>
@@ -205,9 +204,8 @@
           </nav>
 
           <h2 id="portal-table">Complete 2026 Canada IRCC Portal-by-Portal File Size Table</h2>
-          <p>
-            IRCC operates multiple separate online application backends, and each enforces its own hard upload cap before any immigration officer reviews your file. Uploading a 4.4 MB PDF succeeds on the new IRCC Portal (5 MB limit) but triggers an instant rejection on GCKey or the PR Portal (4 MB limit). Identify your exact login system in the verified matrix below:
-          </p>
+          <p>IRCC operates multiple separate online application backends, and each enforces its own hard upload cap before any immigration officer reviews your file.</p>
+          <p>Uploading a 4.4 MB PDF succeeds on the new IRCC Portal (5 MB limit) but triggers an instant rejection on GCKey or the PR Portal (4 MB limit). Identify your exact login system in the verified matrix below:</p>
 
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
             <table class="dq-table dq-table-responsive">
@@ -280,9 +278,8 @@
           </figure>
 
           <h2 id="mib-vs-mb">Binary MiB vs Decimal MB Byte Table: Why Windows Shows 3.86 MB While macOS Shows 4.05 MB</h2>
-          <p>
-            Operating systems disagree on how many bytes equal one megabyte, causing &ldquo;under-4MB&rdquo; files on Windows to fail strict IRCC server validation. Windows File Explorer reports binary <strong>mebibytes (1 MiB = 1,048,576 bytes)</strong> but labels them &ldquo;MB,&rdquo; whereas macOS Finder and strict web servers calculate decimal <strong>megabytes (1 MB = 1,000,000 bytes)</strong>. When an IRCC upload validator checks <code>file.size &lt;= 4,000,000</code>, a file showing <strong>3.86 MB on Windows</strong> actually contains <strong>4,047,503 bytes</strong> (4.05 MB on macOS) and gets rejected instantly.
-          </p>
+          <p>Operating systems disagree on how many bytes equal one megabyte, causing &ldquo;under-4MB&rdquo; files on Windows to fail strict IRCC server validation. Windows File Explorer reports binary <strong>mebibytes (1 MiB = 1,048,576 bytes)</strong> but labels them &ldquo;MB,&rdquo; whereas macOS Finder and strict web servers calculate decimal <strong>megabytes (1 MB = 1,000,000 bytes)</strong>.</p>
+          <p>When an IRCC upload validator checks <code>file.size &lt;= 4,000,000</code>, a file showing <strong>3.86 MB on Windows</strong> actually contains <strong>4,047,503 bytes</strong> (4.05 MB on macOS) and gets rejected instantly.</p>
 
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
             <table class="dq-table dq-table-responsive">
@@ -321,9 +318,8 @@
             </table>
           </div>
 
-          <p>
-            Targeting <strong>3.85 MB decimal (3.67 MiB)</strong> for 4 MB slots and <strong>1.90 MB decimal (1.81 MiB)</strong> for 2 MB Web Form slots guarantees acceptance regardless of whether IRCC&rsquo;s backend enforces binary or decimal byte limits. Use <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4MB/2MB PDF Compressor</a> to display both decimal MB and binary MiB side-by-side before downloading.
-          </p>
+          <p>Targeting <strong>3.85 MB decimal (3.67 MiB)</strong> for 4 MB slots and <strong>1.90 MB decimal (1.81 MiB)</strong> for 2 MB Web Form slots guarantees acceptance regardless of whether IRCC&rsquo;s backend enforces binary or decimal byte limits.</p>
+          <p>Use <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4MB/2MB PDF Compressor</a> to display both decimal MB and binary MiB side-by-side before downloading.</p>
 
           <div class="dq-cta-banner">
             <div>
@@ -377,6 +373,14 @@
             </table>
           </div>
 
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Compress to the Exact IRCC Limit</h3>
+              <p>Pick 4 MB, 2 MB Web Form, or 5 MB presets right on your device.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Open Free Tool &rarr;</a>
+          </div>
+
           <h2 id="single-slot">Single-Slot Multi-Page Merging Strategy (Fitting 15 Bank Statements Under 4 MB)</h2>
           <p>
             IRCC Secure Account provides only one upload slot per evidence category—meaning 12 to 15 monthly bank statements, a Proof of Means of Financial Support summary letter, and fixed-deposit certificates must all live inside a single multi-page PDF under 3.85 MB. Follow this structured compression budget so every transaction line remains sharp:
@@ -413,7 +417,8 @@
             </details>
             <details class="dq-faq-item">
               <summary>Why does macOS show 4.05 MB while Windows shows 3.86 MB for the exact same PDF?</summary>
-              <div class="dq-faq-body"><p>macOS calculates file size in decimal megabytes (1 MB = 1,000,000 bytes), whereas Windows File Explorer displays binary mebibytes (1 MiB = 1,048,576 bytes). A 4,050,000-byte PDF reads as 4.05 MB on Mac, 3.86 MiB on Windows, and fails any strict 4,000,000-byte server check.</p></div>
+              <div class="dq-faq-body"><p>macOS calculates file size in decimal megabytes (1 MB = 1,000,000 bytes), whereas Windows File Explorer displays binary mebibytes (1 MiB = 1,048,576 bytes).</p>
+          <p>A 4,050,000-byte PDF reads as 4.05 MB on Mac, 3.86 MiB on Windows, and fails any strict 4,000,000-byte server check.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>What is the official file size limit for Canadian digital passport photos?</summary>
@@ -498,6 +503,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=4.0" defer></script>
+  <script src="/assets/js/site.js?v=5.0" defer></script>
 </body>
 </html>

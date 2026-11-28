@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,11 +132,10 @@
       </a>
       <nav class="dq-nav" aria-label="Primary Navigation">
         <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
-        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
-        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
-        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/guides/" aria-current="page">Guides</a>
-        <a href="/about/">About</a>
       </nav>
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -148,14 +147,14 @@
     </div>
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
-      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
-      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
-      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/guides/" aria-current="page">Guides</a>
       <div class="dq-nav-divider"></div>
-      <a href="/guides/" aria-current="page">Official Portal Guides</a>
-      <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact Support</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
     </nav>
   </header>
@@ -215,12 +214,10 @@
           </div>
 
           <h2 id="why-40mb">Why Scanned IRCC PDFs Reach 30 MB to 40 MB (Exact 300 DPI Color Math)</h2>
-          <p>
-            A 20-page scanned PDF hits 40 MB because flatbed scanners and smartphone camera apps store full-color 300 DPI raster bitmaps rather than vector text. Every standard US Letter page (8.5 &times; 11 inches) scanned at 300 dots per inch produces 2,550 &times; 3,300 pixels, or 8,415,000 pixels per page. In 24-bit RGB color (3 bytes per pixel), a single uncompressed page represents <strong>25.24 megabytes of raw pixel data</strong>. Even with moderate embedded compression, office copiers and phone scan apps write 1.5 MB to 2.5 MB per page, pushing an 18-to-24-page Proof of Financial Support, PGWP employment packet, or full passport scan cleanly past 40 MB.
-          </p>
-          <p>
-            Canada IRCC&rsquo;s <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">Help Centre #1213</a> explicitly instructs applicants to lower image resolution to <strong>150 DPI or 96 DPI</strong> and strip unnecessary graphics when files fail the 4 MB upload gate. Dropping from 300 DPI to 150 DPI cuts pixel count by <strong>75% (4&times; fewer pixels)</strong> before any JPEG compression even runs, while keeping 10-point and 12-point document text cleanly readable for immigration officers on standard monitors.
-          </p>
+          <p>A 20-page scanned PDF hits 40 MB because flatbed scanners and smartphone camera apps store full-color 300 DPI raster bitmaps rather than vector text. Every standard US Letter page (8.5 &times; 11 inches) scanned at 300 dots per inch produces 2,550 &times; 3,300 pixels, or 8,415,000 pixels per page.</p>
+          <p>In 24-bit RGB color (3 bytes per pixel), a single uncompressed page represents <strong>25.24 megabytes of raw pixel data</strong>. Even with moderate embedded compression, office copiers and phone scan apps write 1.5 MB to 2.5 MB per page, pushing an 18-to-24-page Proof of Financial Support, PGWP employment packet, or full passport scan cleanly past 40 MB.</p>
+          <p>Canada IRCC&rsquo;s <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">Help Centre #1213</a> explicitly instructs applicants to lower image resolution to <strong>150 DPI or 96 DPI</strong> and strip unnecessary graphics when files fail the 4 MB upload gate.</p>
+          <p>Dropping from 300 DPI to 150 DPI cuts pixel count by <strong>75% (4&times; fewer pixels)</strong> before any JPEG compression even runs, while keeping 10-point and 12-point document text cleanly readable for immigration officers on standard monitors.</p>
 
           <figure class="dq-figure">
             <img src="/assets/images/ircc-40mb-to-4mb-workflow.webp" alt="40MB to 3.4MB Canada IRCC PDF compression workflow showing 300 DPI raw RGB scan reduced via 150 DPI downsampling and 8-bit grayscale comparison" width="1200" height="675" loading="lazy" decoding="async">
@@ -228,9 +225,8 @@
           </figure>
 
           <h2 id="benchmarks">Real-World IRCC Compression Benchmark Table (40 MB, 25 MB, and 12 MB Packets)</h2>
-          <p>
-            Target-calibrated binary-search compression outperforms blind &ldquo;Strong Compress&rdquo; buttons because it spends your entire 3.85 MB safety budget on maximizing resolution instead of crushing every file to an arbitrary 72 DPI. The verified benchmarks below compare real multi-page scanned packets processed through our client-side <code>pdf.js</code> + <code>pdf-lib</code> sampling engine:
-          </p>
+          <p>Target-calibrated binary-search compression outperforms blind &ldquo;Strong Compress&rdquo; buttons because it spends your entire 3.85 MB safety budget on maximizing resolution instead of crushing every file to an arbitrary 72 DPI.</p>
+          <p>The verified benchmarks below compare real multi-page scanned packets processed through our client-side <code>pdf.js</code> + <code>pdf-lib</code> sampling engine:</p>
 
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
             <table class="dq-table dq-table-responsive">
@@ -277,9 +273,8 @@
           </div>
 
           <h2 id="color-vs-grayscale">Document-Specific Strategy: RGB Color vs 8-Bit Grayscale</h2>
-          <p>
-            Converting black-and-white documents to 8-bit grayscale removes two-thirds of raw channel data and eliminates chromatic scanner noise, freeing 25% to 40% extra file budget for sharper text edges. However, stripping color from identity documents or faded ink stamps can trigger verification delays. Follow this document-by-document matrix before compressing:
-          </p>
+          <p>Converting black-and-white documents to 8-bit grayscale removes two-thirds of raw channel data and eliminates chromatic scanner noise, freeing 25% to 40% extra file budget for sharper text edges.</p>
+          <p>However, stripping color from identity documents or faded ink stamps can trigger verification delays. Follow this document-by-document matrix before compressing:</p>
 
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
             <table class="dq-table dq-table-responsive">
@@ -320,10 +315,17 @@
             </table>
           </div>
 
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Shrink Your IRCC Scan Now</h3>
+              <p>Compress 40 MB scans safely under 4 MB right on your device &mdash; zero upload.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Open Free Tool &rarr;</a>
+          </div>
+
           <h2 id="step-by-step">Zero-Upload Browser Workflow &amp; 2x Zoom Legibility Verification</h2>
-          <p>
-            Processing passports and financial statements through a 100% client-side browser compressor eliminates cloud upload exposure while giving you exact visual proof before submission. Docqly reads your PDF into a local <code>ArrayBuffer</code> inside device RAM, calibrates DPI and JPEG quality across 4 representative sample pages so mobile phones never freeze, strips hidden PDF metadata, and creates a local <code>Blob</code> download.
-          </p>
+          <p>Processing passports and financial statements through a 100% client-side browser compressor eliminates cloud upload exposure while giving you exact visual proof before submission.</p>
+          <p>Docqly reads your PDF into a local <code>ArrayBuffer</code> inside device RAM, calibrates DPI and JPEG quality across 4 representative sample pages so mobile phones never freeze, strips hidden PDF metadata, and creates a local <code>Blob</code> download.</p>
           <ol>
             <li><strong>Prune blank or duplicate pages first:</strong> Remove empty passport pages, bank marketing cover sheets, and blank back sides of double-sided scans.</li>
             <li><strong>Open <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4MB/2MB PDF Compressor</a>:</strong> Select <em>IRCC Secure / PR (&le; 3.85 MB)</em> for 4 MB slots or <em>IRCC Web Form (&le; 1.90 MB)</em> for 2 MB submissions. (You can switch on Airplane Mode once the page loads to prove zero network transfer.)</li>
@@ -338,9 +340,8 @@
           </figure>
 
           <h2 id="still-over-4mb">What If Your PDF Is Still Over 4 MB After Grayscale? (Part 1/Part 2 + OS Re-Scan Steps)</h2>
-          <p>
-            Compressing a 65-page financial bundle or 40-page dual-passport history below 4 MB can occasionally push DPI below 100 DPI, where tiny 7-point numbers start to soften. Never upload an unreadable file to IRCC—officers can refuse applications or issue Procedural Fairness Letters when supporting figures cannot be verified. Instead, use these two proven fallbacks:
-          </p>
+          <p>Compressing a 65-page financial bundle or 40-page dual-passport history below 4 MB can occasionally push DPI below 100 DPI, where tiny 7-point numbers start to soften.</p>
+          <p>Never upload an unreadable file to IRCC—officers can refuse applications or issue Procedural Fairness Letters when supporting figures cannot be verified. Instead, use these two proven fallbacks:</p>
 
           <h3>Strategy A: Split Into Part 1 + Part 2 Using Letter of Explanation (LOE)</h3>
           <p>
@@ -363,11 +364,11 @@
           </ul>
 
           <h2 id="xfa-warning">Critical Warning: Never Compress Official IRCC Dynamic XFA Forms (IMM 5257, IMM 1294, IMM 5709)</h2>
-          <p>
-            Official Canada IRCC application forms—including <strong>IMM 5257</strong> (Visitor Visa), <strong>IMM 1294</strong> (Study Permit), <strong>IMM 5709</strong> (Extend Stay as Student), <strong>IMM 1295</strong> (Work Permit), and <strong>IMM 5645</strong> (Family Information)—are built on <strong>Adobe LiveCycle Dynamic XFA</strong> architecture. When you complete these forms in Adobe Acrobat Reader and click the blue <em>Validate</em> button, the form embeds machine-readable 2D barcodes and dynamic XML datasets inside the PDF catalog.
-          </p>
+          <p>Official Canada IRCC application forms—including <strong>IMM 5257</strong> (Visitor Visa), <strong>IMM 1294</strong> (Study Permit), <strong>IMM 5709</strong> (Extend Stay as Student), <strong>IMM 1295</strong> (Work Permit), and <strong>IMM 5645</strong> (Family Information)—are built on <strong>Adobe LiveCycle Dynamic XFA</strong> architecture.</p>
+          <p>When you complete these forms in Adobe Acrobat Reader and click the blue <em>Validate</em> button, the form embeds machine-readable 2D barcodes and dynamic XML datasets inside the PDF catalog.</p>
           <div class="dq-callout dq-callout-warn">
-            <p><strong>Do NOT Rasterize or Flatten Validated IMM Barcode Forms:</strong> Compressing, printing to PDF, or flattening a dynamic XFA IMM form destroys its interactive XML payload and triggers an immediate IRCC portal upload error. Always upload validated IMM forms directly as saved from Adobe Reader. Docqly&rsquo;s built-in <strong>Adobe XFA Guard</strong> scans the PDF catalog automatically and locks the Compress button whenever an XFA layer is detected. Only use <a href="/flatten-pdf-offline/">Offline PDF Flattener</a> for static supporting forms, signed letters, or non-XFA AcroForms.</p>
+            <p><strong>Do NOT Rasterize or Flatten Validated IMM Barcode Forms:</strong> Compressing, printing to PDF, or flattening a dynamic XFA IMM form destroys its interactive XML payload and triggers an immediate IRCC portal upload error. Always upload validated IMM forms directly as saved from Adobe Reader.</p>
+          <p>Docqly&rsquo;s built-in <strong>Adobe XFA Guard</strong> scans the PDF catalog automatically and locks the Compress button whenever an XFA layer is detected. Only use <a href="/flatten-pdf-offline/">Offline PDF Flattener</a> for static supporting forms, signed letters, or non-XFA AcroForms.</p>
           </div>
 
           <h2 id="checklist">Pre-Upload 6-Point IRCC Verification Checklist</h2>
@@ -484,6 +485,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=4.0" defer></script>
+  <script src="/assets/js/site.js?v=5.0" defer></script>
 </body>
 </html>

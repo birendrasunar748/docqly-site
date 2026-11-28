@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -132,11 +132,10 @@
       </a>
       <nav class="dq-nav" aria-label="Primary Navigation">
         <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
-        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
-        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
-        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/guides/" aria-current="page">Guides</a>
-        <a href="/about/">About</a>
       </nav>
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -148,14 +147,14 @@
     </div>
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
-      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
-      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
-      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/guides/" aria-current="page">Guides</a>
       <div class="dq-nav-divider"></div>
-      <a href="/guides/" aria-current="page">Official Portal Guides</a>
-      <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact Support</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
     </nav>
   </header>
@@ -187,9 +186,8 @@
           </div>
 
           <div class="dq-direct-answer">
-            <p>
-              <strong>Direct Answer:</strong> The NVC CEAC <strong>&ldquo;Invalid Image Detected&rdquo;</strong> error on Form I-864 occurs when a PDF contains active AcroForm/XFA widgets, CMYK color profiles, JPEG2000/JBIG2 scanner streams, or IRS owner-password encryption. Rebuilding every page into a clean, unencrypted <strong>sRGB baseline JPEG flattened PDF under 1.90 MB</strong> fixes the error in one pass.
-            </p>
+            <p><strong>Direct Answer:</strong> The NVC CEAC <strong>&ldquo;Invalid Image Detected&rdquo;</strong> error on Form I-864 occurs when a PDF contains active AcroForm/XFA widgets, CMYK color profiles, JPEG2000/JBIG2 scanner streams, or IRS owner-password encryption.</p>
+          <p>Rebuilding every page into a clean, unencrypted <strong>sRGB baseline JPEG flattened PDF under 1.90 MB</strong> fixes the error in one pass.</p>
           </div>
 
           <nav class="dq-toc" aria-label="Table of Contents">
@@ -328,20 +326,26 @@
           </ol>
 
           <h3>Method 2: Windows &ldquo;Microsoft Print to PDF&rdquo; (Essential for Locked PDFs)</h3>
-          <p>
-            If Docqly&rsquo;s Pre-Flight check flags your IRS transcript or bank statement as encrypted, open the PDF in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on Windows, press <code>Ctrl + P</code>, change Destination to <strong>Microsoft Print to PDF</strong> (or <em>Save as PDF</em>), and save a fresh unlocked file. If that new file exceeds 2 MB, immediately run it through <a href="/nvc-ceac-pdf-fixer-2mb/">Docqly CEAC Fixer</a> to bring it cleanly under 1.90 MB.
-          </p>
+          <p>If Docqly&rsquo;s Pre-Flight check flags your IRS transcript or bank statement as encrypted, open the PDF in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on Windows, press <code>Ctrl + P</code>, change Destination to <strong>Microsoft Print to PDF</strong> (or <em>Save as PDF</em>), and save a fresh unlocked file.</p>
+          <p>If that new file exceeds 2 MB, immediately run it through <a href="/nvc-ceac-pdf-fixer-2mb/">Docqly CEAC Fixer</a> to bring it cleanly under 1.90 MB.</p>
 
           <h3>Method 3: macOS Preview Export (Without Quartz Filter Blur)</h3>
-          <p>
-            On a Mac, open the problematic PDF in <strong>Preview</strong>, click <em>File &rarr; Print</em> (<code>Cmd + P</code>), click the bottom-left <em>PDF</em> dropdown, and choose <strong>Save as PDF</strong> to flatten interactive layers and clear owner locks. Avoid selecting Apple&rsquo;s built-in <em>Reduce File Size</em> Quartz filter in <em>File &rarr; Export</em>, as it often degrades 9-point Form I-864 text into unreadable gray smudges; instead, calibrate size cleanly to 1.90 MB using Docqly.
-          </p>
+          <p>On a Mac, open the problematic PDF in <strong>Preview</strong>, click <em>File &rarr; Print</em> (<code>Cmd + P</code>), click the bottom-left <em>PDF</em> dropdown, and choose <strong>Save as PDF</strong> to flatten interactive layers and clear owner locks.</p>
+          <p>Avoid selecting Apple&rsquo;s built-in <em>Reduce File Size</em> Quartz filter in <em>File &rarr; Export</em>, as it often degrades 9-point Form I-864 text into unreadable gray smudges; instead, calibrate size cleanly to 1.90 MB using Docqly.</p>
 
           <h3>Method 4: Adobe Acrobat Pro &amp; Mobile (iPhone / Android) Fallbacks</h3>
           <ul>
             <li><strong>Adobe Acrobat Pro:</strong> Open <em>Tools &rarr; Print Production &rarr; Preflight &rarr; Flatten annotations and form fields</em>, then run <em>File &rarr; Save as Other &rarr; Optimized PDF</em> setting Images to <code>150 ppi</code> JPEG Medium and Color Conversion to <code>sRGB</code>.</li>
             <li><strong>iPhone &amp; Android Mobile:</strong> If you scanned Form I-864 using iPhone Notes or Android Google Drive Scan and CEAC rejected it with <em>Invalid Image Detected</em>, open <a href="/nvc-ceac-pdf-fixer-2mb/">Docqly CEAC Fixer</a> directly in Safari or Chrome on your phone—our mobile-safe sampling engine rebuilds the JBIG2/HEIC scan into clean sRGB JPEG under 1.90 MB without freezing your browser.</li>
           </ul>
+
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Fix Your Form I-864 in 60 Seconds</h3>
+              <p>Rebuild pages cleanly and shrink safely under 2 MB on your device.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/nvc-ceac-pdf-fixer-2mb/">Open Free Tool &rarr;</a>
+          </div>
 
           <h2 id="irs-transcript">IRS Tax Return Transcript Special Fix: Why 300 KB IRS PDFs Fail &amp; Avoiding 100-Page 1040 Bloat</h2>
           <p>
@@ -385,7 +389,8 @@
             </details>
             <details class="dq-faq-item">
               <summary>Is Microsoft Print to PDF enough to fix CEAC Invalid Image Detected?</summary>
-              <div class="dq-faq-body"><p>Microsoft Print to PDF removes AcroForm layers and owner encryption, which solves many Invalid Image errors, but it frequently bloats a 10-page Form I-864 to 4&ndash;8 MB—violating CEAC&rsquo;s 2 MB ceiling. Pair it with Docqly&rsquo;s client-side CEAC Fixer to hit under 1.90 MB.</p></div>
+              <div class="dq-faq-body"><p>Microsoft Print to PDF removes AcroForm layers and owner encryption, which solves many Invalid Image errors, but it frequently bloats a 10-page Form I-864 to 4&ndash;8 MB—violating CEAC&rsquo;s 2 MB ceiling.</p>
+          <p>Pair it with Docqly&rsquo;s client-side CEAC Fixer to hit under 1.90 MB.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Should Form I-864 be signed electronically or with wet ink before uploading to CEAC?</summary>
@@ -466,6 +471,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=4.0" defer></script>
+  <script src="/assets/js/site.js?v=5.0" defer></script>
 </body>
 </html>

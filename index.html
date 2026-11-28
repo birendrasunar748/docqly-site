@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Docqly — Zero-Upload Portal PDF Pre-Flight, Compressor &amp; Flattener</title>
-  <meta name="description" content="Prepare PDFs for Canada IRCC (4MB/2MB), NVC CEAC (2MB), and USCIS (6MB/12MB) 100% client-side in your browser. 0 bytes uploaded — works in Airplane Mode.">
+  <title>Docqly — Shrink &amp; Fix Visa PDFs Privately (IRCC, NVC, USCIS)</title>
+  <meta name="description" content="Shrink PDFs under 4MB for IRCC, fix NVC CEAC 2MB errors, clean USCIS filenames, and flatten forms. Files stay on your device — no upload, no signup.">
   <link rel="canonical" href="https://docqly.com/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1D4ED8">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="Docqly — Zero-Upload Portal PDF Pre-Flight &amp; Auto-Fix Suite">
-  <meta property="og:description" content="Compress, sanitize filenames, fix NVC CEAC Invalid Image errors, and flatten fillable PDFs 100% locally in your browser.">
+  <meta property="og:title" content="Docqly — Shrink &amp; Fix Visa PDFs Privately">
+  <meta property="og:description" content="Prepare PDFs for Canada IRCC, NVC CEAC, and USCIS right on your device. No upload, no signup.">
   <meta property="og:url" content="https://docqly.com/">
   <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=4.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=5.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,7 +32,7 @@
         "url": "https://docqly.com/",
         "logo": "https://docqly.com/assets/favicon.svg",
         "email": "support@docqly.com",
-        "description": "Privacy-first, 100% client-side document pre-flight, compression, and flattening toolkit for Canada IRCC, NVC CEAC, and USCIS online portals."
+        "description": "Private, on-device PDF compressor, fixer, and flattener for Canada IRCC, NVC CEAC, and USCIS online portals."
       },
       {
         "@type": "WebSite",
@@ -43,22 +44,21 @@
   </script>
 </head>
 <body>
-  <a class="dq-skip-link" href="#main-content">Skip to main content</a>
+  <a class="dq-skip-link" href="#main-content">Skip to PDF tool</a>
 
   <header class="dq-header">
     <div class="dq-container dq-header-inner">
       <a class="dq-brand" href="/" aria-label="Docqly Home">
-        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
         <span>Docqly</span>
       </a>
 
       <nav class="dq-nav" aria-label="Primary Navigation">
         <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
-        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
-        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
-        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/guides/">Guides</a>
-        <a href="/about/">About</a>
       </nav>
 
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
@@ -72,339 +72,339 @@
 
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/" aria-current="page">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
-      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
-      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
-      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/guides/">Guides</a>
       <div class="dq-nav-divider"></div>
-      <a href="/guides/">Official Portal Guides</a>
-      <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact Support</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a>
     </nav>
   </header>
 
   <main id="main-content">
-    <section class="dq-hero">
+    <!-- Calm Above-the-Fold Live Interactive PDF Tool -->
+    <section class="dq-hero-calm">
       <div class="dq-container">
-        <div class="dq-hero-head">
-          <span class="dq-eyebrow">0 Bytes Uploaded &bull; Works in Airplane Mode</span>
-          <h1>Official Portal PDF Pre-Flight &amp; Auto-Fix Suite</h1>
-          <p class="dq-hero-lead">
-            Compress oversized scans, fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; errors, sanitize USCIS filenames, and flatten fillable PDFs <strong>100% locally in your browser RAM</strong>. Your passports, tax returns, and forms never leave your device.
-          </p>
-          <ul class="dq-trust-list">
-            <li>
-              <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Zero server uploads (verifiable offline)
-            </li>
-            <li>
-              <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Try instantly with local Sample PDFs
-            </li>
-            <li>
-              <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Adobe XFA IMM barcode protection
-            </li>
-          </ul>
+        <div class="dq-hero-centered">
+          <h1>Shrink &amp; Fix Visa PDFs &mdash; 100% Private</h1>
+          <p>Files stay on your device. No upload, no signup.</p>
         </div>
 
-        <!-- 1-Tap Quick Portal Selector (Above the Fold) -->
-        <div class="dq-quick-portal" aria-label="Quick Portal Selector">
-          <div class="dq-quick-portal-head">
-            <span class="dq-quick-portal-title">1-Tap Quick Portal Selector — Choose Your Upload Target:</span>
-            <span class="dq-verified-badge">Limits Verified: November 2026</span>
-          </div>
-          <div class="dq-quick-grid">
-            <a class="dq-quick-tile" href="/ircc-pdf-compressor-4mb/">
-              <div>
-                <div class="dq-quick-tile-top">
-                  <span class="dq-tile-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-                  </span>
-                  <span class="dq-quick-pill">IRCC</span>
-                </div>
-                <strong>IRCC 4MB / 2MB</strong>
-                <span class="dq-quick-sub">Secure, PR &amp; Web Form</span>
-              </div>
-            </a>
+        <div class="dq-tool-shell-wrap">
+          <div id="dq-tool-root" class="dq-tool-card-shell" data-tool="ircc" data-default-preset="ircc-4mb">
+            <!-- 4-Tab Portal Switcher -->
+            <div class="dq-portal-tabs" role="tablist" aria-label="Choose your portal">
+              <button type="button" role="tab" aria-selected="true" class="dq-portal-tab is-active" data-switch-tool="ircc">IRCC 4MB</button>
+              <button type="button" role="tab" aria-selected="false" class="dq-portal-tab" data-switch-tool="ceac">NVC 2MB</button>
+              <button type="button" role="tab" aria-selected="false" class="dq-portal-tab" data-switch-tool="uscis">USCIS 6MB</button>
+              <button type="button" role="tab" aria-selected="false" class="dq-portal-tab" data-switch-tool="flatten">Flatten PDF</button>
+            </div>
 
-            <a class="dq-quick-tile" href="/nvc-ceac-pdf-fixer-2mb/">
-              <div>
-                <div class="dq-quick-tile-top">
-                  <span class="dq-tile-icon dq-tile-icon-ok" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  </span>
-                  <span class="dq-quick-pill dq-quick-pill-ok">CEAC</span>
-                </div>
-                <strong>NVC CEAC 2MB</strong>
-                <span class="dq-quick-sub">Fix Invalid Image Error</span>
+            <!-- Live Dropzone -->
+            <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select a PDF file from your device">
+              <div class="dq-dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <path d="M12 18v-6"></path>
+                  <path d="M9 15l3-3 3 3"></path>
+                </svg>
               </div>
-            </a>
+              <div class="dq-dropzone-title">Drop your PDF here</div>
+              <div class="dq-dropzone-actions">
+                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select PDF</button>
+                <button id="dq-sample-btn" class="dq-btn dq-btn-secondary dq-btn-lg" type="button">Try Demo File</button>
+              </div>
+              <div class="dq-privacy-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Files stay on your device &bull; Private</span>
+              </div>
+              <input id="dq-file-input" class="dq-file-input" type="file" accept=".pdf,application/pdf">
+            </div>
 
-            <a class="dq-quick-tile" href="/uscis-pdf-prep-tool/">
-              <div>
-                <div class="dq-quick-tile-top">
-                  <span class="dq-tile-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                  </span>
-                  <span class="dq-quick-pill">USCIS</span>
-                </div>
-                <strong>USCIS 6MB / 12MB</strong>
-                <span class="dq-quick-sub">I-765 + Filename Fix</span>
-              </div>
-            </a>
+            <div id="dq-error-box" class="dq-error-box" role="alert"></div>
 
-            <a class="dq-quick-tile" href="/flatten-pdf-offline/">
-              <div>
-                <div class="dq-quick-tile-top">
-                  <span class="dq-tile-icon dq-tile-icon-teal" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                  </span>
-                  <span class="dq-quick-pill dq-quick-pill-ok">OFFLINE</span>
+            <!-- Progressive Disclosure Workspace (Simple Normal View) -->
+            <div id="dq-workspace" class="dq-workspace">
+              <!-- 1. Compact File Summary -->
+              <div class="dq-file-bar">
+                <div class="dq-file-meta">
+                  <div id="dq-file-name" class="dq-file-name">document.pdf</div>
+                  <div id="dq-file-stats" class="dq-file-stats dq-tabular">0 MB &rarr; Safe under 4 MB</div>
                 </div>
-                <strong>Flatten PDF</strong>
-                <span class="dq-quick-sub">Lock Forms + XFA Guard</span>
+                <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary dq-btn-compact" type="button">Change</button>
               </div>
-            </a>
+
+              <!-- 2. Calm 1-Line Status (OR Critical Alert only if Locked/XFA) -->
+              <div class="dq-ready-row">
+                <span id="dq-ready-status" class="dq-ready-pill">&check; Ready to optimize</span>
+              </div>
+
+              <div id="dq-lock-alert" class="dq-lock-alert" role="alert">
+                <h3>Password-Protected PDF</h3>
+                <p>Immigration portals reject locked PDFs. Open this file in Chrome, choose Print &rarr; Save as PDF to unlock it, then select it again.</p>
+              </div>
+
+              <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
+                <h3>Official Interactive IRCC Form Detected</h3>
+                <p>Official IMM forms (like IMM 5257) contain barcode data that breaks if flattened. Upload the original saved form instead unless you only need a visual copy.</p>
+                <label class="dq-xfa-confirm">
+                  <input id="dq-xfa-confirm-checkbox" type="checkbox">
+                  <span>I understand &mdash; continue anyway.</span>
+                </label>
+              </div>
+
+              <!-- 3. Single Clear Primary Action Button -->
+              <div class="dq-action-row">
+                <button id="dq-compress-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button" disabled>Compress PDF Now</button>
+                <button id="dq-cancel-btn" class="dq-btn dq-btn-secondary dq-btn-full" type="button" style="display: none;">Cancel</button>
+              </div>
+
+              <!-- Progress Bar -->
+              <div id="dq-progress-box" class="dq-progress-box" aria-live="polite">
+                <div class="dq-progress-top">
+                  <span id="dq-progress-label">Preparing your PDF...</span>
+                  <span id="dq-progress-pct" class="dq-tabular">0%</span>
+                </div>
+                <div class="dq-progress-track">
+                  <div id="dq-progress-fill" class="dq-progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- Collapsed Advanced Settings (Closed by Default) -->
+              <details class="dq-advanced-box">
+                <summary class="dq-advanced-summary">Advanced Settings</summary>
+                <div class="dq-advanced-body">
+                  <div class="dq-options-grid">
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-grayscale" type="checkbox">
+                      <span>
+                        <span class="dq-toggle-title">Black &amp; White Mode</span>
+                        <span class="dq-toggle-desc">Smaller size &amp; sharper text</span>
+                      </span>
+                    </label>
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-metadata" type="checkbox" checked>
+                      <span>
+                        <span class="dq-toggle-title">Lock Forms &amp; Clean Info</span>
+                        <span class="dq-toggle-desc">Keeps typed answers visible</span>
+                      </span>
+                    </label>
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-sanitize" type="checkbox" checked>
+                      <span>
+                        <span class="dq-toggle-title">Clean Filename</span>
+                        <span class="dq-toggle-desc">Removes blocked symbols</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="dq-custom-inline">
+                    <label for="dq-custom-value">Custom Size Limit:</label>
+                    <input id="dq-custom-value" type="number" min="0.2" max="500" step="0.1" placeholder="e.g. 3.5" aria-label="Custom size value">
+                    <select id="dq-custom-unit" aria-label="Size unit">
+                      <option value="MB" selected>MB</option>
+                      <option value="KB">KB</option>
+                    </select>
+                  </div>
+
+                  <div class="dq-preflight">
+                    <div class="dq-preflight-head">
+                      <h3>File Check (Size, Password &amp; Form)</h3>
+                    </div>
+                    <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
+                  </div>
+
+                  <div class="dq-privacy-mini">
+                    <span>0 bytes uploaded &bull; Works offline</span>
+                    <span id="dq-proof-bytes-local" class="dq-tabular">0 KB on your device</span>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Clean Result Box -->
+              <div id="dq-result-panel" class="dq-result-panel">
+                <div class="dq-result-simple">
+                  <h2 id="dq-result-headline" class="dq-result-headline">Ready!</h2>
+                  <p id="dq-result-sub" class="dq-result-sub">Safely under the portal limit. Tap Download PDF to save.</p>
+                  <div class="dq-download-row">
+                    <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="document_docqly.pdf">Download PDF</a>
+                    <button id="dq-toggle-preview-btn" class="dq-btn dq-btn-secondary" type="button" aria-expanded="false" aria-controls="dq-preview-box">Preview PDF</button>
+                  </div>
+                  <div class="dq-result-meta-foot">
+                    <span id="dq-output-filename" class="dq-output-filename">document_docqly.pdf</span>
+                    <button id="dq-reset-btn" class="dq-link-reset" type="button">Process another PDF</button>
+                  </div>
+                </div>
+
+                <!-- On-Demand Preview (Hidden until user clicks "Preview PDF") -->
+                <div id="dq-preview-box" class="dq-preview-box" hidden>
+                  <div class="dq-preview-bar">
+                    <span id="dq-preview-page-info" class="dq-preview-title">Page 1 of 1</span>
+                    <div class="dq-preview-controls">
+                      <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" disabled>&larr; Prev</button>
+                      <button id="dq-next-page-btn" class="dq-preview-btn" type="button" disabled>Next &rarr;</button>
+                      <button id="dq-zoom-1x-btn" class="dq-preview-btn is-active" type="button">1&times; Fit</button>
+                      <button id="dq-zoom-2x-btn" class="dq-preview-btn" type="button">2&times; Zoom</button>
+                    </div>
+                  </div>
+                  <div id="dq-preview-viewport" class="dq-preview-viewport">
+                    <canvas id="dq-preview-canvas" class="dq-preview-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- All 4 Live Interactive Tools -->
-    <section class="dq-section" id="tools">
+    <!-- Clean 3-Step Visual -->
+    <section class="dq-section">
       <div class="dq-container">
-        <div class="dq-section-head">
-          <h2>4 Live Client-Side Portal Document Tools</h2>
-          <p>
-            Every tool runs directly inside your browser using our shared mobile-safe PDF engine. Test any tool immediately with our built-in local Sample PDF before selecting personal records.
-          </p>
+        <div class="dq-section-head-centered">
+          <h2>Ready in 3 Simple Steps</h2>
+        </div>
+        <div class="dq-steps-grid">
+          <div class="dq-step-simple">
+            <span class="dq-step-num">1</span>
+            <h3>Choose Portal</h3>
+            <p>Pick IRCC 4MB, NVC 2MB, USCIS 6MB, or Flatten.</p>
+          </div>
+          <div class="dq-step-simple">
+            <span class="dq-step-num">2</span>
+            <h3>Select PDF</h3>
+            <p>Drop your scan or test with our Demo File.</p>
+          </div>
+          <div class="dq-step-simple">
+            <span class="dq-step-num">3</span>
+            <h3>Download</h3>
+            <p>Save your clean, portal-ready PDF in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Dedicated Portal Tools (1 Short Line Each) -->
+    <section class="dq-section dq-section-alt">
+      <div class="dq-container">
+        <div class="dq-section-head-centered">
+          <h2>Dedicated Portal Tools</h2>
+          <p>Preset for exact government limits &mdash; always free and private.</p>
         </div>
 
         <div class="dq-tool-grid">
-          <article class="dq-tool-card">
+          <article class="dq-tool-card dq-compact-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Tool T1 &bull; Canada IRCC</span>
-              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
+              <span class="dq-portal-label">Canada IRCC</span>
+              <span class="dq-status-tag dq-status-live">Under 4 MB</span>
             </div>
-            <h3>IRCC 4MB / 2MB / 5MB PDF Compressor</h3>
-            <p>
-              Calibrated 3&ndash;5% below official IRCC ceilings so binary MiB vs decimal MB rounding never causes last-minute rejection on Express Entry, Study Permit, Visitor Visa, or Citizenship uploads.
-            </p>
-            <ul class="dq-feature-bullets">
-              <li>6-Point Pre-Flight Inspector + Adobe XFA IMM barcode guard</li>
-              <li>Mobile-safe Sampling Compression + Grayscale Scan Mode</li>
-              <li>Never-Bigger-File Guard + 2x Zoom Legibility Inspector</li>
-            </ul>
-            <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Open IRCC Compressor &rarr;</a>
+            <h3>IRCC PDF Compressor</h3>
+            <p>Shrink large scans under 4 MB or 2 MB while keeping text sharp.</p>
+            <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Open IRCC Tool &rarr;</a>
           </article>
 
-          <article class="dq-tool-card">
+          <article class="dq-tool-card dq-compact-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Tool T2 &bull; NVC / CEAC</span>
-              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
+              <span class="dq-portal-label">U.S. NVC CEAC</span>
+              <span class="dq-status-tag dq-status-live">Under 2 MB</span>
             </div>
-            <h3>NVC CEAC 2MB &amp; Invalid Image Fixer</h3>
-            <p>
-              Resolves the notorious CEAC <code>&ldquo;Invalid Image Detected&rdquo;</code> upload error on Form I-864 Affidavit of Support and civil scans by re-encoding pages to clean sRGB baseline JPEG under 1.90 MB.
-            </p>
-            <ul class="dq-feature-bullets">
-              <li>Auto-flattens interactive Form I-864 fields &amp; strips CMYK/JBIG2</li>
-              <li>Strict 2 MB (&le; 1.90 MB), 1 MB, and 500 KB CEAC presets</li>
-              <li>Instant Sample I-864 Demo + 2x Zoom stamp verification</li>
-            </ul>
-            <a class="dq-btn dq-btn-primary" href="/nvc-ceac-pdf-fixer-2mb/">Open NVC CEAC Fixer &rarr;</a>
+            <h3>NVC CEAC 2MB Image Fixer</h3>
+            <p>Fix &ldquo;Invalid Image Detected&rdquo; errors and fit Form I-864 under 2 MB.</p>
+            <a class="dq-btn dq-btn-primary" href="/nvc-ceac-pdf-fixer-2mb/">Open NVC Tool &rarr;</a>
           </article>
 
-          <article class="dq-tool-card">
+          <article class="dq-tool-card dq-compact-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Tool T3 &bull; USCIS Online</span>
-              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
+              <span class="dq-portal-label">USCIS Online</span>
+              <span class="dq-status-tag dq-status-live">6 MB / 12 MB</span>
             </div>
-            <h3>USCIS 6MB / 12MB Pre-Flight &amp; Sanitizer</h3>
-            <p>
-              Prepares Form I-765 (OPT) and USCIS online evidence packets for strict 6 MB and 12 MB caps, catches encrypted PDFs, flattens fillable fields, and strips forbidden filename characters.
-            </p>
-            <ul class="dq-feature-bullets">
-              <li>Strict USCIS ASCII filename sanitizer <code>[A-Za-z0-9 ._-()]</code></li>
-              <li>Non-encryption lock check + AcroForm flattening</li>
-              <li>6 MB (I-765/OPT) and 12 MB USCIS presets + 2x Zoom preview</li>
-            </ul>
-            <a class="dq-btn dq-btn-primary" href="/uscis-pdf-prep-tool/">Open USCIS Prep Tool &rarr;</a>
+            <h3>USCIS PDF Prep Tool</h3>
+            <p>Clean blocked filename symbols and shrink OPT packets under 6 MB.</p>
+            <a class="dq-btn dq-btn-primary" href="/uscis-pdf-prep-tool/">Open USCIS Tool &rarr;</a>
           </article>
 
-          <article class="dq-tool-card">
+          <article class="dq-tool-card dq-compact-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Tool T4 &bull; All Portals</span>
-              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
+              <span class="dq-portal-label">All Portals</span>
+              <span class="dq-status-tag dq-status-live">Offline</span>
             </div>
-            <h3>Offline Fillable PDF Flattener &amp; XFA Guard</h3>
-            <p>
-              Permanently locks typed AcroForm text, checkboxes, and digital annotations into crisp static pages at 150 DPI or 200 DPI so government reviewers never open a blank form.
-            </p>
-            <ul class="dq-feature-bullets">
-              <li>Detects Adobe XFA dynamic IMM forms before flattening</li>
-              <li>150 DPI, 200 DPI archival, or Flatten + Under 4MB/2MB modes</li>
-              <li>Strips hidden PDF metadata locally in browser RAM</li>
-            </ul>
-            <a class="dq-btn dq-btn-primary" href="/flatten-pdf-offline/">Open Offline Flattener &rarr;</a>
+            <h3>Offline PDF Flattener</h3>
+            <p>Lock fillable form answers permanently so portals never show blank fields.</p>
+            <a class="dq-btn dq-btn-primary" href="/flatten-pdf-offline/">Open Flattener &rarr;</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Verified Official Portal Matrix (Stacked Mobile Cards on <720px) -->
-    <section class="dq-section dq-section-alt" id="portal-rules">
+    <!-- Visual Privacy Proof Diagram -->
+    <section class="dq-section">
       <div class="dq-container">
-        <div class="dq-section-head">
-          <div class="dq-verified-row">
-            <span class="dq-verified-badge">Last Verified: November 2026</span>
-            <span>All figures cross-checked against official .ca and .gov documentation</span>
-          </div>
-          <h2>Verified Official Portal Upload Limits</h2>
-          <p>
-            Every Docqly preset targets 3&ndash;5% below the published portal ceiling to protect you from binary MiB vs decimal MB rounding rejections.
-          </p>
+        <div class="dq-section-head-centered">
+          <h2>Zero-Upload Privacy</h2>
+          <p>Your passport, tax forms, and IDs never touch any server.</p>
         </div>
-
-        <div class="dq-table-wrap">
-          <table class="dq-table dq-table-responsive">
-            <thead>
-              <tr>
-                <th>Portal / System</th>
-                <th>Max PDF Size</th>
-                <th>Accepted Formats</th>
-                <th>Critical Compliance Rules</th>
-                <th>Official Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="Portal / System"><strong>Canada IRCC (Secure / PR / Citizenship / Asylum)</strong></td>
-                <td data-label="Max PDF Size" class="dq-tabular"><strong>4 MB</strong> per file<br>(5 MB IRCC Portal; 2 MB Web Form)</td>
-                <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                <td data-label="Critical Compliance Rules">No password protection; keep validated IMM XFA barcode forms intact. <a href="/ircc-pdf-compressor-4mb/">Use IRCC Tool &rarr;</a></td>
-                <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help #1123</a> &bull; <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">#1213</a></td>
-              </tr>
-              <tr>
-                <td data-label="Portal / System"><strong>NVC / CEAC (<code>ceac.state.gov</code>)</strong></td>
-                <td data-label="Max PDF Size" class="dq-tabular"><strong>2 MB</strong> per document</td>
-                <td data-label="Accepted Formats">PDF, JPG</td>
-                <td data-label="Critical Compliance Rules">Must be unencrypted, flattened standard PDF to avoid &ldquo;Invalid Image Detected&rdquo;. <a href="/nvc-ceac-pdf-fixer-2mb/">Use CEAC Fixer &rarr;</a></td>
-                <td data-label="Official Source"><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html" target="_blank" rel="noopener noreferrer">Travel.State.gov NVC</a></td>
-              </tr>
-              <tr>
-                <td data-label="Portal / System"><strong>USCIS Online Filing</strong></td>
-                <td data-label="Max PDF Size" class="dq-tabular"><strong>6 MB</strong> (Form I-765/OPT)<br><strong>12 MB</strong> (select forms)</td>
-                <td data-label="Accepted Formats">PDF, JPG, JPEG, TIF, TIFF</td>
-                <td data-label="Critical Compliance Rules">No encrypted PDFs; ASCII filenames only <code>[A-Za-z0-9 ._-()]</code>; flatten fillable PDFs. <a href="/uscis-pdf-prep-tool/">Use USCIS Tool &rarr;</a></td>
-                <td data-label="Official Source"><a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS.gov Filing Tips</a></td>
-              </tr>
-              <tr>
-                <td data-label="Portal / System"><strong>Canada &amp; US Digital Visa Photos</strong></td>
-                <td data-label="Max PDF Size" class="dq-tabular"><strong>&le; 240 KB</strong> (US DS-160)<br><strong>200 KB &ndash; 5 MB</strong> (Canada)</td>
-                <td data-label="Accepted Formats">JPEG / JPG</td>
-                <td data-label="Critical Compliance Rules">DS-160 requires 600&times;600 to 1200&times;1200 px square sRGB JPEG without digital filters.</td>
-                <td data-label="Official Source"><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">US State Dept</a> &bull; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <figure class="dq-figure dq-figure-centered">
+          <img src="/assets/images/docqly-zero-upload-architecture.webp" alt="Diagram showing Docqly processing PDFs privately on your device with zero uploads to any cloud server" width="1200" height="675" loading="lazy" decoding="async">
+          <figcaption>Docqly runs inside your browser &mdash; it even works in Airplane Mode.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Phase 2 Official Portal Troubleshooting Guides -->
-    <section class="dq-section" id="guides">
+    <!-- Helpful Guides (1 Short Line Each) -->
+    <section class="dq-section dq-section-alt">
       <div class="dq-container">
-        <div class="dq-section-head">
-          <h2>Official Portal Troubleshooting &amp; Rule Guides</h2>
-          <p>
-            Fact-checked, source-linked technical walkthroughs explaining exact portal limits and how to fix common upload rejections locally.
-          </p>
+        <div class="dq-section-head-centered">
+          <h2>Step-by-Step Portal Guides</h2>
+          <p>Clear answers for common upload rejections and limits.</p>
         </div>
 
         <div class="dq-guide-grid">
-          <article class="dq-guide-card">
-            <div class="dq-card-head"><span class="dq-portal-label">IRCC Optimization Guide</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
-            <h3>How to Compress a 40MB Scanned PDF to Under 4MB for IRCC Without Blurring Text</h3>
-            <p>
-              Step-by-step DPI, grayscale, and blank-page workflow to shrink heavy 300 DPI passport and bank packets under 4 MB while preserving stamp sharpness.
-            </p>
+          <article class="dq-guide-card dq-compact-card">
+            <h3>Shrink a 40 MB Scan to 4 MB for IRCC</h3>
+            <p>Keep passports, stamps, and bank statements crisp under 4 MB.</p>
             <a class="dq-guide-link" href="/guides/ircc-compress-40mb-to-4mb/">Read Guide &rarr;</a>
           </article>
 
-          <article class="dq-guide-card">
-            <div class="dq-card-head"><span class="dq-portal-label">IRCC Rule Reference</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
-            <h3>IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026)</h3>
-            <p>
-              Compare every Canada IRCC portal cap—Secure Account, PR Portal, IRCC Portal New, and Web Form—plus why 3.95 MB files still get rejected.
-            </p>
+          <article class="dq-guide-card dq-compact-card">
+            <h3>IRCC Size Limits: 2 MB vs 4 MB vs 5 MB</h3>
+            <p>Check the exact limit for your IRCC portal and avoid rounding errors.</p>
             <a class="dq-guide-link" href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">Read Guide &rarr;</a>
           </article>
 
-          <article class="dq-guide-card">
-            <div class="dq-card-head"><span class="dq-portal-label">NVC / CEAC Error Fix</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
-            <h3>How to Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; Error on Form I-864 PDFs</h3>
-            <p>
-              Exact root causes behind CEAC Form I-864 rejections (CMYK, JBIG2, unflattened AcroForm layers) and how local sRGB flattening fixes them in seconds.
-            </p>
+          <article class="dq-guide-card dq-compact-card">
+            <h3>Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo;</h3>
+            <p>Why Form I-864 gets rejected and how to fix it in 60 seconds.</p>
             <a class="dq-guide-link" href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Read Guide &rarr;</a>
           </article>
 
-          <article class="dq-guide-card">
-            <div class="dq-card-head"><span class="dq-portal-label">USCIS Compliance Checklist</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
-            <h3>USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption &amp; Filename Checklist</h3>
-            <p>
-              Verified Form I-765 (OPT) 6 MB vs 12 MB limits, allowed ASCII filename characters, encryption removal, and pre-upload verification steps.
-            </p>
+          <article class="dq-guide-card dq-compact-card">
+            <h3>USCIS PDF Size &amp; Filename Rules</h3>
+            <p>Avoid blocked symbols, password locks, and 6 MB OPT upload errors.</p>
             <a class="dq-guide-link" href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">Read Guide &rarr;</a>
           </article>
         </div>
       </div>
     </section>
-
-    <!-- Zero-Upload Architecture -->
-    <section class="dq-section dq-section-alt">
-      <div class="dq-container">
-        <div class="dq-section-head">
-          <h2>Why Applicants Trust Docqly Over Cloud PDF Websites</h2>
-          <p>
-            Cloud PDF tools require uploading passports, national IDs, and tax filings to third-party servers. Docqly runs entirely in browser memory and can be verified offline.
-          </p>
-        </div>
-
-        <figure class="dq-figure" style="max-width: 880px; margin: 0 0 24px;">
-          <img src="/assets/images/docqly-zero-upload-architecture.webp" alt="Comparison diagram showing Docqly 100% client-side browser RAM PDF processing with 0 bytes uploaded versus traditional cloud PDF servers" width="1200" height="675" loading="lazy" decoding="async">
-          <figcaption>Docqly executes pdf.js rendering, ArrayBuffer inspection, and pdf-lib output strictly inside local browser memory &mdash; verifiable in Airplane Mode and Browser DevTools.</figcaption>
-        </figure>
-
-        <div class="dq-steps-grid">
-          <div class="dq-step-card">
-            <span class="dq-step-num">1</span>
-            <h3>Test With Sample PDF First</h3>
-            <p>
-              Don&rsquo;t want to test with your real passport? Click <strong>Try With Sample PDF</strong> on any tool to generate a local demo scan in RAM and verify every feature safely.
-            </p>
-          </div>
-          <div class="dq-step-card">
-            <span class="dq-step-num">2</span>
-            <h3>Verify Airplane-Mode Privacy</h3>
-            <p>
-              Every tool displays a live <strong>0 Bytes Uploaded</strong> proof bar. Turn on Airplane Mode after the page loads and watch compression still complete locally.
-            </p>
-          </div>
-          <div class="dq-step-card">
-            <span class="dq-step-num">3</span>
-            <h3>2x Zoom Before Downloading</h3>
-            <p>
-              Inspect the real compressed or flattened PDF at 2x magnification on mobile or desktop to confirm dates, barcodes, and stamps remain legible before uploading.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div id="dq-sticky-bar" class="dq-sticky-bar" aria-live="polite">
+    <div class="dq-container dq-sticky-inner">
+      <div class="dq-sticky-meta">
+        <span id="dq-sticky-status" class="dq-sticky-status">Safe under 4 MB</span>
+        <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">Select PDF</span>
+      </div>
+      <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button" disabled>Compress Now</button>
+      <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download="document_docqly.pdf" style="display: none;">Download PDF</a>
+    </div>
+  </div>
 
   <footer class="dq-footer">
     <div class="dq-container">
@@ -415,7 +415,7 @@
             <span>Docqly</span>
           </a>
           <p class="dq-footer-desc">
-            100% client-side portal PDF tools. 0 bytes uploaded &mdash; works in Airplane Mode.
+            Private, on-device PDF tools for immigration portals. Files never leave your device.
           </p>
         </div>
 
@@ -423,9 +423,9 @@
           <div>
             <h3 class="dq-footer-heading">Portal Tools</h3>
             <ul class="dq-footer-links">
-              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
-              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
-              <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep</a></li>
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
             </ul>
           </div>
@@ -446,11 +446,12 @@
 
       <div class="dq-footer-bottom">
         <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
-        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly on your device.</p>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=4.0" defer></script>
+  <script src="/assets/js/site.js?v=5.0" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=5.0" defer></script>
 </body>
 </html>
