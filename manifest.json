@@ -1,0 +1,39 @@
+{
+  "name": "Docqly — Zero-Upload Portal PDF Tools",
+  "short_name": "Docqly",
+  "description": "100% client-side PDF compressor, pre-flight checker, and flattener for Canada IRCC, NVC CEAC, and USCIS portals. Works offline with zero uploads.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "IRCC 4MB/2MB Compressor",
+      "short_name": "IRCC 4MB",
+      "url": "/ircc-pdf-compressor-4mb/"
+    },
+    {
+      "name": "NVC CEAC 2MB Fixer",
+      "short_name": "CEAC 2MB",
+      "url": "/nvc-ceac-pdf-fixer-2mb/"
+    },
+    {
+      "name": "USCIS 6MB/12MB Prep",
+      "short_name": "USCIS Prep",
+      "url": "/uscis-pdf-prep-tool/"
+    },
+    {
+      "name": "Offline PDF Flattener",
+      "short_name": "Flatten PDF",
+      "url": "/flatten-pdf-offline/"
+    }
+  ]
+}

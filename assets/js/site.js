@@ -1,4 +1,4 @@
-/* Docqly.com — Minimal Site Navigation & Contact Form Helper */
+/* Docqly.com — Minimal Site Navigation, Privacy Verification Drawer & Contact Helper */
 (function () {
   'use strict';
 
@@ -11,6 +11,30 @@
       menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
   }
+
+  // Live Online / Airplane Mode Status + Privacy Verification Drawer
+  var proofToggle = document.getElementById('dq-proof-toggle');
+  var proofDrawer = document.getElementById('dq-proof-drawer');
+  if (proofToggle && proofDrawer) {
+    proofToggle.addEventListener('click', function () {
+      var open = proofDrawer.classList.toggle('is-open');
+      proofToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      proofToggle.textContent = open ? 'Hide Verification' : 'Verify Privacy';
+    });
+  }
+
+  function updateNetworkIndicator() {
+    var netPill = document.getElementById('dq-net-pill');
+    if (!netPill) return;
+    if (navigator.onLine === false) {
+      netPill.textContent = 'Offline / Airplane Mode Active';
+    } else {
+      netPill.textContent = 'Airplane-Mode Ready';
+    }
+  }
+  updateNetworkIndicator();
+  window.addEventListener('online', updateNetworkIndicator);
+  window.addEventListener('offline', updateNetworkIndicator);
 
   // Contact page client-side mailto & validation handler
   var contactForm = document.getElementById('dq-contact-form');
@@ -49,7 +73,6 @@
     });
   }
 
-  // Copy email helper button on Contact page
   var copyEmailBtn = document.getElementById('dq-copy-email');
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', function () {

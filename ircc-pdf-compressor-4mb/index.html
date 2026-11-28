@@ -4,15 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IRCC PDF Compressor (Under 4MB &amp; 2MB — No Upload) | Docqly</title>
-  <meta name="description" content="Compress PDFs under 4MB or 2MB for Canada IRCC portals. 100% client-side, no upload, with 6-point pre-flight check &amp; XFA guard.">
+  <meta name="description" content="Compress PDFs under 4MB or 2MB for Canada IRCC portals. 100% client-side, 0 bytes uploaded, with 6-point pre-flight check &amp; XFA guard.">
   <link rel="canonical" href="https://docqly.com/ircc-pdf-compressor-4mb/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
   <meta property="og:title" content="IRCC PDF Compressor (Under 4MB &amp; 2MB — No Upload)">
-  <meta property="og:description" content="100% client-side Canada IRCC PDF compressor with 6-point pre-flight inspection, Adobe XFA IMM form guard, mobile-safe sampling, and 2x Zoom preview.">
+  <meta property="og:description" content="100% client-side Canada IRCC PDF compressor with 6-point pre-flight check, Adobe XFA IMM guard, Sample PDF demo, and 2x Zoom preview.">
   <meta property="og:url" content="https://docqly.com/ircc-pdf-compressor-4mb/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/og-image.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -28,15 +32,11 @@
         "url": "https://docqly.com/ircc-pdf-compressor-4mb/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (Web Browser)",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
-          "100% Client-Side Browser Processing (Zero Server Upload)",
-          "6-Point Pre-Flight Compliance Check Before Compressing",
-          "Adobe XFA Dynamic IMM Form Detection and Safety Guard",
+          "100% Client-Side Browser Processing (0 Bytes Uploaded — Works in Airplane Mode)",
+          "Try With Local Sample PDF Demo Generator",
+          "6-Point Pre-Flight Compliance Inspector with Adobe XFA IMM Guard",
           "Mobile-Safe Sampling Compression Engine",
           "Never-Bigger-File Guard and 2x Zoom Legibility Preview"
         ]
@@ -73,7 +73,7 @@
             "name": "Are my passport and bank statements uploaded to Docqly servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Every byte of inspection, rendering, compression, and preview runs strictly inside your browser's local RAM using pdf.js and pdf-lib. You can disconnect your internet connection after the page loads and the tool will still compress your PDF."
+              "text": "No. Every byte of inspection, rendering, compression, and preview runs strictly inside your browser's local RAM using pdf.js and pdf-lib. You can turn on Airplane Mode after the page loads and the tool will still compress your PDF."
             }
           },
           {
@@ -107,28 +107,32 @@
         <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
         <span>Docqly</span>
       </a>
-
       <nav class="dq-nav" aria-label="Primary Navigation">
-        <a href="/">Home</a>
-        <a href="/ircc-pdf-compressor-4mb/" aria-current="page">IRCC 4MB Compressor</a>
+        <a href="/ircc-pdf-compressor-4mb/" aria-current="page">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
+        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/guides/">Guides</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
       </nav>
-
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
     </div>
-
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/" aria-current="page">IRCC 4MB/2MB Compressor</a>
+      <a href="/ircc-pdf-compressor-4mb/" aria-current="page">IRCC 4MB / 2MB PDF Compressor</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
+      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/guides/">Official Portal Guides</a>
       <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact</a>
+      <a href="/contact/">Contact Support</a>
       <a href="/privacy-policy/">Privacy Policy</a>
     </nav>
   </header>
@@ -142,12 +146,44 @@
           <span>IRCC 4MB &amp; 2MB PDF Compressor</span>
         </nav>
 
-        <div class="dq-privacy-strip" role="status">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <span>100% Client-Side Processing — Files Never Leave Your Device (Zero Server Upload)</span>
+        <!-- Live Privacy Proof Bar + Interactive Verification Drawer -->
+        <div class="dq-proof-bar" role="region" aria-label="Live Privacy Verification">
+          <div class="dq-proof-main">
+            <div class="dq-proof-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>0 Bytes Uploaded — Works in Airplane Mode</span>
+            </div>
+            <div class="dq-proof-right">
+              <span id="dq-net-pill" class="dq-net-pill">Airplane-Mode Ready</span>
+              <button id="dq-proof-toggle" class="dq-proof-toggle" type="button" aria-expanded="false" aria-controls="dq-proof-drawer">Verify Privacy</button>
+            </div>
+          </div>
+          <div id="dq-proof-drawer" class="dq-proof-drawer">
+            <div class="dq-proof-metrics dq-tabular">
+              <div class="dq-proof-metric">
+                <span>Uploaded to Any Server</span>
+                <strong id="dq-proof-bytes-uploaded">0 Bytes</strong>
+              </div>
+              <div class="dq-proof-metric">
+                <span>Processed Locally in RAM</span>
+                <strong id="dq-proof-bytes-local">0 B in RAM</strong>
+              </div>
+              <div class="dq-proof-metric">
+                <span>Execution Engine</span>
+                <strong>pdf.js + pdf-lib (Local)</strong>
+              </div>
+            </div>
+            <p><strong>Airplane-Mode Proof Test:</strong> Disconnect Wi-Fi or switch on Airplane Mode right now, then click <em>Try With Sample PDF</em> or choose your own file. Compression still finishes with zero network access.</p>
+            <p><strong>DevTools Network Audit:</strong> Open your browser&rsquo;s Network Inspector while running this tool to verify zero document POST/PUT uploads. <a href="/privacy-policy/">Read full Privacy Policy &rarr;</a></p>
+          </div>
+        </div>
+
+        <div class="dq-verified-row">
+          <span class="dq-verified-badge">IRCC Rules Verified: November 2026</span>
+          <span>Source: <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1123</a> &bull; <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">#1213</a></span>
         </div>
 
         <h1>IRCC PDF Compressor (Under 4MB &amp; 2MB — No Upload)</h1>
@@ -157,10 +193,9 @@
       </div>
     </section>
 
-    <section class="dq-tool-stage" aria-label="Interactive IRCC PDF Compressor">
+    <section id="dq-tool-root" data-tool="ircc" data-default-preset="ircc-4mb" class="dq-tool-stage" aria-label="Interactive IRCC PDF Compressor">
       <div class="dq-container">
         <div class="dq-tool-card-shell">
-          <!-- Step 1: Portal Target Presets -->
           <div class="dq-preset-group">
             <div class="dq-label-row">
               <span class="dq-field-label">1. Select Your IRCC Portal Ceiling</span>
@@ -169,7 +204,7 @@
             <div class="dq-presets" role="group" aria-label="IRCC target file size presets">
               <button type="button" class="dq-preset-btn is-active" data-preset="ircc-4mb" aria-pressed="true">
                 <span class="dq-preset-title">IRCC Secure / PR (&le; 3.85 MB)</span>
-                <span class="dq-preset-sub">4 MB limit • Secure, PR, Citizenship</span>
+                <span class="dq-preset-sub">4 MB limit &bull; Secure, PR, Citizenship</span>
               </button>
               <button type="button" class="dq-preset-btn" data-preset="ircc-2mb" aria-pressed="false">
                 <span class="dq-preset-title">IRCC Web Form (&le; 1.90 MB)</span>
@@ -192,11 +227,10 @@
                 <option value="MB" selected>MB</option>
                 <option value="KB">KB</option>
               </select>
-              <span class="dq-field-hint">Docqly aims 4% below your custom limit.</span>
+              <span class="dq-field-hint">Docqly targets 4% below your custom cap.</span>
             </div>
           </div>
 
-          <!-- Step 2: Dropzone -->
           <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select or drop a PDF file to inspect and compress">
             <div class="dq-dropzone-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -207,14 +241,16 @@
               </svg>
             </div>
             <div class="dq-dropzone-title">Drop your PDF here or select from device</div>
-            <div class="dq-dropzone-sub">Runs locally in browser RAM • Instant 6-point Pre-Flight Check • No file size cap</div>
-            <button id="dq-select-file-btn" class="dq-btn dq-btn-primary" type="button">Select PDF File</button>
+            <div class="dq-dropzone-sub">Want to verify quality before using your passport? Test instantly with a local browser-generated Sample PDF.</div>
+            <div class="dq-dropzone-actions">
+              <button id="dq-select-file-btn" class="dq-btn dq-btn-primary" type="button">Select PDF File</button>
+              <button id="dq-sample-btn" class="dq-btn dq-btn-subtle" type="button">Try With Sample PDF</button>
+            </div>
             <input id="dq-file-input" class="dq-file-input" type="file" accept="application/pdf,.pdf">
           </div>
 
           <div id="dq-error-box" class="dq-error-box" role="alert"></div>
 
-          <!-- Step 3: Workspace (Visible after file select) -->
           <div id="dq-workspace" class="dq-workspace">
             <div class="dq-file-bar">
               <div class="dq-file-meta">
@@ -224,11 +260,10 @@
               <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary" type="button">Choose Different PDF</button>
             </div>
 
-            <!-- Adobe XFA Dynamic Form Critical Guard -->
             <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
               <h3>Adobe XFA Dynamic Form Detected (IRCC IMM Form Protection)</h3>
               <p>
-                This PDF contains an <strong>Adobe XFA dynamic form layer</strong>, which is used by official Canada IRCC barcode forms (such as IMM5257, IMM1295, IMM5645, and IMM0008). <strong>Do not compress or flatten validated IMM barcode forms</strong>—doing so removes their interactive XML/2D barcode data and causes IRCC portal errors. Upload validated IMM forms directly as saved from Adobe Acrobat Reader.
+                This PDF contains an <strong>Adobe XFA dynamic form layer</strong> used by official Canada IRCC barcode forms (IMM5257, IMM1295, IMM5645, IMM0008). <strong>Do not compress or flatten validated IMM barcode forms</strong>—doing so removes interactive XML/2D barcode data and causes IRCC portal errors.
               </p>
               <label class="dq-xfa-confirm">
                 <input id="dq-xfa-confirm-checkbox" type="checkbox">
@@ -236,7 +271,6 @@
               </label>
             </div>
 
-            <!-- 6-Point Pre-Flight Compliance Check -->
             <div class="dq-preflight" aria-live="polite">
               <div class="dq-preflight-head">
                 <h3>6-Point IRCC Pre-Flight Compliance Inspector</h3>
@@ -245,13 +279,12 @@
               <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
             </div>
 
-            <!-- Compression Options -->
             <div class="dq-options-grid">
               <label class="dq-toggle-card">
                 <input id="dq-opt-grayscale" type="checkbox">
                 <span>
                   <span class="dq-toggle-title">Grayscale Scan Mode (Saves 25&ndash;40% Size)</span>
-                  <span class="dq-toggle-desc">Recommended for bank statements &amp; letters. Keep unchecked for passports or color IDs.</span>
+                  <span class="dq-toggle-desc">Recommended for bank statements &amp; letters. Keep unchecked for color passports/visas.</span>
                 </span>
               </label>
 
@@ -267,21 +300,20 @@
                 <input id="dq-opt-sanitize" type="checkbox" checked>
                 <span>
                   <span class="dq-toggle-title">Auto-Sanitize Output Filename</span>
-                  <span class="dq-toggle-desc">Replaces spaces, accents, and symbols with portal-safe ASCII characters.</span>
+                  <span class="dq-toggle-desc">Replaces restricted spaces, accents, and symbols with portal-safe ASCII characters.</span>
                 </span>
               </label>
             </div>
 
             <div class="dq-action-row">
               <button id="dq-compress-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">
-                Compress &amp; Prepare Portal-Ready PDF
+                Compress &amp; Prepare IRCC-Ready PDF
               </button>
               <button id="dq-cancel-btn" class="dq-btn dq-btn-secondary" type="button" style="display: none;">
                 Cancel
               </button>
             </div>
 
-            <!-- Live Progress -->
             <div id="dq-progress-box" class="dq-progress-box" aria-live="polite">
               <div class="dq-progress-top">
                 <span id="dq-progress-label">Preparing compression...</span>
@@ -294,7 +326,6 @@
             </div>
           </div>
 
-          <!-- Step 4: Results + 2x Zoom Legibility Inspector -->
           <div id="dq-result-panel" class="dq-result-panel" aria-live="polite">
             <div id="dq-result-banner" class="dq-result-banner">
               <h3 id="dq-result-title"></h3>
@@ -320,10 +351,9 @@
               </div>
             </div>
 
-            <!-- 2x Zoom Actual Output Preview -->
             <div class="dq-preview-box">
               <div class="dq-preview-bar">
-                <span class="dq-preview-title">Legibility Inspector (Actual Compressed PDF)</span>
+                <span class="dq-preview-title">Legibility Inspector (Actual Output PDF)</span>
                 <div class="dq-preview-controls">
                   <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" disabled>&larr; Prev</button>
                   <span id="dq-preview-page-info" class="dq-field-hint dq-tabular">Page 1 of 1</span>
@@ -351,67 +381,79 @@
       </div>
     </section>
 
-    <!-- Semantic SEO Knowledge Guide Below Tool (8 Mandatory Blocks) -->
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div id="dq-sticky-bar" class="dq-sticky-bar" role="region" aria-label="Quick Mobile Action Bar">
+      <div class="dq-sticky-inner">
+        <div class="dq-sticky-meta">
+          <span id="dq-sticky-status" class="dq-sticky-status">Loaded Locally</span>
+          <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">—</span>
+        </div>
+        <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button">Compress PDF</button>
+        <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download style="display: none;">Download PDF</a>
+      </div>
+    </div>
+
     <section class="dq-guide-section">
       <div class="dq-container">
         <article class="dq-guide-article">
           <h2>Canada IRCC PDF File Size Rules Summary</h2>
           <div class="dq-direct-answer">
             <p>
-              Canada IRCC enforces a strict <strong>4 MB per-file ceiling</strong> on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals, a <strong>5 MB limit</strong> on the IRCC Portal, and a <strong>2 MB per-file limit</strong> (3.5 MB combined) on the IRCC Web Form. All uploaded PDFs must be unencrypted and clearly legible.
+              Canada IRCC enforces a strict <strong>4 MB per-file ceiling</strong> on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals, a <strong>5 MB limit</strong> on the IRCC Portal, and a <strong>2 MB per-file limit</strong> (3.5 MB total across files) on the IRCC Web Form. All uploaded PDFs must be unencrypted and legible.
             </p>
           </div>
 
           <h2>Official IRCC Portal File Size &amp; Format Specifications</h2>
-          <p>
-            IRCC file upload caps vary depending on which online application portal you use. Confirm your exact system in the verified matrix below before compressing supporting evidence:
-          </p>
+          <div class="dq-verified-row">
+            <span class="dq-verified-badge">Last Verified: November 2026</span>
+            <span>Official references: <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a> &bull; <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC #1213</a></span>
+          </div>
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
-            <table class="dq-table">
+            <table class="dq-table dq-table-responsive">
               <thead>
                 <tr>
                   <th>IRCC Online System</th>
                   <th>Max Size / File</th>
-                  <th>Recommended Docqly Target</th>
+                  <th>Recommended Target</th>
                   <th>Accepted Formats</th>
-                  <th>Official Reference</th>
+                  <th>Official Source</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>IRCC Secure Account (GCKey)</strong></td>
-                  <td class="dq-tabular">4 MB</td>
-                  <td class="dq-tabular">&le; 3.85 MB</td>
-                  <td>PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="IRCC System"><strong>IRCC Secure Account (GCKey)</strong></td>
+                  <td data-label="Max Size" class="dq-tabular">4 MB</td>
+                  <td data-label="Recommended Target" class="dq-tabular">&le; 3.85 MB</td>
+                  <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
+                  <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
                 </tr>
                 <tr>
-                  <td><strong>Permanent Residence Portal</strong></td>
-                  <td class="dq-tabular">4 MB</td>
-                  <td class="dq-tabular">&le; 3.85 MB</td>
-                  <td>PDF, JPG, TIFF, PNG</td>
-                  <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="IRCC System"><strong>Permanent Residence Portal</strong></td>
+                  <td data-label="Max Size" class="dq-tabular">4 MB</td>
+                  <td data-label="Recommended Target" class="dq-tabular">&le; 3.85 MB</td>
+                  <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG</td>
+                  <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
                 </tr>
                 <tr>
-                  <td><strong>Online Citizenship &amp; Asylum Portals</strong></td>
-                  <td class="dq-tabular">4 MB</td>
-                  <td class="dq-tabular">&le; 3.85 MB</td>
-                  <td>PDF, JPG, TIFF, PNG</td>
-                  <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="IRCC System"><strong>Online Citizenship &amp; Asylum</strong></td>
+                  <td data-label="Max Size" class="dq-tabular">4 MB</td>
+                  <td data-label="Recommended Target" class="dq-tabular">&le; 3.85 MB</td>
+                  <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG</td>
+                  <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
                 </tr>
                 <tr>
-                  <td><strong>IRCC Portal (Old &amp; New Version)</strong></td>
-                  <td class="dq-tabular">5 MB</td>
-                  <td class="dq-tabular">&le; 4.80 MB</td>
-                  <td>PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="IRCC System"><strong>IRCC Portal (Old &amp; New Version)</strong></td>
+                  <td data-label="Max Size" class="dq-tabular">5 MB</td>
+                  <td data-label="Recommended Target" class="dq-tabular">&le; 4.80 MB</td>
+                  <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
+                  <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
                 </tr>
                 <tr>
-                  <td><strong>IRCC Web Form (Add Documents)</strong></td>
-                  <td class="dq-tabular">2 MB (3.5 MB total)</td>
-                  <td class="dq-tabular">&le; 1.90 MB</td>
-                  <td>PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC #1213</a></td>
+                  <td data-label="IRCC System"><strong>IRCC Web Form (Add Documents)</strong></td>
+                  <td data-label="Max Size" class="dq-tabular">2 MB (3.5 MB total)</td>
+                  <td data-label="Recommended Target" class="dq-tabular">&le; 1.90 MB</td>
+                  <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
+                  <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC #1213</a></td>
                 </tr>
               </tbody>
             </table>
@@ -419,94 +461,66 @@
 
           <h2>How to Compress Your PDF Under 4MB or 2MB in 4 Steps</h2>
           <ol>
-            <li><strong>Pick your IRCC portal preset:</strong> Choose <em>IRCC Secure / PR (&le; 3.85 MB)</em> for 4 MB slots, <em>IRCC Web Form (&le; 1.90 MB)</em> for 2 MB slots, or enter a custom KB/MB ceiling.</li>
-            <li><strong>Select your PDF &amp; review the 6-Point Pre-Flight Check:</strong> Docqly instantly checks file size, Adobe XFA IMM layers, encryption locks, fillable form fields, filename characters, and page count before touching your document.</li>
-            <li><strong>Choose scan options &amp; click Compress:</strong> Enable <em>Grayscale Scan Mode</em> for long black-and-white bank statements or reference letters to retain sharper text at smaller sizes. Keep Color enabled for passport biographic pages and visas.</li>
-            <li><strong>Verify sharpness with 2x Zoom &amp; Download:</strong> Inspect Page 1 (or step through pages) at <strong>2x Zoom</strong> to verify passport numbers, dates, and stamps are crisp, then click <strong>Download Portal-Ready PDF</strong>.</li>
+            <li><strong>Pick your IRCC portal preset:</strong> Choose <em>IRCC Secure / PR (&le; 3.85 MB)</em> for 4 MB slots or <em>IRCC Web Form (&le; 1.90 MB)</em> for 2 MB Web Form uploads.</li>
+            <li><strong>Select your PDF (or click Try With Sample PDF):</strong> Review the instant 6-Point Pre-Flight check confirming size, non-encryption, XFA status, and filename safety.</li>
+            <li><strong>Choose Grayscale if appropriate &amp; Compress:</strong> Enable <em>Grayscale Scan Mode</em> for long black-and-white bank statements or reference letters. Keep Color on for passports and visa stamps.</li>
+            <li><strong>Inspect at 2x Zoom &amp; Download:</strong> Verify passport numbers and dates in the Legibility Inspector before clicking <strong>Download Portal-Ready PDF</strong>.</li>
           </ol>
 
-          <h2>Why IRCC Portals Reject PDF Uploads (Even Below 4 MB)</h2>
-          <p>
-            File rejection errors on IRCC portals usually stem from four technical causes rather than simple file length:
-          </p>
+          <h2>Why IRCC Rejects PDF Uploads (Even Below 4 MB)</h2>
           <ul>
-            <li><strong>Binary MiB vs Decimal MB Rounding:</strong> Windows and macOS measure megabytes differently (1,048,576 bytes vs 1,000,000 bytes). A PDF showing <code>3.95 MB</code> on your computer can exceed <code>4,000,000 bytes</code> on the server and fail. Docqly automatically targets 3.85 MB (4 MB preset) and 1.90 MB (2 MB preset) to eliminate rounding surprises.</li>
-            <li><strong>300 DPI Full-Color Phone Scans:</strong> Standard smartphone scanner apps save uncompressed 24-bit color images at 300+ DPI, easily producing 20&ndash;40 MB packets for 15 pages. Recalibrating to 100&ndash;144 DPI JPEG encoding cuts size by 70&ndash;85% while keeping stamped dates clear.</li>
-            <li><strong>Adobe XFA Dynamic IMM Forms:</strong> Official forms such as IMM5257, IMM1295, and IMM5645 embed dynamic XFA XML and 2D validation barcodes. Flattening or rasterizing them breaks IRCC&rsquo;s automated reader. Docqly&rsquo;s XFA Guard flags these files immediately before compression can run.</li>
-            <li><strong>Encrypted or Password-Protected Bank PDFs:</strong> Many banks attach owner passwords that block editing or merging. IRCC portals reject encrypted PDFs outright; Docqly&rsquo;s pre-flight check catches locks immediately so you can print a clean unencrypted copy first.</li>
+            <li><strong>Binary MiB vs Decimal MB Rounding:</strong> Computers display 1,048,576 bytes per MiB while web portals enforce 1,000,000 bytes per MB. See our detailed breakdown in <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC File Size Limits Explained (2MB vs 4MB vs 5MB)</a>.</li>
+            <li><strong>300 DPI Full-Color Scans:</strong> Uncompressed phone photos turn 15 pages into 30&ndash;40 MB files. Follow our guide on <a href="/guides/ircc-compress-40mb-to-4mb/">how to compress a 40MB scanned PDF to under 4MB without blurring text</a>.</li>
+            <li><strong>Adobe XFA Dynamic IMM Forms:</strong> Official validated IMM barcode forms rely on XFA XML layers. Never flatten them unless specifically preparing a non-barcode visual copy.</li>
+            <li><strong>Encrypted Bank PDFs:</strong> Password-locked statements fail IRCC ingestion immediately; print to an unlocked PDF first, then compress here.</li>
           </ul>
-
-          <h2>Zero-Upload Privacy &amp; Mobile-Safe Sampling Architecture</h2>
-          <p>
-            Unlike cloud PDF websites that upload sensitive identity packets to remote servers and enforce 2-task daily paywalls, Docqly executes 100% locally in your browser using <code>pdf.js</code> and <code>pdf-lib</code>. Your document bytes stay strictly in device memory and never traverse the network.
-          </p>
-          <p>
-            To prevent mobile browsers from crashing on 30-to-60-page packets, Docqly uses <strong>Sampling Compression</strong>: instead of rendering every page repeatedly during binary search, the engine calibrates DPI and JPEG quality on up to 4 representative sample pages, executes a single full-document pass while clearing canvas RAM after every page, and protects your file with a mandatory <strong>Never-Bigger-File Guard</strong>.
-          </p>
 
           <h2>Frequently Asked Questions</h2>
           <div class="dq-faq-list">
             <details class="dq-faq-item" open>
               <summary>What is the maximum PDF file size for Canada IRCC uploads?</summary>
-              <div class="dq-faq-body">
-                <p>Canada IRCC enforces a 4 MB per-file limit on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals, 5 MB on the IRCC Portal, and 2 MB per file (3.5 MB total across attachments) on the IRCC Web Form.</p>
-              </div>
+              <div class="dq-faq-body"><p>Canada IRCC enforces a 4 MB per-file limit on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals, 5 MB on the IRCC Portal, and 2 MB per file (3.5 MB total across attachments) on the IRCC Web Form.</p></div>
             </details>
-
             <details class="dq-faq-item">
               <summary>Why did IRCC reject my 3.9 MB or 4.0 MB PDF file?</summary>
-              <div class="dq-faq-body">
-                <p>Operating systems and web portals often calculate megabytes differently using binary MiB (1,048,576 bytes) versus decimal MB (1,000,000 bytes). Targeting 3.85 MB for a 4 MB slot or 1.90 MB for a 2 MB slot gives a safe margin against rounding rejections.</p>
-              </div>
+              <div class="dq-faq-body"><p>Operating systems and web portals often calculate megabytes differently using binary MiB (1,048,576 bytes) versus decimal MB (1,000,000 bytes). Targeting 3.85 MB for a 4 MB slot or 1.90 MB for a 2 MB slot gives a safe margin against rounding rejections.</p></div>
             </details>
-
             <details class="dq-faq-item">
               <summary>Should I compress an official IRCC IMM form like IMM5257 or IMM1295?</summary>
-              <div class="dq-faq-body">
-                <p>No. Official IRCC IMM forms that require clicking Validate to generate 2D barcodes use dynamic Adobe XFA XML layers. Rasterizing or compressing an XFA IMM form removes its interactive XML barcodes and causes portal rejection. Docqly detects XFA forms automatically and warns you before compressing.</p>
-              </div>
+              <div class="dq-faq-body"><p>No. Official IRCC IMM forms that require clicking Validate to generate 2D barcodes use dynamic Adobe XFA XML layers. Rasterizing or compressing an XFA IMM form removes its interactive XML barcodes and causes portal rejection. Docqly detects XFA forms automatically and warns you before compressing.</p></div>
             </details>
-
             <details class="dq-faq-item">
               <summary>Are my passport and bank statements uploaded to Docqly servers?</summary>
-              <div class="dq-faq-body">
-                <p>No. Every byte of inspection, rendering, compression, and preview runs strictly inside your browser&rsquo;s local RAM using pdf.js and pdf-lib. You can disconnect your internet connection after the page loads and the tool will still compress your PDF.</p>
-              </div>
+              <div class="dq-faq-body"><p>No. Every byte of inspection, rendering, compression, and preview runs strictly inside your browser&rsquo;s local RAM using pdf.js and pdf-lib. You can turn on Airplane Mode after the page loads and the tool will still compress your PDF.</p></div>
             </details>
-
             <details class="dq-faq-item">
               <summary>How can I compress a 30MB or 40MB scanned PDF under 4MB without making text blurry?</summary>
-              <div class="dq-faq-body">
-                <p>Select the IRCC 4 MB preset and enable Grayscale Scan Mode for text-heavy documents like bank statements, pay stubs, or employment letters. Removing color channels saves 25% to 40% file size, allowing higher DPI sharpness within the 4 MB budget.</p>
-              </div>
+              <div class="dq-faq-body"><p>Select the IRCC 4 MB preset and enable Grayscale Scan Mode for text-heavy documents like bank statements, pay stubs, or employment letters. Removing color channels saves 25% to 40% file size, allowing higher DPI sharpness within the 4 MB budget.</p></div>
             </details>
-
             <details class="dq-faq-item">
               <summary>What happens if my PDF is already smaller than the compressed version?</summary>
-              <div class="dq-faq-body">
-                <p>Docqly runs a mandatory Never-Bigger-File Guard before finalizing output. If re-compressing a PDF would produce a larger file than your original, the guard automatically returns your original file untouched so you never lose legibility or gain megabytes.</p>
-              </div>
+              <div class="dq-faq-body"><p>Docqly runs a mandatory Never-Bigger-File Guard before finalizing output. If re-compressing a PDF would produce a larger file than your original, the guard automatically returns your original file untouched so you never lose legibility or gain megabytes.</p></div>
             </details>
           </div>
 
-          <h2>Related Docqly Portal Tools</h2>
+          <h2>Related Live Portal Tools &amp; IRCC Guides</h2>
           <div class="dq-related-grid">
-            <div class="dq-related-card">
-              <strong>NVC CEAC 2MB PDF Fixer (Coming Soon)</strong>
-              <span>Compress and flatten Form I-864 PDFs under 2 MB to prevent &ldquo;Invalid Image Detected&rdquo; errors.</span>
-            </div>
-            <div class="dq-related-card">
-              <strong>USCIS 6MB / 12MB PDF Prep Tool (Coming Soon)</strong>
-              <span>Pre-flight encryption check, filename sanitizer, and compression for USCIS online filing.</span>
-            </div>
-            <div class="dq-related-card">
-              <strong>Merge Scans Under 4MB (Coming Soon)</strong>
-              <span>Combine multiple passport pages and letters into a single IRCC-compliant PDF locally.</span>
-            </div>
-            <div class="dq-related-card">
-              <strong><a href="/privacy-policy/">Verify Our Zero-Upload Privacy Policy &rarr;</a></strong>
-              <span>Learn how Docqly protects your identity documents with 100% browser-side processing.</span>
-            </div>
+            <a class="dq-related-card" href="/guides/ircc-compress-40mb-to-4mb/">
+              <strong>Guide: Compress a 40MB Scan to Under 4MB &rarr;</strong>
+              <span>Exact DPI and grayscale strategies to preserve crisp passport and bank statement text.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">
+              <strong>Guide: IRCC 2MB vs 4MB vs 5MB Portal Rules &rarr;</strong>
+              <span>Full portal-by-portal breakdown with verified Canada.ca limits.</span>
+            </a>
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>NVC CEAC 2MB &amp; Invalid Image Fixer &rarr;</strong>
+              <span>Re-encode and compress Form I-864 PDFs under 2 MB with zero upload.</span>
+            </a>
+            <a class="dq-related-card" href="/flatten-pdf-offline/">
+              <strong>Offline Fillable PDF Flattener &rarr;</strong>
+              <span>Lock interactive AcroForm fields into clean static pages with XFA protection.</span>
+            </a>
           </div>
         </article>
       </div>
@@ -521,20 +535,26 @@
             <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
             <span>Docqly</span>
           </a>
-          <p class="dq-footer-desc">
-            Privacy-first, 100% client-side document pre-flight and PDF optimization utilities built for official portal uploads.
-          </p>
+          <p class="dq-footer-desc">Privacy-first, 100% client-side document pre-flight, compression, and flattening tools.</p>
         </div>
-
         <div>
-          <h3 class="dq-footer-heading">Tools</h3>
+          <h3 class="dq-footer-heading">Live Tools</h3>
           <ul class="dq-footer-links">
-            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a></li>
-            <li><a href="/#portal-rules">Official Portal Size Limits</a></li>
-            <li><a href="/#tools">Upcoming Tools Roadmap</a></li>
+            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
+            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
           </ul>
         </div>
-
+        <div>
+          <h3 class="dq-footer-heading">Portal Guides</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
+            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
+            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
+            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
+          </ul>
+        </div>
         <div>
           <h3 class="dq-footer-heading">Legal &amp; Trust</h3>
           <ul class="dq-footer-links">
@@ -546,18 +566,16 @@
           </ul>
         </div>
       </div>
-
       <div class="dq-footer-bottom">
-        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, or any government agency.</p>
+        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with Canada IRCC, USCIS, NVC, or any government agency.</p>
         <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Client-side PDF libraries loaded ONLY on this tool page -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
-  <script src="/assets/js/ircc-compressor.js" defer></script>
+  <script src="/assets/js/pdf-engine.js" defer></script>
 </body>
 </html>

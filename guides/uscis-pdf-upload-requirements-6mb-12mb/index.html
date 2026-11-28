@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption &amp; Filename Checklist | Docqly</title>
+  <meta name="description" content="Verified USCIS online filing PDF rules: 6MB (Form I-765/OPT) vs 12MB limits, prohibited encryption, allowed ASCII filename characters, and flattening.">
+  <link rel="canonical" href="https://docqly.com/guides/uscis-pdf-upload-requirements-6mb-12mb/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption &amp; Filename Checklist">
+  <meta property="og:url" content="https://docqly.com/guides/uscis-pdf-upload-requirements-6mb-12mb/">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption & Filename Checklist",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-11-27",
+        "author": { "@type": "Organization", "name": "Docqly Editorial & Engineering Team" },
+        "publisher": { "@type": "Organization", "name": "Docqly", "url": "https://docqly.com/" },
+        "mainEntityOfPage": "https://docqly.com/guides/uscis-pdf-upload-requirements-6mb-12mb/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does USCIS enforce a 6 MB limit vs a 12 MB limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Form I-765 (F-1 OPT / STEM OPT) and several legacy USCIS online filing slots enforce a strict 6 MB per-file ceiling, while select newer USCIS online forms allow up to 12 MB per file. Always verify the exact limit printed inside your upload box."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What characters are allowed in USCIS online filing filenames?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "USCIS accepts only English letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (). Symbols such as &, #, %, @, commas, and accented characters trigger filename rejection errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unlock an encrypted bank statement PDF before uploading to USCIS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the bank PDF in Google Chrome or Microsoft Edge, press Print (Ctrl+P or Cmd+P), select Save as PDF, and save a brand-new unencrypted copy. Then run it through Docqly's USCIS Pre-Flight Checker to confirm encryption is removed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file formats does USCIS online filing accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "USCIS online filing accepts PDF, JPG, JPEG, TIF, and TIFF formats for supporting evidence. Multi-page documents like Form I-20 packets and I-94 histories should be uploaded as a single unencrypted PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I flatten fillable PDFs before submitting to USCIS online?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unflattened AcroForm fields can appear blank when rendered by automated agency document systems. Flattening locks every typed field and signature permanently into crisp static visual pages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to article</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
+        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
+      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/guides/" aria-current="page">Official Portal Guides</a>
+      <a href="/about/">About Docqly</a>
+      <a href="/contact/">Contact Support</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>USCIS Online Filing PDF Rules (6MB vs 12MB)</span>
+        </nav>
+        <div class="dq-verified-row">
+          <span class="dq-verified-badge">Last Verified: November 2026</span>
+          <span>Sources: <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS.gov Filing Tips</a> &bull; <a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">WashU OISS I-765 Guide</a></span>
+        </div>
+        <h1>USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption &amp; Filename Checklist</h1>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p>
+              USCIS online filing requires supporting files in <strong>PDF, JPG, JPEG, TIF, or TIFF</strong> format under <strong>6 MB</strong> (Form I-765/OPT and standard evidence slots) or <strong>12 MB</strong> (select online forms). Files must be <strong>completely unencrypted</strong>, use strictly English ASCII filenames (<code>A-Za-z0-9 ._-()</code>), and avoid unflattened fillable form layers.
+            </p>
+          </div>
+
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Run a 6-Point USCIS Pre-Flight Check Locally</h3>
+              <p>Sanitizes filenames, catches encrypted PDFs, and hits under 6 MB or 12 MB with 0 bytes uploaded.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/uscis-pdf-prep-tool/">Open USCIS Prep Tool &rarr;</a>
+          </div>
+
+          <h2>4-Point USCIS Upload Compliance Matrix</h2>
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Requirement</th>
+                  <th>USCIS Rule</th>
+                  <th>Common Failure Trigger</th>
+                  <th>Verified Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Requirement"><strong>Maximum File Size</strong></td>
+                  <td data-label="USCIS Rule" class="dq-tabular">6 MB (I-765/OPT) / 12 MB</td>
+                  <td data-label="Common Failure">300 DPI color scans of multiple I-20s &amp; passports</td>
+                  <td data-label="Verified Fix">Compress under 5.75 MB or 11.50 MB locally</td>
+                </tr>
+                <tr>
+                  <td data-label="Requirement"><strong>Filename Characters</strong></td>
+                  <td data-label="USCIS Rule">Only <code>A-Za-z0-9 ._-()</code></td>
+                  <td data-label="Common Failure"><code>I-20 &amp; EAD #1 (José).pdf</code></td>
+                  <td data-label="Verified Fix">Auto-sanitize to <code>I-20_EAD_1_(Jose)_docqly.pdf</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Requirement"><strong>Encryption Lock</strong></td>
+                  <td data-label="USCIS Rule">Zero password/owner locks</td>
+                  <td data-label="Common Failure">Bank statements or e-transcripts with PDF permissions lock</td>
+                  <td data-label="Verified Fix">Print to PDF in Chrome/Edge to strip owner locks</td>
+                </tr>
+                <tr>
+                  <td data-label="Requirement"><strong>Form Fields</strong></td>
+                  <td data-label="USCIS Rule">Static legible content</td>
+                  <td data-label="Common Failure">Unflattened AcroForm text rendering blank in viewer</td>
+                  <td data-label="Verified Fix">Flatten PDF offline before uploading</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Allowed vs Rejected USCIS Filename Examples</h2>
+          <p>
+            According to <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a> and university international student guides (<a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">WashU OISS</a>, <a href="https://myusf.usfca.edu/isss/students/f-1/employment/optinfo" target="_blank" rel="noopener noreferrer">myUSF OPT</a>), filenames containing punctuation outside <code>.</code>, <code>-</code>, <code>_</code>, and <code>()</code> or non-English diacritics are rejected:
+          </p>
+          <ul>
+            <li><strong>Rejected:</strong> <code>OPT_I-20 &amp; Passport #2.pdf</code> (contains <code>&amp;</code> and <code>#</code>)</li>
+            <li><strong>Rejected:</strong> <code>María_García_I94.pdf</code> (contains accented letters <code>í</code>)</li>
+            <li><strong>Rejected:</strong> <code>Transcript_100%_Final!.pdf</code> (contains <code>%</code> and <code>!</code>)</li>
+            <li><strong>Accepted:</strong> <code>Maria_Garcia_OPT_I20_Passport.pdf</code> (clean ASCII letters, numbers, underscores)</li>
+          </ul>
+          <p>
+            Our <a href="/uscis-pdf-prep-tool/">USCIS PDF Pre-Flight Tool</a> tests your filename against the exact regex <code>/^[A-Za-z0-9 ._\-()]+$/</code> automatically and converts accented characters and invalid symbols into a clean USCIS-ready download name.
+          </p>
+
+          <h2>Pre-Upload Verification Checklist Before Clicking Submit</h2>
+          <ol>
+            <li>Confirm every PDF shows <strong>Unencrypted</strong> in Docqly&rsquo;s 6-Point Pre-Flight Inspector.</li>
+            <li>Verify filenames use strictly English ASCII characters without <code>&amp;</code>, <code>#</code>, <code>%</code>, or accents.</li>
+            <li>Flatten any fillable PDF forms or signed digital letters using <a href="/flatten-pdf-offline/">Offline PDF Flattener</a> so fields cannot render blank.</li>
+            <li>Inspect SEVIS IDs, I-94 admission numbers, passport MRZ lines, and DSO signatures at <strong>2x Zoom</strong> before downloading and uploading to your USCIS account.</li>
+          </ol>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>When does USCIS enforce a 6 MB limit vs a 12 MB limit?</summary>
+              <div class="dq-faq-body"><p>Form I-765 (F-1 OPT / STEM OPT) and several legacy USCIS online filing slots enforce a strict 6 MB per-file ceiling, while select newer USCIS online forms allow up to 12 MB per file. Always verify the exact limit printed inside your upload box.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What characters are allowed in USCIS online filing filenames?</summary>
+              <div class="dq-faq-body"><p>USCIS accepts only English letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (). Symbols such as &amp;, #, %, @, commas, and accented characters trigger filename rejection errors.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How do I unlock an encrypted bank statement PDF before uploading to USCIS?</summary>
+              <div class="dq-faq-body"><p>Open the bank PDF in Google Chrome or Microsoft Edge, press Print (Ctrl+P or Cmd+P), select Save as PDF, and save a brand-new unencrypted copy. Then run it through Docqly&rsquo;s USCIS Pre-Flight Checker to confirm encryption is removed.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What file formats does USCIS online filing accept?</summary>
+              <div class="dq-faq-body"><p>USCIS online filing accepts PDF, JPG, JPEG, TIF, and TIFF formats for supporting evidence. Multi-page documents like Form I-20 packets and I-94 histories should be uploaded as a single unencrypted PDF.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why should I flatten fillable PDFs before submitting to USCIS online?</summary>
+              <div class="dq-faq-body"><p>Unflattened AcroForm fields can appear blank when rendered by automated agency document systems. Flattening locks every typed field and signature permanently into crisp static visual pages.</p></div>
+            </details>
+          </div>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool: USCIS 6MB / 12MB Pre-Flight Prep &rarr;</strong>
+              <span>Sanitize filenames, check encryption, flatten forms, and compress offline.</span>
+            </a>
+            <a class="dq-related-card" href="/flatten-pdf-offline/">
+              <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
+              <span>Lock editable AcroForm PDFs into static archival pages at 150 or 200 DPI.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">
+              <strong>Guide: Fix NVC CEAC Invalid Image Error &rarr;</strong>
+              <span>Resolve Form I-864 rejections and stay under CEAC&rsquo;s 2 MB ceiling.</span>
+            </a>
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>Tool: NVC CEAC 2MB &amp; Invalid Image Fixer &rarr;</strong>
+              <span>Cleanly rebuild Form I-864 PDFs under 1.90 MB in browser RAM.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-grid">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Privacy-first, 100% client-side document pre-flight, compression, and flattening tools.</p>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Live Tools</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
+            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Portal Guides</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
+            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
+            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
+            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Legal &amp; Trust</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/about/">About Docqly</a></li>
+            <li><a href="/contact/">Contact Support</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with USCIS, DHS, NVC, IRCC, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

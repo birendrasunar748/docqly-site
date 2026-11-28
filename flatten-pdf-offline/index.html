@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flatten Fillable PDFs Offline (Zero Upload + XFA Guard) | Docqly</title>
+  <meta name="description" content="Flatten fillable PDFs and lock form fields into static pages 100% offline in your browser. 0 bytes uploaded + Adobe XFA IMM guard.">
+  <link rel="canonical" href="https://docqly.com/flatten-pdf-offline/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Flatten Fillable PDFs Offline (Zero Upload + Adobe XFA Guard)">
+  <meta property="og:description" content="Lock editable AcroForm fields, checkboxes, and annotations into non-editable static PDF pages 100% locally in your browser RAM.">
+  <meta property="og:url" content="https://docqly.com/flatten-pdf-offline/">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/tool.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Docqly Offline Fillable PDF Flattener & Adobe XFA Detector",
+        "url": "https://docqly.com/flatten-pdf-offline/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "100% Client-Side Offline PDF Flattening (0 Bytes Uploaded — Works in Airplane Mode)",
+          "Automatic Adobe XFA Dynamic IMM Form Detection and Warning",
+          "150 DPI Standard, 200 DPI Archival, and Under-4MB / Under-2MB Flatten Presets",
+          "Strips Interactive Form Scripts, Annotations, and Hidden Metadata",
+          "Try With Local Fillable Sample PDF and 2x Zoom Legibility Inspector"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does flattening a fillable PDF actually do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flattening merges interactive form fields, checkboxes, dropdowns, comments, and annotations directly into fixed static page content. Reviewers see every typed answer clearly without editable blue boxes or blank-field glitches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do government and court portals reject unflattened fillable PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automated portal ingestion systems often strip or fail to render interactive AcroForm appearance streams, causing uploaded forms to look blank to reviewing officers or triggering Invalid Image Detected errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I NOT flatten an Adobe XFA PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Do not flatten official Canada IRCC validated IMM forms (such as IMM5257, IMM1295, IMM5645, or IMM0008) when the portal explicitly requires the interactive XFA barcode file saved from Adobe Acrobat Reader. Docqly detects XFA layers automatically and warns you first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does offline flattening work without an internet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once this page loads in your browser, you can turn on Airplane Mode or disconnect Wi-Fi and flatten sensitive tax, legal, or immigration forms completely offline in local RAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I pick 150 DPI or 200 DPI when flattening a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "150 DPI produces crisp, easily legible text for almost all online government portals while keeping file sizes reasonable. Choose 200 DPI for fine-print legal agreements or small tables, or pick Flatten + Under 4MB/2MB when facing strict portal upload caps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit a PDF after flattening it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No—the flattened copy has permanently locked form fields so nothing can be accidentally altered during review. Always keep your original editable PDF saved on your device in case you need to make changes later."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to Offline PDF Flattener</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
+        <a href="/flatten-pdf-offline/" aria-current="page">Flatten PDF</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
+      <a href="/flatten-pdf-offline/" aria-current="page">Offline Fillable PDF Flattener</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/guides/">Official Portal Guides</a>
+      <a href="/about/">About Docqly</a>
+      <a href="/contact/">Contact Support</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-tool-header">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Offline Fillable PDF Flattener</span>
+        </nav>
+
+        <div class="dq-proof-bar" role="region" aria-label="Live Privacy Verification">
+          <div class="dq-proof-main">
+            <div class="dq-proof-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>0 Bytes Uploaded — Works in Airplane Mode</span>
+            </div>
+            <div class="dq-proof-right">
+              <span id="dq-net-pill" class="dq-net-pill">Airplane-Mode Ready</span>
+              <button id="dq-proof-toggle" class="dq-proof-toggle" type="button" aria-expanded="false" aria-controls="dq-proof-drawer">Verify Privacy</button>
+            </div>
+          </div>
+          <div id="dq-proof-drawer" class="dq-proof-drawer">
+            <div class="dq-proof-metrics dq-tabular">
+              <div class="dq-proof-metric">
+                <span>Uploaded to Any Server</span>
+                <strong id="dq-proof-bytes-uploaded">0 Bytes</strong>
+              </div>
+              <div class="dq-proof-metric">
+                <span>Processed Locally in RAM</span>
+                <strong id="dq-proof-bytes-local">0 B in RAM</strong>
+              </div>
+              <div class="dq-proof-metric">
+                <span>Flattening Engine</span>
+                <strong>Static Canvas Rebuild (Local)</strong>
+              </div>
+            </div>
+            <p><strong>Airplane-Mode Proof Test:</strong> Turn on Airplane Mode right now, then click <em>Try With Sample PDF</em> to flatten a 4-field fillable form 100% offline. <a href="/privacy-policy/">Privacy Policy &rarr;</a></p>
+          </div>
+        </div>
+
+        <div class="dq-verified-row">
+          <span class="dq-verified-badge">Portal Rules Verified: November 2026</span>
+          <span>Compatible with USCIS, NVC/CEAC, Court e-Filing &amp; Static IRCC Supporting Documents</span>
+        </div>
+
+        <h1>Flatten Fillable &amp; Interactive PDFs Offline (Zero Upload)</h1>
+        <p class="dq-tool-lead">
+          Permanently lock typed form answers, checkboxes, and annotations into non-editable static PDF pages directly inside your browser—with automatic <strong>Adobe XFA IMM form detection</strong> so you never accidentally break validated barcode forms.
+        </p>
+      </div>
+    </section>
+
+    <section id="dq-tool-root" data-tool="flatten" data-default-preset="flatten-150" class="dq-tool-stage" aria-label="Interactive Offline PDF Flattener">
+      <div class="dq-container">
+        <div class="dq-tool-card-shell">
+          <div class="dq-preset-group">
+            <div class="dq-label-row">
+              <span class="dq-field-label">1. Choose Flatten Quality or Portal Size Cap</span>
+              <span class="dq-field-hint">Locks all AcroForm fields &amp; annotations into static visual pages</span>
+            </div>
+            <div class="dq-presets" role="group" aria-label="PDF flattening presets">
+              <button type="button" class="dq-preset-btn is-active" data-preset="flatten-150" aria-pressed="true">
+                <span class="dq-preset-title">Standard Flatten (150 DPI)</span>
+                <span class="dq-preset-sub">Crisp text &bull; Recommended default</span>
+              </button>
+              <button type="button" class="dq-preset-btn" data-preset="flatten-200" aria-pressed="false">
+                <span class="dq-preset-title">Archival Flatten (200 DPI)</span>
+                <span class="dq-preset-sub">Sharp fine print &amp; court filings</span>
+              </button>
+              <button type="button" class="dq-preset-btn" data-preset="flatten-4mb" aria-pressed="false">
+                <span class="dq-preset-title">Flatten + Under 4 MB</span>
+                <span class="dq-preset-sub">Static pages capped for IRCC</span>
+              </button>
+              <button type="button" class="dq-preset-btn" data-preset="flatten-2mb" aria-pressed="false">
+                <span class="dq-preset-title">Flatten + Under 2 MB</span>
+                <span class="dq-preset-sub">Static pages capped for NVC CEAC</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select or drop a fillable PDF to flatten offline">
+            <div class="dq-dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 12 15 15"></polyline>
+              </svg>
+            </div>
+            <div class="dq-dropzone-title">Drop your fillable PDF form here</div>
+            <div class="dq-dropzone-sub">Counts interactive AcroForm fields, detects Adobe XFA IMM layers, and locks all answers locally.</div>
+            <div class="dq-dropzone-actions">
+              <button id="dq-select-file-btn" class="dq-btn dq-btn-primary" type="button">Select Fillable PDF</button>
+              <button id="dq-sample-btn" class="dq-btn dq-btn-subtle" type="button">Try With Sample PDF</button>
+            </div>
+            <input id="dq-file-input" class="dq-file-input" type="file" accept="application/pdf,.pdf">
+          </div>
+
+          <div id="dq-error-box" class="dq-error-box" role="alert"></div>
+
+          <div id="dq-workspace" class="dq-workspace">
+            <div class="dq-file-bar">
+              <div class="dq-file-meta">
+                <div id="dq-file-name" class="dq-file-name"></div>
+                <div id="dq-file-stats" class="dq-file-stats dq-tabular"></div>
+              </div>
+              <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary" type="button">Choose Different PDF</button>
+            </div>
+
+            <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
+              <h3>Adobe XFA Dynamic Form Detected (IRCC IMM Barcode Protection)</h3>
+              <p>
+                This PDF contains an <strong>Adobe XFA dynamic form layer</strong> (used in Canada IRCC IMM5257, IMM1295, IMM5645, and IMM0008). <strong>Do not flatten validated IRCC IMM barcode forms</strong> if the portal expects the original interactive XML file. Tick the box below only if you intentionally need a static visual copy.
+              </p>
+              <label class="dq-xfa-confirm">
+                <input id="dq-xfa-confirm-checkbox" type="checkbox">
+                <span>I understand — I intentionally want a flattened static visual copy of this XFA PDF.</span>
+              </label>
+            </div>
+
+            <div class="dq-preflight" aria-live="polite">
+              <div class="dq-preflight-head">
+                <h3>6-Point Form &amp; Flattening Pre-Flight Inspector</h3>
+                <span id="dq-preflight-badge" class="dq-preflight-badge dq-badge-pass">Ready</span>
+              </div>
+              <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
+            </div>
+
+            <div class="dq-options-grid">
+              <label class="dq-toggle-card">
+                <input id="dq-opt-grayscale" type="checkbox">
+                <span>
+                  <span class="dq-toggle-title">Grayscale Output (Smaller File Size)</span>
+                  <span class="dq-toggle-desc">Ideal for black-and-white forms; keep unchecked if you have blue ink signatures or colored seals.</span>
+                </span>
+              </label>
+
+              <label class="dq-toggle-card">
+                <input id="dq-opt-metadata" type="checkbox" checked>
+                <span>
+                  <span class="dq-toggle-title">Strip PDF Metadata &amp; Form Scripts</span>
+                  <span class="dq-toggle-desc">Removes author tags, software footprints, and embedded JavaScript form triggers.</span>
+                </span>
+              </label>
+
+              <label class="dq-toggle-card">
+                <input id="dq-opt-sanitize" type="checkbox" checked>
+                <span>
+                  <span class="dq-toggle-title">Auto-Sanitize Output Filename</span>
+                  <span class="dq-toggle-desc">Appends <code>_flattened.pdf</code> with portal-safe ASCII characters.</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="dq-action-row">
+              <button id="dq-compress-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">
+                Flatten PDF Permanently Offline
+              </button>
+              <button id="dq-cancel-btn" class="dq-btn dq-btn-secondary" type="button" style="display: none;">
+                Cancel
+              </button>
+            </div>
+
+            <div id="dq-progress-box" class="dq-progress-box" aria-live="polite">
+              <div class="dq-progress-top">
+                <span id="dq-progress-label">Flattening PDF pages locally...</span>
+                <span id="dq-progress-pct" class="dq-tabular">0%</span>
+              </div>
+              <div class="dq-progress-track">
+                <div id="dq-progress-fill" class="dq-progress-fill"></div>
+              </div>
+              <div id="dq-progress-sub" class="dq-progress-sub"></div>
+            </div>
+          </div>
+
+          <div id="dq-result-panel" class="dq-result-panel" aria-live="polite">
+            <div id="dq-result-banner" class="dq-result-banner">
+              <h3 id="dq-result-title"></h3>
+              <p id="dq-result-msg"></p>
+            </div>
+
+            <div class="dq-stats-grid dq-tabular">
+              <div class="dq-stat-box">
+                <div class="dq-stat-label">Original Size</div>
+                <div id="dq-stat-original" class="dq-stat-value">—</div>
+              </div>
+              <div class="dq-stat-box">
+                <div class="dq-stat-label">Flattened Output</div>
+                <div id="dq-stat-output" class="dq-stat-value">—</div>
+              </div>
+              <div class="dq-stat-box">
+                <div class="dq-stat-label">Size Change</div>
+                <div id="dq-stat-saved" class="dq-stat-value">—</div>
+              </div>
+              <div class="dq-stat-box">
+                <div class="dq-stat-label">Output Type</div>
+                <div id="dq-stat-portal" class="dq-stat-value">—</div>
+              </div>
+            </div>
+
+            <div class="dq-preview-box">
+              <div class="dq-preview-bar">
+                <span class="dq-preview-title">Legibility Inspector (Locked Static Pages)</span>
+                <div class="dq-preview-controls">
+                  <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" disabled>&larr; Prev</button>
+                  <span id="dq-preview-page-info" class="dq-field-hint dq-tabular">Page 1 of 1</span>
+                  <button id="dq-next-page-btn" class="dq-preview-btn" type="button" disabled>Next &rarr;</button>
+                  <button id="dq-zoom-1x-btn" class="dq-preview-btn is-active" type="button">1x Fit</button>
+                  <button id="dq-zoom-2x-btn" class="dq-preview-btn" type="button">2x Zoom</button>
+                </div>
+              </div>
+              <div id="dq-preview-viewport" class="dq-preview-viewport">
+                <canvas id="dq-preview-canvas" class="dq-preview-canvas" aria-label="Flattened PDF preview"></canvas>
+              </div>
+            </div>
+
+            <div class="dq-download-row">
+              <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download>
+                Download Flattened PDF
+              </a>
+              <button id="dq-reset-btn" class="dq-btn dq-btn-secondary" type="button">
+                Flatten Another PDF
+              </button>
+              <span id="dq-output-filename" class="dq-output-filename"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Sticky Bottom Action Bar -->
+    <div id="dq-sticky-bar" class="dq-sticky-bar" role="region" aria-label="Quick Mobile Action Bar">
+      <div class="dq-sticky-inner">
+        <div class="dq-sticky-meta">
+          <span id="dq-sticky-status" class="dq-sticky-status">Loaded Locally</span>
+          <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">—</span>
+        </div>
+        <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button">Flatten PDF</button>
+        <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download style="display: none;">Download PDF</a>
+      </div>
+    </div>
+
+    <section class="dq-guide-section">
+      <div class="dq-container">
+        <article class="dq-guide-article">
+          <h2>Why Flatten Fillable PDFs Before Uploading?</h2>
+          <div class="dq-direct-answer">
+            <p>
+              Flattening a fillable PDF converts interactive AcroForm fields, checkboxes, and comments into permanently locked static pages. This prevents government portal viewers (such as NVC CEAC, USCIS, and court e-filing systems) from displaying blank form fields, dropping signatures, or throwing <strong>&ldquo;Invalid Image Detected&rdquo;</strong> errors.
+            </p>
+          </div>
+
+          <h2>When to Flatten vs Keep Dynamic XFA Forms</h2>
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Form / Document Type</th>
+                  <th>Should You Flatten?</th>
+                  <th>Recommended Docqly Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Document Type"><strong>NVC / CEAC Form I-864 &amp; Civil Forms</strong></td>
+                  <td data-label="Should You Flatten?"><strong>Yes (Strongly Recommended)</strong></td>
+                  <td data-label="Recommended Action">Use <a href="/nvc-ceac-pdf-fixer-2mb/">CEAC 2MB Fixer</a> or <em>Flatten + Under 2 MB</em></td>
+                </tr>
+                <tr>
+                  <td data-label="Document Type"><strong>USCIS Signed Letters &amp; Static Forms</strong></td>
+                  <td data-label="Should You Flatten?"><strong>Yes</strong></td>
+                  <td data-label="Recommended Action">Use <em>Standard Flatten (150 DPI)</em> or <a href="/uscis-pdf-prep-tool/">USCIS Prep Tool</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document Type"><strong>Canada IRCC IMM Barcode Forms (IMM5257 / IMM1295)</strong></td>
+                  <td data-label="Should You Flatten?"><strong>No (Keep Validated XFA File)</strong></td>
+                  <td data-label="Recommended Action">Docqly XFA Guard warns you automatically—upload original validated IMM PDF</td>
+                </tr>
+                <tr>
+                  <td data-label="Document Type"><strong>Court Filings, Leases &amp; Signed PDFs</strong></td>
+                  <td data-label="Should You Flatten?"><strong>Yes</strong></td>
+                  <td data-label="Recommended Action">Use <em>Archival Flatten (200 DPI)</em> to lock signatures &amp; fine print</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>What does flattening a fillable PDF actually do?</summary>
+              <div class="dq-faq-body"><p>Flattening merges interactive form fields, checkboxes, dropdowns, comments, and annotations directly into fixed static page content. Reviewers see every typed answer clearly without editable blue boxes or blank-field glitches.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why do government and court portals reject unflattened fillable PDFs?</summary>
+              <div class="dq-faq-body"><p>Automated portal ingestion systems often strip or fail to render interactive AcroForm appearance streams, causing uploaded forms to look blank to reviewing officers or triggering Invalid Image Detected errors.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>When should I NOT flatten an Adobe XFA PDF?</summary>
+              <div class="dq-faq-body"><p>Do not flatten official Canada IRCC validated IMM forms (such as IMM5257, IMM1295, IMM5645, or IMM0008) when the portal explicitly requires the interactive XFA barcode file saved from Adobe Acrobat Reader. Docqly detects XFA layers automatically and warns you first.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does offline flattening work without an internet connection?</summary>
+              <div class="dq-faq-body"><p>Yes. Once this page loads in your browser, you can turn on Airplane Mode or disconnect Wi-Fi and flatten sensitive tax, legal, or immigration forms completely offline in local RAM.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Should I pick 150 DPI or 200 DPI when flattening a PDF?</summary>
+              <div class="dq-faq-body"><p>150 DPI produces crisp, easily legible text for almost all online government portals while keeping file sizes reasonable. Choose 200 DPI for fine-print legal agreements or small tables, or pick Flatten + Under 4MB/2MB when facing strict portal upload caps.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I edit a PDF after flattening it?</summary>
+              <div class="dq-faq-body"><p>No—the flattened copy has permanently locked form fields so nothing can be accidentally altered during review. Always keep your original editable PDF saved on your device in case you need to make changes later.</p></div>
+            </details>
+          </div>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>NVC CEAC 2MB &amp; Invalid Image Fixer &rarr;</strong>
+              <span>Flatten Form I-864 and compress cleanly under CEAC&rsquo;s 2 MB limit.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>USCIS 6MB / 12MB Pre-Flight Prep &rarr;</strong>
+              <span>Sanitize filenames, check encryption, and compress for USCIS online filings.</span>
+            </a>
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Canada IRCC 4MB / 2MB Compressor &rarr;</strong>
+              <span>Compress multi-page scans under 4 MB or 2 MB with XFA IMM protection.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">
+              <strong>Guide: Fix CEAC Invalid Image Error on Form I-864 &rarr;</strong>
+              <span>Learn why flattening and sRGB re-encoding solves CEAC upload rejections.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-grid">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Privacy-first, 100% client-side document pre-flight, compression, and flattening tools.</p>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Live Tools</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
+            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Portal Guides</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
+            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
+            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
+            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Legal &amp; Trust</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/about/">About Docqly</a></li>
+            <li><a href="/contact/">Contact Support</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with IRCC, USCIS, NVC, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/pdf-engine.js" defer></script>
+</body>
+</html>

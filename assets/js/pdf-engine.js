@@ -1,21 +1,118 @@
 /* ==========================================================================
-   Docqly.com — T1: IRCC 4MB/2MB Client-Side PDF Compressor & Pre-Flight Engine
-   100% Browser RAM Processing | Zero Server Uploads
-   Features:
-   - 6-Point Pre-Flight Compliance Inspector
-   - Adobe XFA Dynamic Form Detection & Safety Guard (IMM Forms)
-   - Mobile-Safe Sampling Compression + Binary-Search Quality Tuning
-   - Never-Bigger-File Safety Guard
-   - 2x Zoom Actual-Output Legibility Inspector
+   Docqly.com — Shared Enterprise Client-Side PDF Pre-Flight, Compression &
+   Flattening Engine (Powers T1 IRCC, T2 NVC CEAC, T3 USCIS, T4 Flatten)
+   100% Browser RAM Processing | Zero Server Uploads | Works in Airplane Mode
    ========================================================================== */
 (function () {
   'use strict';
 
   var PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  var MAX_CANVAS_SIDE = 2200; // Prevents iOS Safari / mobile RAM canvas crashes
+  var MAX_CANVAS_SIDE = 2200;
 
-  // State
+  var PRESET_DEFS = {
+    // T1: Canada IRCC
+    'ircc-4mb': {
+      portalLabel: 'IRCC Secure / PR / Citizenship (4 MB Limit)',
+      portalHardBytes: 4000000,
+      targetBytes: 3850000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    'ircc-2mb': {
+      portalLabel: 'IRCC Web Form / Strict (2 MB Limit)',
+      portalHardBytes: 2000000,
+      targetBytes: 1900000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    'ircc-5mb': {
+      portalLabel: 'IRCC Portal New (5 MB Limit)',
+      portalHardBytes: 5000000,
+      targetBytes: 4800000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    // T2: NVC / CEAC
+    'ceac-2mb': {
+      portalLabel: 'NVC / CEAC Standard (2 MB Limit + Image Fix)',
+      portalHardBytes: 2000000,
+      targetBytes: 1900000,
+      mode: 'compress',
+      forceRebuild: true
+    },
+    'ceac-1mb': {
+      portalLabel: 'NVC / CEAC Ultra-Safe (1 MB Target)',
+      portalHardBytes: 1000000,
+      targetBytes: 940000,
+      mode: 'compress',
+      forceRebuild: true
+    },
+    'ceac-500kb': {
+      portalLabel: 'NVC Single-Page Compact (500 KB Target)',
+      portalHardBytes: 500000,
+      targetBytes: 470000,
+      mode: 'compress',
+      forceRebuild: true
+    },
+    // T3: USCIS Online Filing
+    'uscis-6mb': {
+      portalLabel: 'USCIS Form I-765 / OPT (6 MB Limit)',
+      portalHardBytes: 6000000,
+      targetBytes: 5750000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    'uscis-12mb': {
+      portalLabel: 'USCIS Online Filing Max (12 MB Limit)',
+      portalHardBytes: 12000000,
+      targetBytes: 11500000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    'uscis-4mb': {
+      portalLabel: 'USCIS Compact Packet (4 MB Target)',
+      portalHardBytes: 4000000,
+      targetBytes: 3850000,
+      mode: 'compress',
+      forceRebuild: false
+    },
+    // T4: Offline Fillable PDF Flattener
+    'flatten-150': {
+      portalLabel: 'Standard Flatten (150 DPI Crisp Text)',
+      portalHardBytes: 12000000,
+      targetBytes: 12000000,
+      mode: 'flatten',
+      fixedScale: 2.08, // ~150 DPI
+      fixedQuality: 0.86,
+      forceRebuild: true
+    },
+    'flatten-200': {
+      portalLabel: 'High-Clarity Flatten (200 DPI Archival)',
+      portalHardBytes: 20000000,
+      targetBytes: 20000000,
+      mode: 'flatten',
+      fixedScale: 2.75, // ~198 DPI (clamped by MAX_CANVAS_SIDE on mobile)
+      fixedQuality: 0.88,
+      forceRebuild: true
+    },
+    'flatten-4mb': {
+      portalLabel: 'Flatten + Compress Under 4 MB (IRCC)',
+      portalHardBytes: 4000000,
+      targetBytes: 3850000,
+      mode: 'compress',
+      forceRebuild: true
+    },
+    'flatten-2mb': {
+      portalLabel: 'Flatten + Compress Under 2 MB (CEAC)',
+      portalHardBytes: 2000000,
+      targetBytes: 1900000,
+      mode: 'compress',
+      forceRebuild: true
+    }
+  };
+
   var state = {
+    toolId: 'ircc',
     file: null,
     inputBytes: null,
     pageCount: 0,
@@ -25,32 +122,29 @@
     annotationCount: 0,
     filenameClean: true,
     sanitizedFilename: '',
-    // Portal preset target (bytes) — defaults to IRCC 4MB ceiling with safe margin (3.85 MB)
     presetId: 'ircc-4mb',
-    portalLabel: 'IRCC Secure / PR / Citizenship (4 MB Limit)',
-    portalHardBytes: 4 * 1000 * 1000, // Strict decimal 4.00 MB ceiling
-    targetBytes: Math.round(3.85 * 1000 * 1000),
-    // Output state
+    preset: PRESET_DEFS['ircc-4mb'],
     outputBytes: null,
     outputBlobUrl: null,
+    outputFilename: '',
     previewPdfDoc: null,
     previewRenderTask: null,
     previewPageNum: 1,
     previewZoom2x: false,
     previewBaseCssWidth: 520,
     isProcessing: false,
-    cancelRequested: false
+    cancelRequested: false,
+    totalLocalBytesProcessed: 0
   };
 
-  // DOM helpers
   function $(id) {
     return document.getElementById(id);
   }
 
   function formatBytes(bytes) {
     if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1000 * 1000) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1000 * 1000)).toFixed(2) + ' MB';
+    if (bytes < 1000000) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1000000).toFixed(2) + ' MB';
   }
 
   function formatMiB(bytes) {
@@ -65,7 +159,6 @@
 
   function sanitizeFilename(originalName) {
     var base = originalName.replace(/\.pdf$/i, '');
-    // Replace unsafe characters with underscore, collapse repeats
     var cleaned = base
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
@@ -75,13 +168,12 @@
       .replace(/_+/g, '_')
       .replace(/^[_.\s-]+|[_.\s-]+$/g, '');
 
-    if (!cleaned) {
-      cleaned = 'document_portal_ready';
+    if (!cleaned) cleaned = 'document_portal_ready';
+    if (cleaned.length > 82) {
+      cleaned = cleaned.slice(0, 82).replace(/[_.\s-]+$/, '');
     }
-    if (cleaned.length > 84) {
-      cleaned = cleaned.slice(0, 84).replace(/[_.\s-]+$/, '');
-    }
-    return cleaned + '_docqly.pdf';
+    var suffix = state.toolId === 'flatten' ? '_flattened.pdf' : '_docqly.pdf';
+    return cleaned + suffix;
   }
 
   function isPortalSafeFilename(name) {
@@ -90,7 +182,6 @@
     return /^[A-Za-z0-9 ._\-()]+$/.test(name);
   }
 
-  // Fast raw-byte search for ASCII needle in Uint8Array (for XFA detection)
   function bytesContainAscii(bytes, needle) {
     var nLen = needle.length;
     var limit = bytes.length - nLen;
@@ -116,13 +207,19 @@
     }
   }
 
+  function updateLocalProofCounter(addedBytes) {
+    state.totalLocalBytesProcessed += addedBytes;
+    var el = $('dq-proof-bytes-local');
+    if (el) {
+      el.textContent = formatBytes(state.totalLocalBytesProcessed) + ' in RAM';
+    }
+  }
+
   function revokeOutputResources() {
     if (state.previewRenderTask) {
       try {
         state.previewRenderTask.cancel();
-      } catch (e) {
-        // Ignore
-      }
+      } catch (e) {}
       state.previewRenderTask = null;
     }
     if (state.outputBlobUrl) {
@@ -132,9 +229,7 @@
     if (state.previewPdfDoc) {
       try {
         state.previewPdfDoc.destroy();
-      } catch (e) {
-        // Ignore cleanup errors
-      }
+      } catch (e) {}
       state.previewPdfDoc = null;
     }
   }
@@ -171,23 +266,64 @@
     if (box) box.classList.remove('is-visible');
   }
 
+  // =========================================================================
+  // Mobile Sticky Bottom Action Bar Sync
+  // =========================================================================
+  function syncStickyBar() {
+    var bar = $('dq-sticky-bar');
+    if (!bar) return;
+
+    var statusEl = $('dq-sticky-status');
+    var sizeEl = $('dq-sticky-size');
+    var actionBtn = $('dq-sticky-action-btn');
+    var dlLink = $('dq-sticky-download-btn');
+
+    if (!state.file) {
+      bar.classList.remove('is-visible');
+      document.body.classList.remove('dq-has-sticky-bar');
+      return;
+    }
+
+    bar.classList.add('is-visible');
+    document.body.classList.add('dq-has-sticky-bar');
+
+    if (state.outputBlobUrl && state.outputBytes) {
+      statusEl.textContent = 'Ready to Download';
+      sizeEl.textContent = formatBytes(state.outputBytes.length) + ' (' + formatMiB(state.outputBytes.length) + ')';
+      actionBtn.style.display = 'none';
+      dlLink.style.display = 'inline-flex';
+      dlLink.href = state.outputBlobUrl;
+      dlLink.download = state.outputFilename;
+    } else {
+      dlLink.style.display = 'none';
+      actionBtn.style.display = 'inline-flex';
+      statusEl.textContent = state.isProcessing ? 'Processing Locally...' : 'Loaded Locally';
+      sizeEl.textContent = formatBytes(state.file.size) + (state.pageCount ? ' • ' + state.pageCount + 'p' : '');
+      var mainBtn = $('dq-compress-btn');
+      actionBtn.disabled = mainBtn ? mainBtn.disabled : true;
+    }
+  }
+
   function updateCompressButtonState() {
     var btn = $('dq-compress-btn');
     if (!btn) return;
     if (!state.file || state.isProcessing || state.isEncrypted) {
       btn.disabled = true;
+      syncStickyBar();
       return;
     }
     if (state.isXfa) {
       var confirmBox = $('dq-xfa-confirm-checkbox');
       btn.disabled = !(confirmBox && confirmBox.checked);
+      syncStickyBar();
       return;
     }
     btn.disabled = false;
+    syncStickyBar();
   }
 
   // =========================================================================
-  // 6-Point Pre-Flight Compliance Check
+  // 6-Point Pre-Flight Compliance Inspector (Portal-Aware)
   // =========================================================================
   function renderPreflightChecks() {
     var list = $('dq-preflight-list');
@@ -197,36 +333,44 @@
     var checks = [];
     var failCount = 0;
     var warnCount = 0;
-
-    // 1. File Size vs Portal Limit
     var sizeBytes = state.file.size;
-    if (sizeBytes <= state.targetBytes) {
+    var hard = state.preset.portalHardBytes;
+    var target = state.preset.targetBytes;
+
+    // 1. File Size / Portal Limit Check
+    if (state.preset.mode === 'flatten') {
+      checks.push({
+        status: 'info',
+        label: 'FLATTEN',
+        title: '1. Static Flatten Mode (' + state.preset.portalLabel + ')',
+        detail: 'Input size: ' + formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + '). Every page will be locked into clean non-editable visual pages.'
+      });
+    } else if (sizeBytes <= target) {
       checks.push({
         status: 'pass',
         label: 'PASS',
-        title: '1. File Size vs Portal Ceiling (' + state.portalLabel + ')',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') is safely under the ' + formatBytes(state.portalHardBytes) + ' ceiling.'
+        title: '1. File Size vs Portal Ceiling (' + state.preset.portalLabel + ')',
+        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') is safely under the ' + formatBytes(hard) + ' ceiling.'
       });
-    } else if (sizeBytes <= state.portalHardBytes) {
+    } else if (sizeBytes <= hard) {
       warnCount++;
       checks.push({
         status: 'warn',
         label: 'WARN',
         title: '1. File Size Very Close to Portal Ceiling',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') is right near the ' + formatBytes(state.portalHardBytes) + ' limit. Compressing to ' + formatBytes(state.targetBytes) + ' prevents binary/decimal rounding rejection.'
+        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') sits near the ' + formatBytes(hard) + ' cap. Calibrating to ' + formatBytes(target) + ' prevents MiB/MB rounding errors.'
       });
     } else {
       failCount++;
-      var delta = sizeBytes - state.portalHardBytes;
       checks.push({
         status: 'fail',
         label: 'OVER',
         title: '1. File Size Exceeds Portal Limit',
-        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') exceeds the ' + formatBytes(state.portalHardBytes) + ' limit by ' + formatBytes(delta) + '. Target compression: ' + formatBytes(state.targetBytes) + '.'
+        detail: formatBytes(sizeBytes) + ' (' + formatMiB(sizeBytes) + ') exceeds ' + formatBytes(hard) + ' by ' + formatBytes(sizeBytes - hard) + '. Target: ' + formatBytes(target) + '.'
       });
     }
 
-    // 2. Adobe XFA Dynamic Form Detection (IRCC IMM Protection)
+    // 2. Adobe XFA Dynamic Form Detection
     var xfaAlert = $('dq-xfa-alert');
     if (state.isXfa) {
       failCount++;
@@ -234,7 +378,7 @@
         status: 'fail',
         label: 'XFA',
         title: '2. Adobe XFA Dynamic Form Detected (IMM Protection)',
-        detail: 'Official IRCC IMM forms (e.g., IMM5257, IMM1295, IMM5645) use XFA XML and 2D validation barcodes. Compressing or rasterizing removes XFA interactivity. Review the warning above before proceeding.'
+        detail: 'Official dynamic XFA forms (such as IRCC IMM5257/IMM1295/IMM5645) embed interactive XML and 2D validation barcodes. Review the red warning above before proceeding.'
       });
       if (xfaAlert) xfaAlert.classList.add('is-visible');
     } else {
@@ -242,69 +386,79 @@
         status: 'pass',
         label: 'PASS',
         title: '2. Adobe XFA Dynamic Form Check',
-        detail: 'No dynamic Adobe XFA form layer detected. Safe to compress and flatten.'
+        detail: 'No dynamic Adobe XFA XML layer detected. Safe to compress and flatten.'
       });
       if (xfaAlert) xfaAlert.classList.remove('is-visible');
     }
 
-    // 3. Encryption / Password Protection Check
+    // 3. Encryption / Password Lock Check
     if (state.isEncrypted) {
       failCount++;
       checks.push({
         status: 'fail',
         label: 'LOCKED',
         title: '3. Encryption / Password Protection',
-        detail: 'This PDF is encrypted or password-protected. IRCC portals reject encrypted files. Open the file in Chrome/Edge, print to PDF without a password, then re-select it here.'
+        detail: 'This PDF is encrypted or password-locked. Government portals strictly reject encrypted PDFs. Print to PDF without a password in Chrome/Edge, then re-select.'
       });
     } else {
       checks.push({
         status: 'pass',
         label: 'PASS',
         title: '3. Encryption / Password Protection',
-        detail: 'Unencrypted standard PDF — passes IRCC non-encryption requirement.'
+        detail: 'Unencrypted standard PDF — satisfies strict portal non-encryption rules.'
       });
     }
 
-    // 4. Interactive Fillable Form Fields & Annotations Check
+    // 4. Fillable AcroForm Fields & Image Layer Compatibility Check
     if (state.isEncrypted) {
       checks.push({
         status: 'info',
         label: 'SKIP',
-        title: '4. Fillable Form Fields & Annotations',
-        detail: 'Unable to inspect form fields while the PDF is password-locked.'
+        title: '4. Fillable Form Fields & Image Encoding',
+        detail: 'Unlock the PDF first to inspect AcroForm fields.'
       });
     } else if (state.formFieldCount > 0) {
       warnCount++;
+      var ceacNote = state.toolId === 'ceac'
+        ? ' Unflattened Form I-864 fields frequently trigger NVC CEAC "Invalid Image Detected" rejections — our engine flattens & re-encodes them cleanly.'
+        : ' Interactive form layers can render blank in portal viewers — our engine locks them into static visual pages.';
       checks.push({
         status: 'warn',
-        label: 'WARN',
+        label: 'FLATTEN',
         title: '4. Fillable Form Fields Detected (' + state.formFieldCount + ' field' + (state.formFieldCount === 1 ? '' : 's') + ')',
-        detail: 'Unflattened fillable PDFs can appear blank to portal reviewers. Compression automatically flattens static visual layers cleanly.'
+        detail: ceacNote.trim()
+      });
+    } else if (state.toolId === 'ceac') {
+      checks.push({
+        status: 'info',
+        label: 'CEAC FIX',
+        title: '4. CEAC Image & Layer Re-Encoding Ready',
+        detail: 'Every page will be cleanly rebuilt as standard sRGB baseline JPEG inside a fresh PDF to eliminate "Invalid Image Detected" errors.'
       });
     } else {
       checks.push({
         status: 'pass',
         label: 'PASS',
         title: '4. Fillable Form Fields & Annotations',
-        detail: 'No interactive AcroForm fields detected' + (state.annotationCount > 0 ? ' (' + state.annotationCount + ' annotation(s) will be flattened cleanly).' : '.')
+        detail: 'No interactive AcroForm fields detected' + (state.annotationCount > 0 ? ' (' + state.annotationCount + ' annotation(s) will be flattened).' : '.')
       });
     }
 
-    // 5. Filename Compliance & Sanitizer Check
+    // 5. Filename Compliance & Sanitizer Check (Strict USCIS / ASCII Rule)
     if (state.filenameClean) {
       checks.push({
         status: 'pass',
         label: 'PASS',
-        title: '5. Portal-Safe Filename Check',
-        detail: 'Filename "' + state.file.name + '" uses clean ASCII characters accepted across government portals.'
+        title: '5. Portal-Safe Filename Check (ASCII Rule)',
+        detail: '"' + state.file.name + '" uses allowed English letters, numbers, spaces, and safe punctuation.'
       });
     } else {
-      warnCount++;
+      if (state.toolId === 'uscis') failCount++; else warnCount++;
       checks.push({
-        status: 'warn',
-        label: 'FIX',
-        title: '5. Filename Contains Restricted Characters',
-        detail: 'Special characters or accents detected. Auto-sanitized download name ready: ' + state.sanitizedFilename
+        status: state.toolId === 'uscis' ? 'fail' : 'warn',
+        label: 'SANITIZE',
+        title: '5. Restricted Characters in Filename',
+        detail: 'Portals like USCIS reject characters outside [A-Za-z0-9 ._-()]. Auto-sanitized output name ready: ' + state.sanitizedFilename
       });
     }
 
@@ -314,25 +468,24 @@
         status: 'info',
         label: 'SKIP',
         title: '6. Page Count & Mobile RAM Guard',
-        detail: 'Unlock the PDF first to analyze page count.'
+        detail: 'Unlock the PDF first to count pages.'
       });
-    } else if (state.pageCount > 45 || state.file.size > 35 * 1000 * 1000) {
+    } else if (state.pageCount > 45 || state.file.size > 35000000) {
       checks.push({
         status: 'info',
         label: 'SAFE',
         title: '6. Page Count & Mobile RAM Guard (' + state.pageCount + ' pages)',
-        detail: 'Large document detected. Mobile-Safe Sampling Compression will calibrate quality on 4 sample pages first and flush canvas RAM after every page (~15–35s).'
+        detail: 'Large scan detected. Mobile-Safe Sampling calibrates on 4 sample pages and frees canvas memory after every page.'
       });
     } else {
       checks.push({
         status: 'pass',
         label: 'PASS',
         title: '6. Page Count & Mobile RAM Guard (' + state.pageCount + ' page' + (state.pageCount === 1 ? '' : 's') + ')',
-        detail: 'Mobile-Safe Sampling engine ready with automatic per-page memory cleanup.'
+        detail: 'Mobile-Safe Sampling engine ready with automatic per-page RAM cleanup.'
       });
     }
 
-    // Render list safely without innerHTML XSS risks on filenames
     list.textContent = '';
     checks.forEach(function (chk) {
       var li = document.createElement('li');
@@ -361,7 +514,7 @@
     if (summaryBadge) {
       if (failCount > 0) {
         summaryBadge.className = 'dq-preflight-badge dq-badge-fail';
-        summaryBadge.textContent = failCount + ' Action Needed';
+        summaryBadge.textContent = failCount + ' Issue' + (failCount > 1 ? 's' : '') + ' to Fix';
       } else if (warnCount > 0) {
         summaryBadge.className = 'dq-preflight-badge dq-badge-warn';
         summaryBadge.textContent = warnCount + ' Warning' + (warnCount > 1 ? 's' : '');
@@ -377,6 +530,7 @@
   async function inspectFile(file) {
     showError('');
     revokeOutputResources();
+    state.outputBytes = null;
     $('dq-result-panel').classList.remove('is-visible');
     hideProgress();
 
@@ -402,7 +556,6 @@
     }
 
     var bytes = new Uint8Array(arrayBuffer);
-    // Validate PDF magic header %PDF-
     var headerStr = '';
     for (var i = 0; i < Math.min(bytes.length, 1024); i++) {
       headerStr += String.fromCharCode(bytes[i]);
@@ -411,6 +564,8 @@
       showError('The selected file does not appear to be a valid PDF document.');
       return;
     }
+
+    updateLocalProofCounter(bytes.length);
 
     state.file = file;
     state.inputBytes = bytes;
@@ -422,11 +577,9 @@
     state.filenameClean = isPortalSafeFilename(file.name);
     state.sanitizedFilename = sanitizeFilename(file.name);
 
-    // Reset XFA checkbox
     var xfaCheckbox = $('dq-xfa-confirm-checkbox');
     if (xfaCheckbox) xfaCheckbox.checked = false;
 
-    // Raw XFA heuristic check (catches XFA even in malformed/stubbed IRCC IMM forms)
     var rawHasXfa = bytesContainAscii(bytes, '/XFA') ||
       (bytesContainAscii(bytes, 'xmlns:xfa') && bytesContainAscii(bytes, 'Please wait...'));
 
@@ -438,7 +591,6 @@
 
       state.pageCount = pdfDoc.getPageCount();
 
-      // Check AcroForm dictionary for XFA entry
       try {
         var acroFormRef = pdfDoc.catalog.get(window.PDFLib.PDFName.of('AcroForm'));
         if (acroFormRef) {
@@ -449,15 +601,10 @@
             }
           }
         }
-      } catch (e) {
-        // Fallback to raw XFA detection
-      }
+      } catch (e) {}
 
-      if (rawHasXfa) {
-        state.isXfa = true;
-      }
+      if (rawHasXfa) state.isXfa = true;
 
-      // Inspect fillable form fields
       try {
         var form = pdfDoc.getForm();
         state.formFieldCount = form.getFields().length;
@@ -465,7 +612,6 @@
         state.formFieldCount = 0;
       }
 
-      // Count page annotations lightly
       try {
         var pages = pdfDoc.getPages();
         var annots = 0;
@@ -473,9 +619,7 @@
           var aRef = pages[p].node.get(window.PDFLib.PDFName.of('Annots'));
           if (aRef) {
             var aObj = pdfDoc.context.lookup(aRef);
-            if (aObj && typeof aObj.size === 'function') {
-              annots += aObj.size();
-            }
+            if (aObj && typeof aObj.size === 'function') annots += aObj.size();
           }
         }
         state.annotationCount = annots;
@@ -488,7 +632,6 @@
         state.isEncrypted = true;
         state.isXfa = rawHasXfa;
       } else {
-        // Fallback page count via pdf.js if pdf-lib struggled with minor syntax quirk
         try {
           var fallbackTask = window.pdfjsLib.getDocument({ data: bytes.slice(0) });
           var fallbackDoc = await fallbackTask.promise;
@@ -507,7 +650,6 @@
       }
     }
 
-    // Update UI
     $('dq-file-name').textContent = file.name;
     $('dq-file-stats').textContent =
       formatBytes(file.size) + ' (' + formatMiB(file.size) + ')' +
@@ -515,10 +657,204 @@
 
     $('dq-workspace').classList.add('is-visible');
     renderPreflightChecks();
+    $('dq-workspace').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   // =========================================================================
-  // Canvas Rendering & Grayscale Helper (with strict mobile RAM cleanup)
+  // In-Browser "Try With Sample PDF" Generator (Zero Upload, Works Offline!)
+  // =========================================================================
+  function createScannedPagePngBytes(pageIndex, totalPages, docTitle, metaLines, heavyScan) {
+    return new Promise(function (resolve, reject) {
+      var w = heavyScan ? 860 : 612;
+      var h = heavyScan ? 1110 : 792;
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d', { alpha: false });
+
+      if (heavyScan) {
+        // Fill with realistic subtle paper grain noise so PNG simulates a 300 DPI color scan (>1.5 MB/page)
+        var img = ctx.createImageData(w, h);
+        var data = img.data;
+        var seed = (pageIndex + 1) * 2654435761;
+        for (var i = 0; i < data.length; i += 4) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          var grain = (seed >>> 24) & 31;
+          data[i] = 224 + grain;
+          data[i + 1] = 226 + ((seed >>> 18) & 27);
+          data[i + 2] = 228 + ((seed >>> 12) & 25);
+          data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Draw crisp realistic document layout for 2x Zoom verification
+      var pad = Math.round(w * 0.08);
+      ctx.fillStyle = '#1D4ED8';
+      ctx.fillRect(pad, pad, w - pad * 2, Math.round(h * 0.075));
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold ' + Math.round(w * 0.032) + 'px sans-serif';
+      ctx.fillText(docTitle, pad + 18, pad + Math.round(h * 0.048));
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold ' + Math.round(w * 0.025) + 'px sans-serif';
+      ctx.fillText('DEMO SAMPLE ONLY — GENERATED LOCALLY IN YOUR BROWSER', pad, pad + Math.round(h * 0.125));
+
+      ctx.fillStyle = '#334155';
+      ctx.font = Math.round(w * 0.021) + 'px monospace';
+      var y = pad + Math.round(h * 0.18);
+      metaLines.forEach(function (line) {
+        ctx.fillText(line, pad, y);
+        y += Math.round(h * 0.042);
+      });
+
+      // Simulated Verification Stamp Box
+      ctx.strokeStyle = '#0F766E';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(pad, y + 16, w - pad * 2, Math.round(h * 0.14));
+      ctx.fillStyle = '#0F766E';
+      ctx.font = 'bold ' + Math.round(w * 0.024) + 'px sans-serif';
+      ctx.fillText('2X ZOOM LEGIBILITY CHECK TARGET', pad + 18, y + 54);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = Math.round(w * 0.02) + 'px monospace';
+      ctx.fillText('ID: DOCQLY-2026-00' + (pageIndex + 1) + '  |  DOB: 1994-08-19  |  REF: 8849201', pad + 18, y + 92);
+
+      // Footer
+      ctx.fillStyle = '#64748B';
+      ctx.font = Math.round(w * 0.018) + 'px sans-serif';
+      ctx.fillText('Page ' + (pageIndex + 1) + ' of ' + totalPages + ' • Zero-Upload Sample Document • docqly.com', pad, h - pad);
+
+      canvas.toBlob(function (blob) {
+        disposeCanvas(canvas);
+        if (!blob) {
+          reject(new Error('Sample PNG failed'));
+          return;
+        }
+        blob.arrayBuffer().then(function (buf) {
+          resolve(new Uint8Array(buf));
+        }).catch(reject);
+      }, 'image/png');
+    });
+  }
+
+  async function loadSamplePdf() {
+    if (!window.PDFLib || !window.pdfjsLib) {
+      showError('PDF libraries are still loading. Please wait a moment and try again.');
+      return;
+    }
+
+    var sampleBtn = $('dq-sample-btn');
+    if (sampleBtn) {
+      sampleBtn.disabled = true;
+      sampleBtn.textContent = 'Generating Local Sample PDF...';
+    }
+    showError('');
+
+    try {
+      var doc = await window.PDFLib.PDFDocument.create();
+      var tool = state.toolId;
+      var filename = 'Sample_IRCC_Passport & Bank #1 (é).pdf';
+      var pagesNeeded = 3;
+      var heavyScan = true;
+      var addFormFields = false;
+      var title = 'SAMPLE IRCC SUPPORTING SCAN (DEMO)';
+      var lines = [
+        'DOCUMENT TYPE : Passport Biographic & Bank Statement Demo',
+        'PORTAL LIMIT  : Canada IRCC 4 MB Secure / PR Ceiling',
+        'PASSPORT NO   : P04928174 (Verify sharpness at 2x Zoom)',
+        'ISSUE DATE    : 14 MAR 2024   |   EXPIRY: 13 MAR 2034',
+        'NOTES         : Generated 100% locally with 0 bytes uploaded.'
+      ];
+
+      if (tool === 'ceac') {
+        filename = 'Sample_I-864_Affidavit & Tax #1.pdf';
+        pagesNeeded = 2;
+        heavyScan = true;
+        addFormFields = true;
+        title = 'SAMPLE NVC / CEAC FORM I-864 PACKET (DEMO)';
+        lines = [
+          'DOCUMENT TYPE : Affidavit of Support (Form I-864 Demo)',
+          'PORTAL LIMIT  : NVC / CEAC 2 MB Strict Cap + Clean Image',
+          'CASE NUMBER   : NVC2026849102 (Check sharpness at 2x Zoom)',
+          'ERROR TARGET  : Eliminates "Invalid Image Detected" uploads',
+          'NOTES         : Contains interactive form fields to flatten.'
+        ];
+      } else if (tool === 'uscis') {
+        filename = 'I-765_OPT_Evidence & Receipt #2 (é).pdf';
+        pagesNeeded = 4;
+        heavyScan = true;
+        addFormFields = true;
+        title = 'SAMPLE USCIS I-765 / OPT EVIDENCE PACKET';
+        lines = [
+          'DOCUMENT TYPE : Form I-765 OPT Evidence & I-20 Scan Demo',
+          'PORTAL LIMIT  : USCIS 6 MB (I-765) / 12 MB Online Filing',
+          'FILENAME TEST : Contains &, #, and é to test Auto-Sanitizer',
+          'RECEIPT REF   : IOE0928471625 (Check sharpness at 2x Zoom)',
+          'NOTES         : Generated locally — zero server upload.'
+        ];
+      } else if (tool === 'flatten') {
+        filename = 'Sample_Fillable_Application_Form.pdf';
+        pagesNeeded = 2;
+        heavyScan = false;
+        addFormFields = true;
+        title = 'SAMPLE FILLABLE GOVERNMENT FORM (DEMO)';
+        lines = [
+          'DOCUMENT TYPE : Interactive Fillable AcroForm Demo PDF',
+          'FLATTEN GOAL  : Lock editable text & checkboxes permanently',
+          'APPLICANT REF : APP-2026-77319 (Verify at 2x Zoom)',
+          'SECURITY      : 100% offline browser flattening in RAM'
+        ];
+      }
+
+      for (var i = 0; i < pagesNeeded; i++) {
+        var pngBytes = await createScannedPagePngBytes(i, pagesNeeded, title, lines, heavyScan);
+        var embedded = await doc.embedPng(pngBytes);
+        var pg = doc.addPage([612, 792]);
+        pg.drawImage(embedded, { x: 0, y: 0, width: 612, height: 792 });
+        await yieldToUi();
+      }
+
+      if (addFormFields) {
+        var form = doc.getForm();
+        var firstPage = doc.getPages()[0];
+        var f1 = form.createTextField('Applicant_Full_Name');
+        f1.setText('SAMPLE APPLICANT (EDITABLE FIELD)');
+        f1.addToPage(firstPage, { x: 52, y: 185, width: 320, height: 24 });
+
+        var f2 = form.createTextField('Case_Reference_ID');
+        f2.setText('REF-2026-99412');
+        f2.addToPage(firstPage, { x: 52, y: 150, width: 220, height: 24 });
+
+        if (tool === 'flatten') {
+          var f3 = form.createTextField('Declaration_Date');
+          f3.setText('2026-11-27');
+          f3.addToPage(firstPage, { x: 300, y: 150, width: 140, height: 24 });
+
+          var cb = form.createCheckBox('Applicant_Declaration');
+          cb.check();
+          cb.addToPage(firstPage, { x: 52, y: 118, width: 18, height: 18 });
+        }
+      }
+
+      var pdfBytes = await doc.save();
+      var sampleFile = new File([pdfBytes], filename, { type: 'application/pdf' });
+      await inspectFile(sampleFile);
+    } catch (err) {
+      showError('Could not generate the local sample PDF: ' + (err && err.message ? err.message : 'Unknown error'));
+    } finally {
+      if (sampleBtn) {
+        sampleBtn.disabled = false;
+        sampleBtn.textContent = 'Try With Sample PDF';
+      }
+    }
+  }
+
+  // =========================================================================
+  // Canvas Rendering, Grayscale & Mobile-Safe Sampling Engine
   // =========================================================================
   function canvasToJpegBytes(canvas, quality) {
     return new Promise(function (resolve, reject) {
@@ -559,17 +895,22 @@
     ctx.putImageData(imgData, 0, 0);
   }
 
+  function disposeCanvas(canvas) {
+    if (!canvas) return;
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+
   async function renderPdfPageToCanvas(pdfJsDoc, pageNum, scale, grayscale) {
     var page = await pdfJsDoc.getPage(pageNum);
     var baseVp = page.getViewport({ scale: 1.0 });
     var origWidthPt = baseVp.width;
     var origHeightPt = baseVp.height;
 
-    // Enforce max pixel side to prevent mobile Safari/Chrome canvas OOM crashes
     var maxDim = Math.max(origWidthPt * scale, origHeightPt * scale);
     var safeScale = scale;
     if (maxDim > MAX_CANVAS_SIDE) {
-      safeScale = (MAX_CANVAS_SIDE / Math.max(origWidthPt, origHeightPt));
+      safeScale = MAX_CANVAS_SIDE / Math.max(origWidthPt, origHeightPt);
     }
 
     var vp = page.getViewport({ scale: safeScale });
@@ -591,21 +932,13 @@
       applyGrayscale(ctx, canvas.width, canvas.height);
     }
 
-    if (typeof page.cleanup === 'function') {
-      page.cleanup();
-    }
+    if (typeof page.cleanup === 'function') page.cleanup();
 
     return {
       canvas: canvas,
       origWidthPt: origWidthPt,
       origHeightPt: origHeightPt
     };
-  }
-
-  function disposeCanvas(canvas) {
-    if (!canvas) return;
-    canvas.width = 0;
-    canvas.height = 0;
   }
 
   function pickSamplePages(totalPages) {
@@ -627,12 +960,8 @@
     return uniq;
   }
 
-  // =========================================================================
-  // Mobile-Safe Sampling Compression + Binary-Search Calibration
-  // =========================================================================
   async function calibrateWithSampling(pdfJsDoc, pageCount, targetBytes, grayscale) {
     var samplePages = pickSamplePages(pageCount);
-    // Keep 7% headroom for PDF cross-reference/structure & variance across unsampled pages
     var calibrationBudget = Math.floor(targetBytes * 0.93);
     var scaleTiers = [2.0, 1.65, 1.35, 1.1, 0.88, 0.7];
     var minQ = 0.36;
@@ -653,11 +982,10 @@
 
       updateProgress(
         6 + (t * 4),
-        'Calibrating compression via smart sampling...',
-        'Testing ' + samplePages.length + ' sample page' + (samplePages.length > 1 ? 's' : '') + ' at ~' + approxDpi + ' DPI (mobile-safe mode)'
+        'Calibrating quality via mobile-safe sampling...',
+        'Testing ' + samplePages.length + ' sample page' + (samplePages.length > 1 ? 's' : '') + ' at ~' + approxDpi + ' DPI'
       );
 
-      // Render sample pages ONCE at this scale
       var renderedSamples = [];
       try {
         for (var s = 0; s < samplePages.length; s++) {
@@ -667,20 +995,16 @@
           await yieldToUi();
         }
 
-        // First test floor quality at this scale
         var floorSum = 0;
         for (var a = 0; a < renderedSamples.length; a++) {
           var jBytes = await canvasToJpegBytes(renderedSamples[a].canvas, minQ);
           floorSum += jBytes.length;
         }
 
-        var estAtFloor = estimateTotalBytes(floorSum);
-        if (estAtFloor > calibrationBudget && t < scaleTiers.length - 1) {
-          // Even minimum quality at this DPI is too heavy; drop DPI cleanly
+        if (estimateTotalBytes(floorSum) > calibrationBudget && t < scaleTiers.length - 1) {
           continue;
         }
 
-        // This DPI fits! Run 5-step binary search on JPEG quality for maximum crispness
         chosenScale = scale;
         var low = minQ;
         var high = maxQ;
@@ -694,8 +1018,7 @@
             var midJpg = await canvasToJpegBytes(renderedSamples[b].canvas, mid);
             sumBytes += midJpg.length;
           }
-          var estMid = estimateTotalBytes(sumBytes);
-          if (estMid <= calibrationBudget) {
+          if (estimateTotalBytes(sumBytes) <= calibrationBudget) {
             bestQ = mid;
             low = mid;
           } else {
@@ -713,25 +1036,22 @@
       }
     }
 
-    return {
-      scale: chosenScale,
-      quality: chosenQuality
-    };
+    return { scale: chosenScale, quality: chosenQuality };
   }
 
-  async function buildCompressedPdfPass(pdfJsDoc, pageCount, scale, quality, grayscale, stripMetadata, progressBase, progressSpan) {
+  async function buildPdfPass(pdfJsDoc, pageCount, scale, quality, grayscale, stripMetadata, progressBase, progressSpan) {
     var outDoc = await window.PDFLib.PDFDocument.create();
     var approxDpi = Math.round(scale * 72);
     var qualityPct = Math.round(quality * 100);
+    var verb = state.preset.mode === 'flatten' ? 'Flattening' : 'Processing';
 
     for (var p = 1; p <= pageCount; p++) {
       if (state.cancelRequested) throw new Error('CANCELLED');
-
       var pct = progressBase + ((p - 1) / pageCount) * progressSpan;
       updateProgress(
         pct,
-        'Compressing page ' + p + ' of ' + pageCount + '...',
-        '~' + approxDpi + ' DPI @ ' + qualityPct + '% JPEG quality' + (grayscale ? ' • Grayscale' : ' • Color')
+        verb + ' page ' + p + ' of ' + pageCount + '...',
+        '~' + approxDpi + ' DPI @ ' + qualityPct + '% clean sRGB JPEG' + (grayscale ? ' • Grayscale' : ' • Color')
       );
 
       var rendered = await renderPdfPageToCanvas(pdfJsDoc, p, scale, grayscale);
@@ -757,113 +1077,119 @@
       outDoc.setAuthor('');
       outDoc.setSubject('');
       outDoc.setKeywords([]);
-      outDoc.setProducer('Docqly Client-Side PDF Optimizer');
+      outDoc.setProducer('Docqly Client-Side PDF Engine');
       outDoc.setCreator('');
     }
 
     return await outDoc.save({ useObjectStreams: true });
   }
 
-  async function runCompression() {
+  async function runProcess() {
     if (!state.file || !state.inputBytes || state.isProcessing || state.isEncrypted) return;
 
     state.isProcessing = true;
     state.cancelRequested = false;
+    state.outputBytes = null;
     showError('');
     $('dq-result-panel').classList.remove('is-visible');
     $('dq-compress-btn').disabled = true;
     $('dq-cancel-btn').style.display = 'inline-flex';
+    syncStickyBar();
 
-    var grayscale = $('dq-opt-grayscale').checked;
-    var stripMetadata = $('dq-opt-metadata').checked;
-    var useSanitizedName = $('dq-opt-sanitize').checked;
+    var grayscale = $('dq-opt-grayscale') ? $('dq-opt-grayscale').checked : false;
+    var stripMetadata = $('dq-opt-metadata') ? $('dq-opt-metadata').checked : true;
+    var useSanitizedName = $('dq-opt-sanitize') ? $('dq-opt-sanitize').checked : true;
 
     var pdfJsDoc = null;
     try {
       configurePdfJsWorker();
-      updateProgress(3, 'Loading PDF in browser memory...', 'Zero files uploaded — processing locally');
+      updateProgress(3, 'Loading PDF in browser RAM...', '0 bytes uploaded — running locally');
 
       var loadingTask = window.pdfjsLib.getDocument({ data: state.inputBytes.slice(0) });
       pdfJsDoc = await loadingTask.promise;
       var pageCount = pdfJsDoc.numPages;
 
-      // Step 1: Sampling Calibration
-      var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.targetBytes, grayscale);
+      var currentScale, currentQuality, outputBytes;
 
-      // Step 2: Full Document Pass
-      var outputBytes = await buildCompressedPdfPass(
-        pdfJsDoc,
-        pageCount,
-        params.scale,
-        params.quality,
-        grayscale,
-        stripMetadata,
-        28,
-        62
-      );
-
-      // Step 3: Corrective micro-pass if unsampled pages were denser than samples
-      var attempts = 0;
-      var currentScale = params.scale;
-      var currentQuality = params.quality;
-      while (outputBytes.length > state.targetBytes && attempts < 2) {
-        if (state.cancelRequested) throw new Error('CANCELLED');
-        attempts++;
-        var ratio = (state.targetBytes * 0.90) / outputBytes.length;
-        if (currentQuality > 0.36) {
-          currentQuality = Math.max(0.30, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
-        }
-        if (ratio < 0.78 || currentQuality <= 0.36) {
-          currentScale = Math.max(0.58, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
-        }
-        updateProgress(91, 'Fine-tuning to guarantee target size...', 'Running precision adjustment pass #' + attempts);
-        outputBytes = await buildCompressedPdfPass(
+      if (state.preset.mode === 'flatten') {
+        currentScale = state.preset.fixedScale || 2.08;
+        currentQuality = state.preset.fixedQuality || 0.86;
+        outputBytes = await buildPdfPass(
           pdfJsDoc,
           pageCount,
           currentScale,
           currentQuality,
           grayscale,
           stripMetadata,
-          91,
-          7
+          10,
+          85
         );
-      }
+      } else {
+        var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.preset.targetBytes, grayscale);
+        currentScale = params.scale;
+        currentQuality = params.quality;
 
-      // Step 4: Mandatory Never-Bigger-File Guard
-      var guardTriggered = false;
-      var finalBytes = outputBytes;
-      var needsStructuralTransform = grayscale || state.formFieldCount > 0;
+        outputBytes = await buildPdfPass(
+          pdfJsDoc,
+          pageCount,
+          currentScale,
+          currentQuality,
+          grayscale,
+          stripMetadata,
+          28,
+          62
+        );
 
-      if (outputBytes.length >= state.inputBytes.length) {
-        if (!needsStructuralTransform || state.inputBytes.length <= state.targetBytes) {
-          guardTriggered = true;
-          finalBytes = state.inputBytes;
-        } else if (outputBytes.length > state.targetBytes) {
-          // Even when flattening was requested, never return a bigger file if still over target
-          guardTriggered = true;
-          finalBytes = state.inputBytes;
+        var attempts = 0;
+        while (outputBytes.length > state.preset.targetBytes && attempts < 2) {
+          if (state.cancelRequested) throw new Error('CANCELLED');
+          attempts++;
+          var ratio = (state.preset.targetBytes * 0.90) / outputBytes.length;
+          if (currentQuality > 0.36) {
+            currentQuality = Math.max(0.30, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
+          }
+          if (ratio < 0.78 || currentQuality <= 0.36) {
+            currentScale = Math.max(0.58, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
+          }
+          updateProgress(91, 'Fine-tuning to guarantee portal ceiling...', 'Precision adjustment pass #' + attempts);
+          outputBytes = await buildPdfPass(
+            pdfJsDoc,
+            pageCount,
+            currentScale,
+            currentQuality,
+            grayscale,
+            stripMetadata,
+            91,
+            7
+          );
         }
       }
 
-      updateProgress(100, 'Done! Preparing 2x Zoom legibility preview...', 'Verifying output PDF locally');
+      // Mandatory Never-Bigger-File Guard (applies to pure size compression, never blocks explicit Flatten or CEAC Image Re-Encode)
+      var guardTriggered = false;
+      var finalBytes = outputBytes;
+      var needsStructuralRebuild = state.preset.forceRebuild || grayscale || state.formFieldCount > 0;
+
+      if (outputBytes.length >= state.inputBytes.length && !needsStructuralRebuild) {
+        guardTriggered = true;
+        finalBytes = state.inputBytes;
+      }
+
+      updateProgress(100, 'Preparing 2x Zoom legibility preview...', 'Verifying output PDF in local RAM');
 
       revokeOutputResources();
       state.outputBytes = finalBytes;
+      state.outputFilename = useSanitizedName ? state.sanitizedFilename : state.file.name;
       var blob = new Blob([finalBytes], { type: 'application/pdf' });
       state.outputBlobUrl = URL.createObjectURL(blob);
-
-      var finalFilename = useSanitizedName ? state.sanitizedFilename : state.file.name;
 
       renderResults({
         originalSize: state.inputBytes.length,
         outputSize: finalBytes.length,
         guardTriggered: guardTriggered,
-        filename: finalFilename,
-        dpi: Math.round(currentScale * 72),
-        qualityPct: Math.round(currentQuality * 100),
-        grayscale: grayscale,
-        metadataStripped: stripMetadata && !guardTriggered,
-        meetsPortalLimit: finalBytes.length <= state.portalHardBytes
+        filename: state.outputFilename,
+        flattened: !guardTriggered,
+        meetsPortalLimit: state.preset.mode === 'flatten' ? true : finalBytes.length <= state.preset.portalHardBytes
       });
 
       await initLegibilityPreview(finalBytes);
@@ -871,17 +1197,13 @@
     } catch (err) {
       hideProgress();
       if (err && err.message === 'CANCELLED') {
-        showError('Compression was cancelled. Your file remains untouched.');
+        showError('Processing was cancelled. Your original file remains untouched.');
       } else {
-        showError('Compression encountered an error: ' + (err && err.message ? err.message : 'Unexpected browser error.'));
+        showError('Processing encountered an error: ' + (err && err.message ? err.message : 'Unexpected browser error.'));
       }
     } finally {
       if (pdfJsDoc) {
-        try {
-          pdfJsDoc.destroy();
-        } catch (e) {
-          // Ignore
-        }
+        try { pdfJsDoc.destroy(); } catch (e) {}
       }
       state.isProcessing = false;
       $('dq-cancel-btn').style.display = 'none';
@@ -890,7 +1212,7 @@
   }
 
   // =========================================================================
-  // Results Summary & 2x Zoom Actual-Output Legibility Preview
+  // Results & 2x Zoom Actual-Output Legibility Inspector
   // =========================================================================
   function renderResults(info) {
     var panel = $('dq-result-panel');
@@ -898,32 +1220,44 @@
     var titleEl = $('dq-result-title');
     var msgEl = $('dq-result-msg');
 
-    var savedPct = info.originalSize > 0
-      ? Math.max(0, ((info.originalSize - info.outputSize) / info.originalSize) * 100)
-      : 0;
+    var deltaBytes = info.originalSize - info.outputSize;
+    var savedPct = info.originalSize > 0 ? (deltaBytes / info.originalSize) * 100 : 0;
 
     if (info.guardTriggered) {
       banner.className = 'dq-result-banner is-guard';
       titleEl.textContent = 'Never-Bigger-File Guard Activated';
-      if (info.meetsPortalLimit) {
-        msgEl.textContent = 'Your original PDF (' + formatBytes(info.originalSize) + ') is already smaller than rasterized compression and meets the ' + formatBytes(state.portalHardBytes) + ' limit. Returning your original crisp file untouched.';
-      } else {
-        msgEl.textContent = 'Re-compressing this PDF did not reduce its size further. Returning your original file untouched — try enabling Grayscale Scan Mode or splitting pages into separate documents.';
-      }
+      msgEl.textContent = 'Your original PDF (' + formatBytes(info.originalSize) + ') is already more compact than rasterized re-compression. Returning your crisp original file untouched.';
+    } else if (state.preset.mode === 'flatten') {
+      banner.className = 'dq-result-banner';
+      titleEl.textContent = 'PDF Flattened Offline — All Interactive Fields Locked';
+      msgEl.textContent = 'Rebuilt cleanly into static visual pages (' + formatBytes(info.outputSize) + ') with metadata stripped. Inspect the 2x Zoom preview below before saving.';
     } else if (info.meetsPortalLimit) {
       banner.className = 'dq-result-banner';
-      titleEl.textContent = 'Portal-Ready PDF Created — Safely Under ' + formatBytes(state.portalHardBytes);
-      msgEl.textContent = 'Reduced from ' + formatBytes(info.originalSize) + ' to ' + formatBytes(info.outputSize) + ' (-' + savedPct.toFixed(1) + '%). Inspect the 2x Zoom preview below to confirm dates, passport numbers, and signatures are sharp.';
+      var toolHeadline = state.toolId === 'ceac'
+        ? 'CEAC-Ready PDF Created — Clean sRGB Image & Under ' + formatBytes(state.preset.portalHardBytes)
+        : 'Portal-Ready PDF Created — Safely Under ' + formatBytes(state.preset.portalHardBytes);
+      titleEl.textContent = toolHeadline;
+      msgEl.textContent = 'Original: ' + formatBytes(info.originalSize) + ' → Final: ' + formatBytes(info.outputSize) +
+        (savedPct > 0 ? ' (-' + savedPct.toFixed(1) + '%)' : ' (Re-encoded & Flattened)') +
+        '. Use 2x Zoom below to inspect small passport digits, dates, and stamps.';
     } else {
       banner.className = 'dq-result-banner is-guard';
       titleEl.textContent = 'Compressed as Small as Legibly Possible (' + formatBytes(info.outputSize) + ')';
-      msgEl.textContent = 'This document has many dense pages to fit under ' + formatBytes(state.portalHardBytes) + ' while staying readable. Try enabling Grayscale Scan Mode or removing blank passport pages.';
+      msgEl.textContent = 'This multi-page document is dense for ' + formatBytes(state.preset.portalHardBytes) + '. Try enabling Grayscale Scan Mode or splitting blank pages.';
     }
 
     $('dq-stat-original').textContent = formatBytes(info.originalSize);
     $('dq-stat-output').textContent = formatBytes(info.outputSize) + ' (' + formatMiB(info.outputSize) + ')';
-    $('dq-stat-saved').textContent = info.guardTriggered ? '0% (Original Kept)' : '-' + savedPct.toFixed(1) + '%';
-    $('dq-stat-portal').textContent = info.meetsPortalLimit ? 'PASS (Under Limit)' : 'Above Limit';
+    if (info.guardTriggered) {
+      $('dq-stat-saved').textContent = '0% (Original Kept)';
+    } else if (savedPct >= 0.1) {
+      $('dq-stat-saved').textContent = '-' + savedPct.toFixed(1) + '%';
+    } else {
+      $('dq-stat-saved').textContent = 'Flattened';
+    }
+    $('dq-stat-portal').textContent = state.preset.mode === 'flatten'
+      ? 'Flattened Static PDF'
+      : (info.meetsPortalLimit ? 'PASS (Under Limit)' : 'Above Limit');
 
     $('dq-output-filename').textContent = info.filename;
     var dlLink = $('dq-download-btn');
@@ -931,6 +1265,7 @@
     dlLink.download = info.filename;
 
     panel.classList.add('is-visible');
+    syncStickyBar();
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -957,11 +1292,7 @@
     $('dq-next-page-btn').disabled = state.previewPageNum >= total;
 
     if (state.previewRenderTask) {
-      try {
-        state.previewRenderTask.cancel();
-      } catch (e) {
-        // Ignore
-      }
+      try { state.previewRenderTask.cancel(); } catch (e) {}
       state.previewRenderTask = null;
     }
 
@@ -973,7 +1304,6 @@
       if (state.previewPdfDoc !== activeDoc) return;
 
       var baseVp = page.getViewport({ scale: 1.0 });
-      // Render internal canvas pixels at crisp 2x backing so 2x Zoom is truly sharp
       var backingScale = Math.min(2.2, 1600 / Math.max(baseVp.width, baseVp.height));
       var vp = page.getViewport({ scale: backingScale });
 
@@ -994,7 +1324,7 @@
       if (typeof page.cleanup === 'function') page.cleanup();
 
       var viewportBox = $('dq-preview-viewport');
-      var availWidth = Math.max(260, Math.min(540, viewportBox.clientWidth - 36));
+      var availWidth = Math.max(240, Math.min(540, viewportBox.clientWidth - 28));
       state.previewBaseCssWidth = availWidth;
       applyPreviewZoomStyle();
       canvas.setAttribute('data-preview-ready', 'true');
@@ -1026,33 +1356,22 @@
   // =========================================================================
   function applyPreset(presetId) {
     state.presetId = presetId;
-    var buttons = document.querySelectorAll('.dq-preset-btn');
-    buttons.forEach(function (b) {
+    document.querySelectorAll('.dq-preset-btn').forEach(function (b) {
       var active = b.getAttribute('data-preset') === presetId;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     var customWrap = $('dq-custom-target');
-    if (presetId === 'ircc-4mb') {
-      state.portalLabel = 'IRCC Secure / PR / Citizenship (4 MB Limit)';
-      state.portalHardBytes = 4 * 1000 * 1000;
-      state.targetBytes = Math.round(3.85 * 1000 * 1000);
-      customWrap.classList.remove('is-visible');
-    } else if (presetId === 'ircc-2mb') {
-      state.portalLabel = 'IRCC Web Form / Strict (2 MB Limit)';
-      state.portalHardBytes = 2 * 1000 * 1000;
-      state.targetBytes = Math.round(1.90 * 1000 * 1000);
-      customWrap.classList.remove('is-visible');
-    } else if (presetId === 'ircc-5mb') {
-      state.portalLabel = 'IRCC Portal New (5 MB Limit)';
-      state.portalHardBytes = 5 * 1000 * 1000;
-      state.targetBytes = Math.round(4.80 * 1000 * 1000);
-      customWrap.classList.remove('is-visible');
-    } else {
-      customWrap.classList.add('is-visible');
+    if (presetId === 'custom') {
+      if (customWrap) customWrap.classList.add('is-visible');
       updateCustomTargetFromInput();
       return;
+    }
+
+    if (customWrap) customWrap.classList.remove('is-visible');
+    if (PRESET_DEFS[presetId]) {
+      state.preset = PRESET_DEFS[presetId];
     }
 
     if (state.file) {
@@ -1061,20 +1380,22 @@
   }
 
   function updateCustomTargetFromInput() {
-    var val = parseFloat($('dq-custom-value').value);
-    var unit = $('dq-custom-unit').value;
-    if (isNaN(val) || val <= 0) {
-      val = 3.5;
-    }
-    var bytes = unit === 'KB' ? Math.round(val * 1000) : Math.round(val * 1000 * 1000);
-    // Floor at 100 KB so output stays readable
-    bytes = Math.max(100 * 1000, bytes);
-    state.portalHardBytes = bytes;
-    state.targetBytes = Math.round(bytes * 0.96);
-    state.portalLabel = 'Custom Target (' + val + ' ' + unit + ')';
-    if (state.file) {
-      renderPreflightChecks();
-    }
+    var valEl = $('dq-custom-value');
+    var unitEl = $('dq-custom-unit');
+    if (!valEl || !unitEl) return;
+    var val = parseFloat(valEl.value);
+    var unit = unitEl.value;
+    if (isNaN(val) || val <= 0) val = 3.5;
+    var bytes = unit === 'KB' ? Math.round(val * 1000) : Math.round(val * 1000000);
+    bytes = Math.max(100000, bytes);
+    state.preset = {
+      portalLabel: 'Custom Target (' + val + ' ' + unit + ')',
+      portalHardBytes: bytes,
+      targetBytes: Math.round(bytes * 0.96),
+      mode: 'compress',
+      forceRebuild: state.toolId === 'ceac' || state.toolId === 'flatten'
+    };
+    if (state.file) renderPreflightChecks();
   }
 
   function resetAll() {
@@ -1091,30 +1412,45 @@
     $('dq-xfa-alert').classList.remove('is-visible');
     hideProgress();
     showError('');
+    syncStickyBar();
   }
 
   function init() {
+    var root = $('dq-tool-root');
     var dropzone = $('dq-dropzone');
     var fileInput = $('dq-file-input');
-    var selectBtn = $('dq-select-file-btn');
+    if (!root || !dropzone || !fileInput) return;
 
-    if (!dropzone || !fileInput) return;
+    state.toolId = root.getAttribute('data-tool') || 'ircc';
+    var defaultPreset = root.getAttribute('data-default-preset') || 'ircc-4mb';
+    applyPreset(defaultPreset);
 
-    // Presets
+    // Preset clicks
     document.querySelectorAll('.dq-preset-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyPreset(btn.getAttribute('data-preset'));
       });
     });
 
-    $('dq-custom-value').addEventListener('input', updateCustomTargetFromInput);
-    $('dq-custom-unit').addEventListener('change', updateCustomTargetFromInput);
+    var customVal = $('dq-custom-value');
+    var customUnit = $('dq-custom-unit');
+    if (customVal) customVal.addEventListener('input', updateCustomTargetFromInput);
+    if (customUnit) customUnit.addEventListener('change', updateCustomTargetFromInput);
 
-    // Dropzone click & keyboard
+    // Dropzone & Sample PDF button
+    var selectBtn = $('dq-select-file-btn');
     if (selectBtn) {
       selectBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         fileInput.click();
+      });
+    }
+
+    var sampleBtn = $('dq-sample-btn');
+    if (sampleBtn) {
+      sampleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        loadSamplePdf();
       });
     }
 
@@ -1135,7 +1471,6 @@
       }
     });
 
-    // Drag and drop
     ['dragenter', 'dragover'].forEach(function (evtName) {
       dropzone.addEventListener(evtName, function (e) {
         e.preventDefault();
@@ -1154,19 +1489,16 @@
 
     dropzone.addEventListener('drop', function (e) {
       var files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files[0]) {
-        inspectFile(files[0]);
-      }
+      if (files && files[0]) inspectFile(files[0]);
     });
 
-    // XFA safety confirmation checkbox
     var xfaCheck = $('dq-xfa-confirm-checkbox');
-    if (xfaCheck) {
-      xfaCheck.addEventListener('change', updateCompressButtonState);
-    }
+    if (xfaCheck) xfaCheck.addEventListener('change', updateCompressButtonState);
 
-    // Actions
-    $('dq-compress-btn').addEventListener('click', runCompression);
+    $('dq-compress-btn').addEventListener('click', runProcess);
+    var stickyActionBtn = $('dq-sticky-action-btn');
+    if (stickyActionBtn) stickyActionBtn.addEventListener('click', runProcess);
+
     $('dq-cancel-btn').addEventListener('click', function () {
       state.cancelRequested = true;
     });

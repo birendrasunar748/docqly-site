@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Docqly — Zero-Upload Portal PDF &amp; Document Pre-Flight Tools</title>
-  <meta name="description" content="Prepare PDFs for Canada IRCC (4MB/2MB), USCIS (6MB/12MB), and NVC CEAC portals 100% client-side in your browser. Zero server uploads.">
+  <title>Docqly — Zero-Upload Portal PDF Pre-Flight, Compressor &amp; Flattener</title>
+  <meta name="description" content="Prepare PDFs for Canada IRCC (4MB/2MB), NVC CEAC (2MB), and USCIS (6MB/12MB) 100% client-side in your browser. 0 bytes uploaded — works in Airplane Mode.">
   <link rel="canonical" href="https://docqly.com/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="Docqly — Zero-Upload Portal PDF &amp; Document Pre-Flight Tools">
-  <meta property="og:description" content="Compress, inspect, and prepare immigration and government portal PDFs locally in your browser with zero server uploads.">
+  <meta property="og:title" content="Docqly — Zero-Upload Portal PDF Pre-Flight &amp; Auto-Fix Suite">
+  <meta property="og:description" content="Compress, sanitize filenames, fix NVC CEAC Invalid Image errors, and flatten fillable PDFs 100% locally in your browser.">
   <meta property="og:url" content="https://docqly.com/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/og-image.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +31,7 @@
         "url": "https://docqly.com/",
         "logo": "https://docqly.com/assets/favicon.svg",
         "email": "support@docqly.com",
-        "description": "Privacy-first, 100% client-side document pre-flight and PDF optimization toolkit for official immigration and government upload portals."
+        "description": "Privacy-first, 100% client-side document pre-flight, compression, and flattening toolkit for Canada IRCC, NVC CEAC, and USCIS online portals."
       },
       {
         "@type": "WebSite",
@@ -49,15 +53,16 @@
       </a>
 
       <nav class="dq-nav" aria-label="Primary Navigation">
-        <a href="/" aria-current="page">Home</a>
-        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a>
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
+        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/guides/">Guides</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-        <a class="dq-nav-cta" href="/ircc-pdf-compressor-4mb/">Open IRCC Tool</a>
       </nav>
 
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -67,214 +72,233 @@
 
     <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
       <a href="/" aria-current="page">Home</a>
-      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB/2MB Compressor</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
+      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/guides/">Official Portal Guides</a>
       <a href="/about/">About Docqly</a>
-      <a href="/contact/">Contact</a>
+      <a href="/contact/">Contact Support</a>
       <a href="/privacy-policy/">Privacy Policy</a>
-      <a class="dq-nav-cta" href="/ircc-pdf-compressor-4mb/">Launch IRCC Compressor</a>
     </nav>
   </header>
 
   <main id="main-content">
     <section class="dq-hero">
-      <div class="dq-container dq-hero-grid">
-        <div>
-          <span class="dq-eyebrow">100% Client-Side Browser Processing</span>
-          <h1>Prepare Immigration &amp; Portal PDFs Without Uploading Your Files</h1>
+      <div class="dq-container">
+        <div class="dq-hero-head">
+          <span class="dq-eyebrow">0 Bytes Uploaded &bull; Works in Airplane Mode</span>
+          <h1>Official Portal PDF Pre-Flight &amp; Auto-Fix Suite</h1>
           <p class="dq-hero-lead">
-            Docqly runs every pre-flight inspection, compression pass, and legibility preview inside your own browser memory. Keep passports, bank statements, and official forms strictly on your device while meeting Canada IRCC, USCIS, and NVC/CEAC upload rules.
+            Compress oversized scans, fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; errors, sanitize USCIS filenames, and flatten fillable PDFs <strong>100% locally in your browser RAM</strong>. Your passports, tax returns, and forms never leave your device.
           </p>
-          <div class="dq-hero-actions">
-            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/ircc-pdf-compressor-4mb/">
-              Compress PDF Under 4MB / 2MB (IRCC)
-            </a>
-            <a class="dq-btn dq-btn-secondary dq-btn-lg" href="#portal-rules">
-              Check Official Portal Limits
-            </a>
-          </div>
           <ul class="dq-trust-list">
             <li>
               <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Zero server uploads
+              Zero server uploads (verifiable offline)
             </li>
             <li>
               <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              No daily caps or signups
+              Try instantly with local Sample PDFs
             </li>
             <li>
               <svg class="dq-trust-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              Verified .ca &amp; .gov size ceilings
+              Adobe XFA IMM barcode protection
             </li>
           </ul>
         </div>
 
-        <aside class="dq-featured-card" aria-label="Featured Tool">
-          <div class="dq-featured-header">
-            <span class="dq-portal-label">Tool T1 • Canada IRCC</span>
-            <span class="dq-status-tag dq-status-live">Live Now</span>
+        <!-- 1-Tap Quick Portal Selector (Above the Fold) -->
+        <div class="dq-quick-portal" aria-label="Quick Portal Selector">
+          <div class="dq-quick-portal-head">
+            <span class="dq-quick-portal-title">1-Tap Quick Portal Selector — Choose Your Upload Target:</span>
+            <span class="dq-verified-badge">Limits Verified: November 2026</span>
           </div>
-          <h2>IRCC 4MB &amp; 2MB PDF Compressor</h2>
-          <p>
-            Shrink multi-page scans cleanly under 3.85 MB (4 MB limit) or 1.90 MB (2 MB Web Form limit) without freezing mobile browsers or breaking official XFA forms.
-          </p>
-          <ul class="dq-mini-checklist">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>6-Point Pre-Flight Check</strong> before compression starts</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>Adobe XFA IMM Form Guard</strong> protects barcode forms</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>Mobile-Safe Sampling</strong> + Never-Bigger-File Guard</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span><strong>2x Zoom Preview</strong> to verify passport digits &amp; stamps</span>
-            </li>
-          </ul>
-          <a class="dq-btn dq-btn-primary" style="width: 100%;" href="/ircc-pdf-compressor-4mb/">
-            Launch IRCC PDF Compressor &rarr;
-          </a>
-        </aside>
+          <div class="dq-quick-grid">
+            <a class="dq-quick-tile" href="/ircc-pdf-compressor-4mb/">
+              <div>
+                <div class="dq-quick-tile-top">
+                  <span class="dq-quick-pill">Canada IRCC</span>
+                  <span class="dq-quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <strong>IRCC 4MB / 2MB Compressor</strong>
+                <span class="dq-quick-sub">Secure, PR, Citizenship (4 MB) &amp; Web Form (2 MB)</span>
+              </div>
+            </a>
+
+            <a class="dq-quick-tile" href="/nvc-ceac-pdf-fixer-2mb/">
+              <div>
+                <div class="dq-quick-tile-top">
+                  <span class="dq-quick-pill">NVC / CEAC</span>
+                  <span class="dq-quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <strong>NVC CEAC 2MB Image Fixer</strong>
+                <span class="dq-quick-sub">Under 2 MB + fixes &ldquo;Invalid Image Detected&rdquo;</span>
+              </div>
+            </a>
+
+            <a class="dq-quick-tile" href="/uscis-pdf-prep-tool/">
+              <div>
+                <div class="dq-quick-tile-top">
+                  <span class="dq-quick-pill">USCIS Online</span>
+                  <span class="dq-quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <strong>USCIS 6MB / 12MB Prep</strong>
+                <span class="dq-quick-sub">I-765 6 MB / 12 MB + strict filename sanitizer</span>
+              </div>
+            </a>
+
+            <a class="dq-quick-tile" href="/flatten-pdf-offline/">
+              <div>
+                <div class="dq-quick-tile-top">
+                  <span class="dq-quick-pill dq-quick-pill-ok">All Portals</span>
+                  <span class="dq-quick-arrow" aria-hidden="true">&rarr;</span>
+                </div>
+                <strong>Flatten Fillable PDF Offline</strong>
+                <span class="dq-quick-sub">Lock AcroForm fields + Adobe XFA IMM guard</span>
+              </div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- All 4 Live Interactive Tools -->
     <section class="dq-section" id="tools">
       <div class="dq-container">
         <div class="dq-section-head">
-          <h2>Official Portal Document Toolkit</h2>
+          <h2>4 Live Client-Side Portal Document Tools</h2>
           <p>
-            Built specifically around immigration and government submission ceilings—not generic cloud compressors. Each tool processes files strictly inside your local browser RAM.
+            Every tool runs directly inside your browser using our shared mobile-safe PDF engine. Test any tool immediately with our built-in local Sample PDF before selecting personal records.
           </p>
         </div>
 
         <div class="dq-tool-grid">
-          <article class="dq-tool-card is-live">
+          <article class="dq-tool-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Canada IRCC</span>
-              <span class="dq-status-tag dq-status-live">Live</span>
+              <span class="dq-portal-label">Tool T1 &bull; Canada IRCC</span>
+              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
             </div>
-            <h3>IRCC 4MB / 2MB PDF Compressor</h3>
+            <h3>IRCC 4MB / 2MB / 5MB PDF Compressor</h3>
             <p>
-              Meet 4 MB Secure/PR/Citizenship, 5 MB IRCC Portal, or 2 MB Web Form limits with 6-point pre-flight checks, Adobe XFA IMM protection, and 2x Zoom preview.
+              Calibrated 3&ndash;5% below official IRCC ceilings so binary MiB vs decimal MB rounding never causes last-minute rejection on Express Entry, Study Permit, Visitor Visa, or Citizenship uploads.
             </p>
-            <a class="dq-tool-link" href="/ircc-pdf-compressor-4mb/">Open Tool &rarr;</a>
+            <ul class="dq-feature-bullets">
+              <li>6-Point Pre-Flight Inspector + Adobe XFA IMM barcode guard</li>
+              <li>Mobile-safe Sampling Compression + Grayscale Scan Mode</li>
+              <li>Never-Bigger-File Guard + 2x Zoom Legibility Inspector</li>
+            </ul>
+            <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Open IRCC Compressor &rarr;</a>
           </article>
 
-          <article class="dq-tool-card is-soon">
+          <article class="dq-tool-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">NVC / CEAC</span>
-              <span class="dq-status-tag dq-status-soon">Coming Soon</span>
+              <span class="dq-portal-label">Tool T2 &bull; NVC / CEAC</span>
+              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
             </div>
-            <h3>NVC CEAC 2MB PDF Fixer</h3>
+            <h3>NVC CEAC 2MB &amp; Invalid Image Fixer</h3>
             <p>
-              Compress and cleanly flatten Form I-864 and civil documents under the strict 2 MB CEAC cap to resolve &ldquo;Invalid Image Detected&rdquo; upload errors.
+              Resolves the notorious CEAC <code>&ldquo;Invalid Image Detected&rdquo;</code> upload error on Form I-864 Affidavit of Support and civil scans by re-encoding pages to clean sRGB baseline JPEG under 1.90 MB.
             </p>
-            <span class="dq-tool-meta">Scheduled in Phase 2</span>
+            <ul class="dq-feature-bullets">
+              <li>Auto-flattens interactive Form I-864 fields &amp; strips CMYK/JBIG2</li>
+              <li>Strict 2 MB (&le; 1.90 MB), 1 MB, and 500 KB CEAC presets</li>
+              <li>Instant Sample I-864 Demo + 2x Zoom stamp verification</li>
+            </ul>
+            <a class="dq-btn dq-btn-primary" href="/nvc-ceac-pdf-fixer-2mb/">Open NVC CEAC Fixer &rarr;</a>
           </article>
 
-          <article class="dq-tool-card is-soon">
+          <article class="dq-tool-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">USCIS Online</span>
-              <span class="dq-status-tag dq-status-soon">Coming Soon</span>
+              <span class="dq-portal-label">Tool T3 &bull; USCIS Online</span>
+              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
             </div>
-            <h3>USCIS 6MB / 12MB PDF Prep Tool</h3>
+            <h3>USCIS 6MB / 12MB Pre-Flight &amp; Sanitizer</h3>
             <p>
-              Verify non-encryption, sanitize restricted filename characters, flatten interactive fields, and compress under Form I-765 (6 MB) or 12 MB USCIS caps.
+              Prepares Form I-765 (OPT) and USCIS online evidence packets for strict 6 MB and 12 MB caps, catches encrypted PDFs, flattens fillable fields, and strips forbidden filename characters.
             </p>
-            <span class="dq-tool-meta">Scheduled in Phase 2</span>
+            <ul class="dq-feature-bullets">
+              <li>Strict USCIS ASCII filename sanitizer <code>[A-Za-z0-9 ._-()]</code></li>
+              <li>Non-encryption lock check + AcroForm flattening</li>
+              <li>6 MB (I-765/OPT) and 12 MB USCIS presets + 2x Zoom preview</li>
+            </ul>
+            <a class="dq-btn dq-btn-primary" href="/uscis-pdf-prep-tool/">Open USCIS Prep Tool &rarr;</a>
           </article>
 
-          <article class="dq-tool-card is-soon">
+          <article class="dq-tool-card">
             <div class="dq-tool-card-top">
-              <span class="dq-portal-label">All Portals</span>
-              <span class="dq-status-tag dq-status-soon">Coming Soon</span>
+              <span class="dq-portal-label">Tool T4 &bull; All Portals</span>
+              <span class="dq-status-tag dq-status-live">Live &bull; 0 Upload</span>
             </div>
-            <h3>Offline Fillable PDF Flattener</h3>
+            <h3>Offline Fillable PDF Flattener &amp; XFA Guard</h3>
             <p>
-              Convert fillable AcroForm layers and digital annotations into clean, locked static PDF pages without uploading personal filings to external servers.
+              Permanently locks typed AcroForm text, checkboxes, and digital annotations into crisp static pages at 150 DPI or 200 DPI so government reviewers never open a blank form.
             </p>
-            <span class="dq-tool-meta">Scheduled in Phase 2</span>
-          </article>
-
-          <article class="dq-tool-card is-soon">
-            <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Multi-Scan</span>
-              <span class="dq-status-tag dq-status-soon">Coming Soon</span>
-            </div>
-            <h3>Merge Scans Into One PDF Under 4MB</h3>
-            <p>
-              Combine passport stamps, employment letters, and bank statements into one ordered PDF automatically calibrated under your chosen MB target.
-            </p>
-            <span class="dq-tool-meta">Scheduled in Phase 3</span>
-          </article>
-
-          <article class="dq-tool-card is-soon">
-            <div class="dq-tool-card-top">
-              <span class="dq-portal-label">Visa Photos</span>
-              <span class="dq-status-tag dq-status-soon">Coming Soon</span>
-            </div>
-            <h3>Visa &amp; Passport Digital Photo Resizer</h3>
-            <p>
-              Resize and optimize DS-160 (&le;240 KB, 600&times;600 to 1200&times;1200 px) and Canadian digital passport photos (200 KB &ndash; 5 MB) locally in your browser.
-            </p>
-            <span class="dq-tool-meta">Scheduled in Phase 3</span>
+            <ul class="dq-feature-bullets">
+              <li>Detects Adobe XFA dynamic IMM forms before flattening</li>
+              <li>150 DPI, 200 DPI archival, or Flatten + Under 4MB/2MB modes</li>
+              <li>Strips hidden PDF metadata locally in browser RAM</li>
+            </ul>
+            <a class="dq-btn dq-btn-primary" href="/flatten-pdf-offline/">Open Offline Flattener &rarr;</a>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Verified Official Portal Matrix (Stacked Mobile Cards on <720px) -->
     <section class="dq-section dq-section-alt" id="portal-rules">
       <div class="dq-container">
         <div class="dq-section-head">
+          <div class="dq-verified-row">
+            <span class="dq-verified-badge">Last Verified: November 2026</span>
+            <span>All figures cross-checked against official .ca and .gov documentation</span>
+          </div>
           <h2>Verified Official Portal Upload Limits</h2>
           <p>
-            Docqly presets are calibrated 3&ndash;5% below published official ceilings so binary MiB vs decimal MB rounding differences never trigger last-minute upload rejections.
+            Every Docqly preset targets 3&ndash;5% below the published portal ceiling to protect you from binary MiB vs decimal MB rounding rejections.
           </p>
         </div>
 
         <div class="dq-table-wrap">
-          <table class="dq-table">
+          <table class="dq-table dq-table-responsive">
             <thead>
               <tr>
                 <th>Portal / System</th>
-                <th>Max File Size</th>
+                <th>Max PDF Size</th>
                 <th>Accepted Formats</th>
-                <th>Key Technical Rules</th>
+                <th>Critical Compliance Rules</th>
                 <th>Official Source</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Canada IRCC (Secure / PR / Citizenship / Asylum)</strong></td>
-                <td class="dq-tabular"><strong>4 MB</strong> per file<br>(5 MB IRCC Portal; 2 MB Web Form)</td>
-                <td>PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                <td>No password protection; combined multi-page single PDF per slot; keep IMM XFA barcode forms intact.</td>
-                <td><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help #1123</a></td>
+                <td data-label="Portal / System"><strong>Canada IRCC (Secure / PR / Citizenship / Asylum)</strong></td>
+                <td data-label="Max PDF Size" class="dq-tabular"><strong>4 MB</strong> per file<br>(5 MB IRCC Portal; 2 MB Web Form)</td>
+                <td data-label="Accepted Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
+                <td data-label="Critical Compliance Rules">No password protection; keep validated IMM XFA barcode forms intact. <a href="/ircc-pdf-compressor-4mb/">Use IRCC Tool &rarr;</a></td>
+                <td data-label="Official Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help #1123</a> &bull; <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">#1213</a></td>
               </tr>
               <tr>
-                <td><strong>USCIS Online Filing</strong></td>
-                <td class="dq-tabular"><strong>6 MB</strong> (I-765/OPT)<br><strong>12 MB</strong> (select forms)</td>
-                <td>PDF, JPG, JPEG, TIF, TIFF</td>
-                <td>No encrypted PDFs; ASCII filenames only (<code>A-Za-z0-9 ._-()</code>); flatten fillable forms.</td>
-                <td><a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Filing Tips</a></td>
+                <td data-label="Portal / System"><strong>NVC / CEAC (<code>ceac.state.gov</code>)</strong></td>
+                <td data-label="Max PDF Size" class="dq-tabular"><strong>2 MB</strong> per document</td>
+                <td data-label="Accepted Formats">PDF, JPG</td>
+                <td data-label="Critical Compliance Rules">Must be unencrypted, flattened standard PDF to avoid &ldquo;Invalid Image Detected&rdquo;. <a href="/nvc-ceac-pdf-fixer-2mb/">Use CEAC Fixer &rarr;</a></td>
+                <td data-label="Official Source"><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html" target="_blank" rel="noopener noreferrer">Travel.State.gov NVC</a></td>
               </tr>
               <tr>
-                <td><strong>NVC / CEAC (<code>ceac.state.gov</code>)</strong></td>
-                <td class="dq-tabular"><strong>2 MB</strong> per document</td>
-                <td>PDF, JPG</td>
-                <td>Standard flattened PDF required to prevent &ldquo;Invalid Image Detected&rdquo; errors on Form I-864.</td>
-                <td><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html" target="_blank" rel="noopener noreferrer">State.gov NVC</a></td>
+                <td data-label="Portal / System"><strong>USCIS Online Filing</strong></td>
+                <td data-label="Max PDF Size" class="dq-tabular"><strong>6 MB</strong> (Form I-765/OPT)<br><strong>12 MB</strong> (select forms)</td>
+                <td data-label="Accepted Formats">PDF, JPG, JPEG, TIF, TIFF</td>
+                <td data-label="Critical Compliance Rules">No encrypted PDFs; ASCII filenames only <code>[A-Za-z0-9 ._-()]</code>; flatten fillable PDFs. <a href="/uscis-pdf-prep-tool/">Use USCIS Tool &rarr;</a></td>
+                <td data-label="Official Source"><a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS.gov Filing Tips</a></td>
               </tr>
               <tr>
-                <td><strong>US Visa Digital Photo (DS-160)</strong></td>
-                <td class="dq-tabular"><strong>&le; 240 KB</strong> JPEG</td>
-                <td>JPEG / JPG</td>
-                <td>Square aspect ratio (600&times;600 to 1200&times;1200 px), sRGB color space, no filters.</td>
-                <td><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">US Dept. of State</a></td>
+                <td data-label="Portal / System"><strong>Canada &amp; US Digital Visa Photos</strong></td>
+                <td data-label="Max PDF Size" class="dq-tabular"><strong>&le; 240 KB</strong> (US DS-160)<br><strong>200 KB &ndash; 5 MB</strong> (Canada)</td>
+                <td data-label="Accepted Formats">JPEG / JPG</td>
+                <td data-label="Critical Compliance Rules">DS-160 requires 600&times;600 to 1200&times;1200 px square sRGB JPEG without digital filters.</td>
+                <td data-label="Official Source"><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">US State Dept</a> &bull; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca</a></td>
               </tr>
             </tbody>
           </table>
@@ -282,35 +306,86 @@
       </div>
     </section>
 
-    <section class="dq-section">
+    <!-- Phase 2 Official Portal Troubleshooting Guides -->
+    <section class="dq-section" id="guides">
       <div class="dq-container">
         <div class="dq-section-head">
-          <h2>How Zero-Upload Browser Processing Protects Sensitive Documents</h2>
+          <h2>Official Portal Troubleshooting &amp; Rule Guides</h2>
           <p>
-            Cloud PDF compressors require transmitting your passport, national ID, and tax returns to remote servers. Docqly eliminates that risk completely.
+            Fact-checked, source-linked technical walkthroughs explaining exact portal limits and how to fix common upload rejections locally.
+          </p>
+        </div>
+
+        <div class="dq-guide-grid">
+          <article class="dq-guide-card">
+            <span class="dq-portal-label" style="margin-bottom: 8px;">IRCC Optimization Guide</span>
+            <h3>How to Compress a 40MB Scanned PDF to Under 4MB for IRCC Without Blurring Text</h3>
+            <p>
+              Step-by-step DPI, grayscale, and blank-page workflow to shrink heavy 300 DPI passport and bank packets under 4 MB while preserving stamp sharpness.
+            </p>
+            <a class="dq-guide-link" href="/guides/ircc-compress-40mb-to-4mb/">Read Guide &rarr;</a>
+          </article>
+
+          <article class="dq-guide-card">
+            <span class="dq-portal-label" style="margin-bottom: 8px;">IRCC Rule Reference</span>
+            <h3>IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026)</h3>
+            <p>
+              Compare every Canada IRCC portal cap—Secure Account, PR Portal, IRCC Portal New, and Web Form—plus why 3.95 MB files still get rejected.
+            </p>
+            <a class="dq-guide-link" href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">Read Guide &rarr;</a>
+          </article>
+
+          <article class="dq-guide-card">
+            <span class="dq-portal-label" style="margin-bottom: 8px;">NVC / CEAC Error Fix</span>
+            <h3>How to Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; Error on Form I-864 PDFs</h3>
+            <p>
+              Exact root causes behind CEAC Form I-864 rejections (CMYK, JBIG2, unflattened AcroForm layers) and how local sRGB flattening fixes them in seconds.
+            </p>
+            <a class="dq-guide-link" href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Read Guide &rarr;</a>
+          </article>
+
+          <article class="dq-guide-card">
+            <span class="dq-portal-label" style="margin-bottom: 8px;">USCIS Compliance Checklist</span>
+            <h3>USCIS Online Filing PDF Rules: 6MB vs 12MB Cap, Encryption &amp; Filename Checklist</h3>
+            <p>
+              Verified Form I-765 (OPT) 6 MB vs 12 MB limits, allowed ASCII filename characters, encryption removal, and pre-upload verification steps.
+            </p>
+            <a class="dq-guide-link" href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">Read Guide &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Upload Architecture -->
+    <section class="dq-section dq-section-alt">
+      <div class="dq-container">
+        <div class="dq-section-head">
+          <h2>Why Applicants Trust Docqly Over Cloud PDF Websites</h2>
+          <p>
+            Cloud PDF tools require uploading passports, national IDs, and tax filings to third-party servers. Docqly runs entirely in browser memory and can be verified offline.
           </p>
         </div>
 
         <div class="dq-steps-grid">
           <div class="dq-step-card">
             <span class="dq-step-num">1</span>
-            <h3>Local Memory Inspection</h3>
+            <h3>Test With Sample PDF First</h3>
             <p>
-              When you choose a PDF, your browser reads the file bytes directly into local RAM to run our 6-point pre-flight diagnostic—checking size, encryption, XFA layers, and filename characters.
+              Don&rsquo;t want to test with your real passport? Click <strong>Try With Sample PDF</strong> on any tool to generate a local demo scan in RAM and verify every feature safely.
             </p>
           </div>
           <div class="dq-step-card">
             <span class="dq-step-num">2</span>
-            <h3>Mobile-Safe Sampling Calibration</h3>
+            <h3>Verify Airplane-Mode Privacy</h3>
             <p>
-              Instead of freezing your phone by re-rendering 40 pages repeatedly, Docqly tests representative sample pages to find the sharpest DPI and quality that fits below your portal limit.
+              Every tool displays a live <strong>0 Bytes Uploaded</strong> proof bar. Turn on Airplane Mode after the page loads and watch compression still complete locally.
             </p>
           </div>
           <div class="dq-step-card">
             <span class="dq-step-num">3</span>
-            <h3>2x Zoom Verification &amp; Direct Save</h3>
+            <h3>2x Zoom Before Downloading</h3>
             <p>
-              Inspect the real compressed PDF at 2x magnification before saving. When you close the browser tab, all temporary file memory is cleared automatically.
+              Inspect the real compressed or flattened PDF at 2x magnification on mobile or desktop to confirm dates, barcodes, and stamps remain legible before uploading.
             </p>
           </div>
         </div>
@@ -327,16 +402,28 @@
             <span>Docqly</span>
           </a>
           <p class="dq-footer-desc">
-            Privacy-first, 100% client-side document pre-flight and PDF optimization utilities built for official portal uploads.
+            Privacy-first, 100% client-side document pre-flight, compression, and flattening tools engineered for official portal uploads.
           </p>
         </div>
 
         <div>
-          <h3 class="dq-footer-heading">Tools</h3>
+          <h3 class="dq-footer-heading">Live Tools</h3>
           <ul class="dq-footer-links">
-            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a></li>
-            <li><a href="/#portal-rules">Official Portal Size Limits</a></li>
-            <li><a href="/#tools">Upcoming Tools Roadmap</a></li>
+            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
+            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="dq-footer-heading">Portal Guides</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/guides/">All Official Guides</a></li>
+            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
+            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
+            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
+            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
           </ul>
         </div>
 
@@ -354,7 +441,7 @@
 
       <div class="dq-footer-bottom">
         <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, or any government agency.</p>
-        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser with zero server uploads.</p>
       </div>
     </div>
   </footer>

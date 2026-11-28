@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <rect width="1200" height="630" fill="#F7F9FC"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="12" rx="6" fill="#1D4ED8"/>
+
+  <!-- Brand Mark -->
+  <rect x="96" y="108" width="60" height="60" rx="14" fill="#1D4ED8"/>
+  <path d="M114 123C114 121.343 115.343 120 117 120H131.5L140 128.5V152C140 153.657 138.657 155 137 155H117C115.343 155 114 153.657 114 152V123Z" fill="#FFFFFF"/>
+  <path d="M120 142L124.2 146.2L133.5 136.5" stroke="#0F766E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="174" y="148" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8">Docqly</text>
+
+  <!-- Privacy Badge -->
+  <rect x="752" y="114" width="352" height="48" rx="24" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="928" y="145" text-anchor="middle" fill="#0F766E" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700">0 Bytes Uploaded • Works Offline</text>
+
+  <!-- Main Headline -->
+  <text x="96" y="255" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.4">Zero-Upload Portal PDF</text>
+  <text x="96" y="320" fill="#1D4ED8" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.4">Pre-Flight &amp; Auto-Fix Suite</text>
+
+  <text x="96" y="382" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="25" font-weight="500">Compress, sanitize filenames, detect XFA forms, and flatten PDFs</text>
+  <text x="96" y="416" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="25" font-weight="500">100% locally in your browser memory — zero server uploads.</text>
+
+  <!-- 4 Portal Pills -->
+  <rect x="96" y="468" width="234" height="64" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="213" y="497" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20" font-weight="800">Canada IRCC</text>
+  <text x="213" y="520" text-anchor="middle" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">4 MB / 2 MB / 5 MB</text>
+
+  <rect x="350" y="468" width="234" height="64" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="467" y="497" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20" font-weight="800">NVC / CEAC</text>
+  <text x="467" y="520" text-anchor="middle" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">2 MB &amp; Image Fix</text>
+
+  <rect x="604" y="468" width="234" height="64" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="721" y="497" text-anchor="middle" fill="#1D4ED8" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20" font-weight="800">USCIS Online</text>
+  <text x="721" y="520" text-anchor="middle" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">6 MB / 12 MB Prep</text>
+
+  <rect x="858" y="468" width="246" height="64" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="981" y="497" text-anchor="middle" fill="#0F766E" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="20" font-weight="800">Offline Flatten</text>
+  <text x="981" y="520" text-anchor="middle" fill="#475569" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">XFA Guard + 2x Zoom</text>
+</svg>

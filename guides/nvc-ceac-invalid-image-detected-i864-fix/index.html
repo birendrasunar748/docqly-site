@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; Error on Form I-864 PDFs | Docqly</title>
+  <meta name="description" content="Fix the NVC CEAC Invalid Image Detected error on Form I-864 PDFs locally in your browser. Causes (AcroForm, CMYK, JBIG2, 2MB cap) and exact 3-step fix.">
+  <link rel="canonical" href="https://docqly.com/guides/nvc-ceac-invalid-image-detected-i864-fix/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="How to Fix NVC CEAC Invalid Image Detected Error on Form I-864 PDFs">
+  <meta property="og:url" content="https://docqly.com/guides/nvc-ceac-invalid-image-detected-i864-fix/">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Fix NVC CEAC Invalid Image Detected Error on Form I-864 PDFs",
+        "datePublished": "2026-11-27",
+        "dateModified": "2026-11-27",
+        "author": { "@type": "Organization", "name": "Docqly Editorial & Engineering Team" },
+        "publisher": { "@type": "Organization", "name": "Docqly", "url": "https://docqly.com/" },
+        "mainEntityOfPage": "https://docqly.com/guides/nvc-ceac-invalid-image-detected-i864-fix/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does CEAC say Invalid Image Detected when my Form I-864 is a valid PDF under 2 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CEAC runs a strict server-side PDF parser that rejects interactive AcroForm fields, embedded USCIS barcode scripts, CMYK color profiles, JBIG2/JPEG2000 scanner streams, and encrypted PDF containers—even when the file opens normally on your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the fastest zero-upload way to fix Form I-864 for CEAC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the PDF through Docqly's NVC CEAC 2MB PDF Fixer. It renders every page locally in your browser to standard sRGB baseline JPEG, strips interactive scripts and scanner profiles, and builds a fresh flattened PDF safely under 1.90 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does flattening Form I-864 invalidate the 2D barcode at the bottom of the page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The visible 2D barcode generated on Form I-864 is rendered cleanly onto the static page image during flattening. Inspect the barcode at 2x Zoom before downloading to confirm the squares remain sharp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I fix the error by uploading Form I-864 to a generic online PDF converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Form I-864 contains your sponsor's Social Security Number, home address, and annual income. Avoid uploading it to cloud websites; use a 100% client-side offline browser tool so zero bytes leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my 10-page signed Form I-864 is still over 2 MB after flattening?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enable Grayscale Scan Mode in Docqly's CEAC Fixer. Form I-864 is black text on white paper, so Grayscale reduces size by 25% to 40% while keeping signatures and small barcode squares sharp under 1.90 MB."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to article</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS 6MB/12MB</a>
+        <a href="/flatten-pdf-offline/">Flatten PDF</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB PDF Compressor</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB &amp; Invalid Image Fixer</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Pre-Flight Prep</a>
+      <a href="/flatten-pdf-offline/">Offline Fillable PDF Flattener</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/guides/" aria-current="page">Official Portal Guides</a>
+      <a href="/about/">About Docqly</a>
+      <a href="/contact/">Contact Support</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Fix NVC CEAC Invalid Image Detected Error</span>
+        </nav>
+        <div class="dq-verified-row">
+          <span class="dq-verified-badge">Last Verified: November 2026</span>
+          <span>Official Reference: <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html" target="_blank" rel="noopener noreferrer">Travel.State.gov NVC Scanning Rules</a></span>
+        </div>
+        <h1>How to Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; Error on Form I-864 PDFs</h1>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p>
+              The NVC CEAC <strong>&ldquo;Invalid Image Detected&rdquo;</strong> error on Form I-864 happens when the PDF contains unflattened interactive AcroForm fields, embedded barcode scripts, CMYK color profiles, or JBIG2/JPEG2000 scanner streams. Rebuilding every page into a clean, flattened <strong>sRGB baseline JPEG PDF under 1.90 MB</strong> resolves the rejection immediately.
+            </p>
+          </div>
+
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Fix Form I-864 Offline in 15 Seconds</h3>
+              <p>0 bytes uploaded &bull; Keeps your SSN &amp; tax data strictly in browser RAM &bull; Under 1.90 MB.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/nvc-ceac-pdf-fixer-2mb/">Open NVC CEAC 2MB Fixer &rarr;</a>
+          </div>
+
+          <h2>4 Technical Causes Behind CEAC&rsquo;s &ldquo;Invalid Image Detected&rdquo; Error</h2>
+          <p>
+            Even though the error message blames an &ldquo;image,&rdquo; CEAC&rsquo;s backend rejects the entire PDF container whenever its parser encounters unsupported internal streams:
+          </p>
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Root Cause</th>
+                  <th>Where It Comes From</th>
+                  <th>How Clean sRGB Flattening Fixes It</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Root Cause"><strong>Interactive AcroForm &amp; Scripts</strong></td>
+                  <td data-label="Source">Official downloadable Form I-864 saved directly from Adobe Reader or Mac Preview</td>
+                  <td data-label="Fix">Locks visible text, checkboxes, and wet signatures into static pages with zero form scripts</td>
+                </tr>
+                <tr>
+                  <td data-label="Root Cause"><strong>CMYK or ICC Color Profiles</strong></td>
+                  <td data-label="Source">Office copiers, FedEx/Staples print centers, or Adobe export settings</td>
+                  <td data-label="Fix">Re-encodes every page to universal sRGB color space accepted cleanly by CEAC</td>
+                </tr>
+                <tr>
+                  <td data-label="Root Cause"><strong>JBIG2 / JPEG2000 Streams</strong></td>
+                  <td data-label="Source">Mobile phone scanner apps (CamScanner, iPhone Notes, Adobe Scan)</td>
+                  <td data-label="Fix">Replaces exotic streams with standard baseline JPEG compression</td>
+                </tr>
+                <tr>
+                  <td data-label="Root Cause"><strong>Owner Encryption / Locks</strong></td>
+                  <td data-label="Source">IRS tax transcripts, bank PDFs, or USCIS secured PDFs</td>
+                  <td data-label="Fix">Pre-Flight check catches password/owner locks immediately before upload</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3-Step Zero-Upload Fix for Form I-864 &amp; Civil Documents</h2>
+          <ol>
+            <li><strong>Open the <a href="/nvc-ceac-pdf-fixer-2mb/">Docqly NVC CEAC 2MB PDF Fixer</a>:</strong> Keep the default <em>CEAC Standard (&le; 1.90 MB)</em> preset selected. (You can even turn on Airplane Mode once loaded so zero network traffic is possible.)</li>
+            <li><strong>Select your signed Form I-864 PDF and check Grayscale Scan Mode:</strong> Because Form I-864 and IRS tax transcripts are black-and-white documents, enabling Grayscale saves 25%&ndash;40% file weight and preserves crisp small numbers across all 10 pages under 1.90 MB.</li>
+            <li><strong>Click Fix Invalid Image &amp; Compress Under 2MB:</strong> Inspect the signature page and bottom 2D barcode at <strong>2x Zoom</strong>, confirm the output shows <em>PASS (Under Limit)</em>, and upload the freshly rebuilt PDF to <code>ceac.state.gov</code>.</li>
+          </ol>
+
+          <div class="dq-callout dq-callout-ok">
+            <p><strong>Privacy Warning for Sponsors:</strong> Form I-864 lists full legal names, Social Security Numbers, dates of birth, and household income. Never upload Form I-864 or IRS tax returns to cloud PDF servers—always flatten and compress locally inside your own browser.</p>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>Why does CEAC say &ldquo;Invalid Image Detected&rdquo; when my Form I-864 is a valid PDF under 2 MB?</summary>
+              <div class="dq-faq-body"><p>CEAC runs a strict server-side PDF parser that rejects interactive AcroForm fields, embedded USCIS barcode scripts, CMYK color profiles, JBIG2/JPEG2000 scanner streams, and encrypted PDF containers—even when the file opens normally on your computer.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What is the fastest zero-upload way to fix Form I-864 for CEAC?</summary>
+              <div class="dq-faq-body"><p>Run the PDF through Docqly&rsquo;s NVC CEAC 2MB PDF Fixer. It renders every page locally in your browser to standard sRGB baseline JPEG, strips interactive scripts and scanner profiles, and builds a fresh flattened PDF safely under 1.90 MB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does flattening Form I-864 invalidate the 2D barcode at the bottom of the page?</summary>
+              <div class="dq-faq-body"><p>No. The visible 2D barcode generated on Form I-864 is rendered cleanly onto the static page image during flattening. Inspect the barcode at 2x Zoom before downloading to confirm the squares remain sharp.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I fix the error by uploading Form I-864 to a generic online PDF converter?</summary>
+              <div class="dq-faq-body"><p>Form I-864 contains your sponsor&rsquo;s Social Security Number, home address, and annual income. Avoid uploading it to cloud websites; use a 100% client-side offline browser tool so zero bytes leave your device.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What if my 10-page signed Form I-864 is still over 2 MB after flattening?</summary>
+              <div class="dq-faq-body"><p>Enable Grayscale Scan Mode in Docqly&rsquo;s CEAC Fixer. Form I-864 is black text on white paper, so Grayscale reduces size by 25% to 40% while keeping signatures and small barcode squares sharp under 1.90 MB.</p></div>
+            </details>
+          </div>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>Tool: NVC CEAC 2MB &amp; Invalid Image Fixer &rarr;</strong>
+              <span>Rebuild Form I-864 and tax transcripts cleanly under 1.90 MB offline.</span>
+            </a>
+            <a class="dq-related-card" href="/flatten-pdf-offline/">
+              <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
+              <span>Flatten interactive PDF forms at 150 DPI or 200 DPI locally.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">
+              <strong>Guide: USCIS 6MB vs 12MB PDF Checklist &rarr;</strong>
+              <span>File size caps, encryption locks, and filename rules for USCIS online filings.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool: USCIS 6MB / 12MB Pre-Flight Prep &rarr;</strong>
+              <span>Check encryption, sanitize filenames, and compress under 6 MB or 12 MB.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-grid">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Privacy-first, 100% client-side document pre-flight, compression, and flattening tools.</p>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Live Tools</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
+            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Portal Guides</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
+            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
+            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
+            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="dq-footer-heading">Legal &amp; Trust</h3>
+          <ul class="dq-footer-links">
+            <li><a href="/about/">About Docqly</a></li>
+            <li><a href="/contact/">Contact Support</a></li>
+            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/disclaimer/">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with NVC, U.S. Department of State, USCIS, IRCC, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
