@@ -51,11 +51,15 @@
     outputBytes: null,
     outputBlobUrl: null,
     outputFilename: '',
+    originalPdfDoc: null,
+    liveRenderTask: null,
+    livePageNum: 1,
     previewPdfDoc: null,
-    previewRenderTask: null,
+    beforeRenderTask: null,
+    afterRenderTask: null,
     previewPageNum: 1,
     previewZoom2x: false,
-    previewBaseCssWidth: 500,
+    previewBaseCssWidth: 280,
     previewLoaded: false,
     isProcessing: false,
     cancelRequested: false,
@@ -178,10 +182,30 @@
     canvas.height = 0;
   }
 
+  function revokeOriginalDoc() {
+    if (state.liveRenderTask) {
+      try { state.liveRenderTask.cancel(); } catch (e) {}
+      state.liveRenderTask = null;
+    }
+    if (state.beforeRenderTask) {
+      try { state.beforeRenderTask.cancel(); } catch (e) {}
+      state.beforeRenderTask = null;
+    }
+    if (state.originalPdfDoc) {
+      try { state.originalPdfDoc.destroy(); } catch (e) {}
+      state.originalPdfDoc = null;
+    }
+    state.livePageNum = 1;
+  }
+
   function revokeOutputResources() {
-    if (state.previewRenderTask) {
-      try { state.previewRenderTask.cancel(); } catch (e) {}
-      state.previewRenderTask = null;
+    if (state.beforeRenderTask) {
+      try { state.beforeRenderTask.cancel(); } catch (e) {}
+      state.beforeRenderTask = null;
+    }
+    if (state.afterRenderTask) {
+      try { state.afterRenderTask.cancel(); } catch (e) {}
+      state.afterRenderTask = null;
     }
     if (state.outputBlobUrl) {
       URL.revokeObjectURL(state.outputBlobUrl);
@@ -385,9 +409,11 @@
   async function inspectFile(file) {
     showError('');
     revokeOutputResources();
+    revokeOriginalDoc();
     state.outputBytes = null;
     if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
     if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
+    if ($('dq-live-preview')) $('dq-live-preview').setAttribute('hidden', '');
     hideProgress();
 
     if (!file) return;
@@ -485,6 +511,9 @@
 
     $('dq-workspace').classList.add('is-visible');
     renderFileStatus();
+    if (!state.isEncrypted) {
+      loadLivePreview();
+    }
   }
 
   // =========================================================================
@@ -889,6 +918,94 @@
     }
   }
 
+  // =========================================================================
+  // Real-Time Live Preview (Immediately Renders Original PDF on File Load)
+  // =========================================================================
+  function syncLiveGrayscalePreview() {
+    var canvas = $('dq-live-canvas');
+    var badge = $('dq-live-badge');
+    var grayOpt = $('dq-opt-grayscale');
+    var isGray = !!(grayOpt && grayOpt.checked);
+    if (canvas) canvas.classList.toggle('is-grayscale', isGray);
+    if (badge && state.file) {
+      badge.textContent = formatBytes(state.file.size) + (isGray ? ' • B&W Preview' : ' • Original');
+    }
+  }
+
+  async function loadLivePreview() {
+    var box = $('dq-live-preview');
+    var canvas = $('dq-live-canvas');
+    if (!box || !canvas || !state.inputBytes || state.isEncrypted) return;
+
+    box.removeAttribute('hidden');
+    canvas.setAttribute('data-live-ready', 'false');
+    syncLiveGrayscalePreview();
+
+    try {
+      var doc = await window.pdfjsLib.getDocument({ data: state.inputBytes.slice(0) }).promise;
+      if (!state.inputBytes) {
+        try { doc.destroy(); } catch (e) {}
+        return;
+      }
+      if (state.originalPdfDoc && state.originalPdfDoc !== doc) {
+        try { state.originalPdfDoc.destroy(); } catch (e) {}
+      }
+      state.originalPdfDoc = doc;
+      state.livePageNum = 1;
+      await renderLivePreviewPage(1);
+    } catch (err) {
+      box.setAttribute('hidden', '');
+    }
+  }
+
+  async function renderLivePreviewPage(pageNum) {
+    if (!state.originalPdfDoc) return;
+    var activeDoc = state.originalPdfDoc;
+    var total = activeDoc.numPages;
+    state.livePageNum = Math.max(1, Math.min(total, pageNum));
+
+    if ($('dq-live-page-info')) $('dq-live-page-info').textContent = state.livePageNum + ' / ' + total;
+    if ($('dq-live-prev-btn')) $('dq-live-prev-btn').disabled = state.livePageNum <= 1;
+    if ($('dq-live-next-btn')) $('dq-live-next-btn').disabled = state.livePageNum >= total;
+
+    if (state.liveRenderTask) {
+      try { state.liveRenderTask.cancel(); } catch (e) {}
+      state.liveRenderTask = null;
+    }
+
+    var canvas = $('dq-live-canvas');
+    if (!canvas) return;
+    canvas.setAttribute('data-live-ready', 'false');
+
+    try {
+      var page = await activeDoc.getPage(state.livePageNum);
+      if (state.originalPdfDoc !== activeDoc) return;
+      var baseVp = page.getViewport({ scale: 1.0 });
+      var backingScale = Math.min(1.6, 1100 / Math.max(baseVp.width, baseVp.height));
+      var vp = page.getViewport({ scale: backingScale });
+
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      var ctx = canvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      var renderTask = page.render({ canvasContext: ctx, viewport: vp });
+      state.liveRenderTask = renderTask;
+      await renderTask.promise;
+      if (state.liveRenderTask === renderTask) state.liveRenderTask = null;
+      if (typeof page.cleanup === 'function') page.cleanup();
+
+      syncLiveGrayscalePreview();
+      canvas.setAttribute('data-live-ready', 'true');
+    } catch (err) {
+      if (err && (err.name === 'RenderingCancelledException' || String(err).indexOf('RenderingCancelled') !== -1)) return;
+    }
+  }
+
+  // =========================================================================
+  // Result Panel + Automatic Before & After Side-by-Side Visual Compare
+  // =========================================================================
   function renderResultPanel(info) {
     var panel = $('dq-result-panel');
     var headline = $('dq-result-headline');
@@ -899,6 +1016,9 @@
 
     var origStr = formatBytes(info.originalSize);
     var outStr = formatBytes(info.outputSize);
+    var savedPct = info.originalSize > 0
+      ? Math.round((1 - info.outputSize / info.originalSize) * 100)
+      : 0;
 
     if (info.guardTriggered) {
       headline.textContent = origStr + ' (Already Optimal) • Ready!';
@@ -917,19 +1037,55 @@
     dlBtn.href = state.outputBlobUrl;
     dlBtn.download = info.filename;
     if (nameTag) nameTag.textContent = info.filename;
-    if (previewToggle) {
-      previewToggle.textContent = 'Preview PDF';
-      previewToggle.setAttribute('aria-expanded', 'false');
+
+    // Update Before & After size badges
+    if ($('dq-before-size')) $('dq-before-size').textContent = origStr;
+    if ($('dq-after-size')) {
+      $('dq-after-size').textContent = savedPct > 0
+        ? outStr + ' (−' + savedPct + '%)'
+        : outStr;
     }
+
+    // Hide single Live Preview since Before & After Compare shows BOTH side-by-side
+    if ($('dq-live-preview')) $('dq-live-preview').setAttribute('hidden', '');
 
     panel.classList.add('is-visible');
     syncStickyBar();
+
+    // Automatically open and render side-by-side Before & After Compare
+    openCompareBox();
+    if (previewToggle) {
+      previewToggle.textContent = 'Hide Compare';
+      previewToggle.setAttribute('aria-expanded', 'true');
+    }
+
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  // =========================================================================
-  // On-Demand PDF Preview (Only loads when user clicks "Preview PDF")
-  // =========================================================================
+  async function openCompareBox() {
+    var box = $('dq-preview-box');
+    if (!box || !state.outputBytes) return;
+    box.removeAttribute('hidden');
+
+    if (!state.previewLoaded) {
+      state.previewPageNum = 1;
+      state.previewZoom2x = false;
+      if ($('dq-before-viewport')) $('dq-before-viewport').classList.remove('is-zoomed');
+      if ($('dq-after-viewport')) $('dq-after-viewport').classList.remove('is-zoomed');
+      if ($('dq-zoom-1x-btn')) $('dq-zoom-1x-btn').classList.add('is-active');
+      if ($('dq-zoom-2x-btn')) $('dq-zoom-2x-btn').classList.remove('is-active');
+
+      try {
+        if (!state.originalPdfDoc && state.inputBytes && !state.isEncrypted) {
+          state.originalPdfDoc = await window.pdfjsLib.getDocument({ data: state.inputBytes.slice(0) }).promise;
+        }
+        state.previewPdfDoc = await window.pdfjsLib.getDocument({ data: state.outputBytes.slice(0) }).promise;
+        state.previewLoaded = true;
+        await renderComparePages(1);
+      } catch (err) {}
+    }
+  }
+
   async function togglePreview() {
     var box = $('dq-preview-box');
     var btn = $('dq-toggle-preview-btn');
@@ -939,53 +1095,31 @@
     if (!isHidden) {
       box.setAttribute('hidden', '');
       if (btn) {
-        btn.textContent = 'Preview PDF';
+        btn.textContent = 'Compare Before & After';
         btn.setAttribute('aria-expanded', 'false');
       }
       return;
     }
 
-    box.removeAttribute('hidden');
     if (btn) {
-      btn.textContent = 'Hide Preview';
+      btn.textContent = 'Hide Compare';
       btn.setAttribute('aria-expanded', 'true');
     }
-
-    if (!state.previewLoaded) {
-      state.previewPageNum = 1;
-      state.previewZoom2x = false;
-      $('dq-preview-viewport').classList.remove('is-zoomed');
-      $('dq-zoom-1x-btn').classList.add('is-active');
-      $('dq-zoom-2x-btn').classList.remove('is-active');
-      state.previewPdfDoc = await window.pdfjsLib.getDocument({ data: state.outputBytes.slice(0) }).promise;
-      state.previewLoaded = true;
-      await renderPreviewPage(1);
-    }
+    await openCompareBox();
   }
 
-  async function renderPreviewPage(pageNum) {
-    if (!state.previewPdfDoc) return;
-    var activeDoc = state.previewPdfDoc;
-    var total = activeDoc.numPages;
-    state.previewPageNum = Math.max(1, Math.min(total, pageNum));
-
-    $('dq-preview-page-info').textContent = 'Page ' + state.previewPageNum + ' of ' + total;
-    $('dq-prev-page-btn').disabled = state.previewPageNum <= 1;
-    $('dq-next-page-btn').disabled = state.previewPageNum >= total;
-
-    if (state.previewRenderTask) {
-      try { state.previewRenderTask.cancel(); } catch (e) {}
-      state.previewRenderTask = null;
+  async function renderSingleDocToCanvas(doc, pageNum, canvas, taskKey) {
+    if (!doc || !canvas) return;
+    if (state[taskKey]) {
+      try { state[taskKey].cancel(); } catch (e) {}
+      state[taskKey] = null;
     }
-
-    var canvas = $('dq-preview-canvas');
     canvas.setAttribute('data-preview-ready', 'false');
-
     try {
-      var page = await activeDoc.getPage(state.previewPageNum);
-      if (state.previewPdfDoc !== activeDoc) return;
+      var clampedPage = Math.max(1, Math.min(doc.numPages, pageNum));
+      var page = await doc.getPage(clampedPage);
       var baseVp = page.getViewport({ scale: 1.0 });
-      var backingScale = Math.min(2.2, 1600 / Math.max(baseVp.width, baseVp.height));
+      var backingScale = Math.min(2.0, 1200 / Math.max(baseVp.width, baseVp.height));
       var vp = page.getViewport({ scale: backingScale });
 
       canvas.width = Math.round(vp.width);
@@ -995,34 +1129,67 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       var renderTask = page.render({ canvasContext: ctx, viewport: vp });
-      state.previewRenderTask = renderTask;
+      state[taskKey] = renderTask;
       await renderTask.promise;
-      if (state.previewRenderTask === renderTask) state.previewRenderTask = null;
+      if (state[taskKey] === renderTask) state[taskKey] = null;
       if (typeof page.cleanup === 'function') page.cleanup();
 
-      var viewportBox = $('dq-preview-viewport');
-      state.previewBaseCssWidth = Math.max(240, Math.min(520, viewportBox.clientWidth - 28));
-      applyPreviewZoomStyle();
       canvas.setAttribute('data-preview-ready', 'true');
     } catch (err) {
       if (err && (err.name === 'RenderingCancelledException' || String(err).indexOf('RenderingCancelled') !== -1)) return;
     }
   }
 
+  async function renderComparePages(pageNum) {
+    if (!state.previewPdfDoc) return;
+    var total = state.previewPdfDoc.numPages;
+    state.previewPageNum = Math.max(1, Math.min(total, pageNum));
+
+    if ($('dq-preview-page-info')) $('dq-preview-page-info').textContent = state.previewPageNum + ' / ' + total;
+    if ($('dq-prev-page-btn')) $('dq-prev-page-btn').disabled = state.previewPageNum <= 1;
+    if ($('dq-next-page-btn')) $('dq-next-page-btn').disabled = state.previewPageNum >= total;
+
+    await Promise.all([
+      renderSingleDocToCanvas(state.originalPdfDoc || state.previewPdfDoc, state.previewPageNum, $('dq-before-canvas'), 'beforeRenderTask'),
+      renderSingleDocToCanvas(state.previewPdfDoc, state.previewPageNum, $('dq-after-canvas'), 'afterRenderTask')
+    ]);
+
+    var vpAfter = $('dq-after-viewport');
+    var availW = vpAfter ? Math.max(120, vpAfter.clientWidth - 16) : 240;
+    state.previewBaseCssWidth = availW;
+    applyPreviewZoomStyle();
+  }
+
   function applyPreviewZoomStyle() {
-    var canvas = $('dq-preview-canvas');
-    var viewportBox = $('dq-preview-viewport');
-    if (state.previewZoom2x) {
-      viewportBox.classList.add('is-zoomed');
-      canvas.style.width = (state.previewBaseCssWidth * 2) + 'px';
-      $('dq-zoom-1x-btn').classList.remove('is-active');
-      $('dq-zoom-2x-btn').classList.add('is-active');
-    } else {
-      viewportBox.classList.remove('is-zoomed');
-      canvas.style.width = state.previewBaseCssWidth + 'px';
-      $('dq-zoom-1x-btn').classList.add('is-active');
-      $('dq-zoom-2x-btn').classList.remove('is-active');
+    var beforeCanvas = $('dq-before-canvas');
+    var afterCanvas = $('dq-after-canvas');
+    var beforeVp = $('dq-before-viewport');
+    var afterVp = $('dq-after-viewport');
+    var targetW = state.previewZoom2x ? (state.previewBaseCssWidth * 2) : state.previewBaseCssWidth;
+
+    [beforeVp, afterVp].forEach(function (vp) {
+      if (vp) vp.classList.toggle('is-zoomed', state.previewZoom2x);
+    });
+    [beforeCanvas, afterCanvas].forEach(function (cv) {
+      if (cv) cv.style.width = targetW + 'px';
+    });
+
+    if ($('dq-zoom-1x-btn')) $('dq-zoom-1x-btn').classList.toggle('is-active', !state.previewZoom2x);
+    if ($('dq-zoom-2x-btn')) $('dq-zoom-2x-btn').classList.toggle('is-active', state.previewZoom2x);
+  }
+
+  function wireScrollSync(vpA, vpB) {
+    if (!vpA || !vpB) return;
+    var syncing = false;
+    function sync(src, dst) {
+      if (syncing) return;
+      syncing = true;
+      dst.scrollLeft = src.scrollLeft;
+      dst.scrollTop = src.scrollTop;
+      requestAnimationFrame(function () { syncing = false; });
     }
+    vpA.addEventListener('scroll', function () { sync(vpA, vpB); }, { passive: true });
+    vpB.addEventListener('scroll', function () { sync(vpB, vpA); }, { passive: true });
   }
 
   // =========================================================================
@@ -1085,6 +1252,7 @@
 
   function resetAll() {
     revokeOutputResources();
+    revokeOriginalDoc();
     state.file = null;
     state.inputBytes = null;
     state.outputBytes = null;
@@ -1093,6 +1261,7 @@
     state.isXfa = false;
     $('dq-file-input').value = '';
     $('dq-workspace').classList.remove('is-visible');
+    if ($('dq-live-preview')) $('dq-live-preview').setAttribute('hidden', '');
     if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
     if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
     if ($('dq-xfa-alert')) $('dq-xfa-alert').classList.remove('is-visible');
@@ -1126,6 +1295,11 @@
         applyPreset(btn.getAttribute('data-preset'));
       });
     });
+
+    // Real-time Grayscale Preview Toggle
+    if ($('dq-opt-grayscale')) {
+      $('dq-opt-grayscale').addEventListener('change', syncLiveGrayscalePreview);
+    }
 
     // Custom Target inside Advanced Settings
     var customVal = $('dq-custom-value');
@@ -1189,12 +1363,17 @@
     if ($('dq-change-file-btn')) $('dq-change-file-btn').addEventListener('click', function () { fileInput.value = ''; fileInput.click(); });
     if ($('dq-reset-btn')) $('dq-reset-btn').addEventListener('click', resetAll);
 
-    // On-Demand Preview & 2x Zoom
+    // Live Preview Page Navigation
+    if ($('dq-live-prev-btn')) $('dq-live-prev-btn').addEventListener('click', function () { renderLivePreviewPage(state.livePageNum - 1); });
+    if ($('dq-live-next-btn')) $('dq-live-next-btn').addEventListener('click', function () { renderLivePreviewPage(state.livePageNum + 1); });
+
+    // Before & After Compare Controls + Scroll Sync
     if ($('dq-toggle-preview-btn')) $('dq-toggle-preview-btn').addEventListener('click', togglePreview);
     if ($('dq-zoom-1x-btn')) $('dq-zoom-1x-btn').addEventListener('click', function () { state.previewZoom2x = false; applyPreviewZoomStyle(); });
     if ($('dq-zoom-2x-btn')) $('dq-zoom-2x-btn').addEventListener('click', function () { state.previewZoom2x = true; applyPreviewZoomStyle(); });
-    if ($('dq-prev-page-btn')) $('dq-prev-page-btn').addEventListener('click', function () { renderPreviewPage(state.previewPageNum - 1); });
-    if ($('dq-next-page-btn')) $('dq-next-page-btn').addEventListener('click', function () { renderPreviewPage(state.previewPageNum + 1); });
+    if ($('dq-prev-page-btn')) $('dq-prev-page-btn').addEventListener('click', function () { renderComparePages(state.previewPageNum - 1); });
+    if ($('dq-next-page-btn')) $('dq-next-page-btn').addEventListener('click', function () { renderComparePages(state.previewPageNum + 1); });
+    wireScrollSync($('dq-before-viewport'), $('dq-after-viewport'));
   }
 
   if (document.readyState === 'loading') {

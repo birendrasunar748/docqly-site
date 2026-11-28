@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=5.1">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=5.1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.2">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=5.2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -206,6 +206,24 @@
                 <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary dq-btn-compact" type="button">Change</button>
               </div>
 
+              <!-- Real-Time Live Preview (Renders Immediately on File Load) -->
+              <div id="dq-live-preview" class="dq-live-preview" hidden>
+                <div class="dq-live-preview-bar">
+                  <div class="dq-live-preview-title">
+                    <span>Live Preview</span>
+                    <span id="dq-live-badge" class="dq-live-badge">Original</span>
+                  </div>
+                  <div class="dq-preview-controls">
+                    <button id="dq-live-prev-btn" class="dq-preview-btn" type="button" aria-label="Previous page" disabled>&larr;</button>
+                    <span id="dq-live-page-info" class="dq-page-pill dq-tabular">1 / 1</span>
+                    <button id="dq-live-next-btn" class="dq-preview-btn" type="button" aria-label="Next page" disabled>&rarr;</button>
+                  </div>
+                </div>
+                <div id="dq-live-viewport" class="dq-live-viewport">
+                  <canvas id="dq-live-canvas" class="dq-preview-canvas"></canvas>
+                </div>
+              </div>
+
               <div class="dq-ready-row">
                 <span id="dq-ready-status" class="dq-ready-pill">&check; Ready to optimize</span>
               </div>
@@ -295,7 +313,7 @@
                   <p id="dq-result-sub" class="dq-result-sub">Safely under the portal limit. Tap Download PDF to save.</p>
                   <div class="dq-download-row">
                     <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="ircc_docqly.pdf">Download PDF</a>
-                    <button id="dq-toggle-preview-btn" class="dq-btn dq-btn-secondary" type="button" aria-expanded="false" aria-controls="dq-preview-box">Preview PDF</button>
+                    <button id="dq-toggle-preview-btn" class="dq-btn dq-btn-secondary" type="button" aria-expanded="false" aria-controls="dq-preview-box">Compare Before &amp; After</button>
                   </div>
                   <div class="dq-result-meta-foot">
                     <span id="dq-output-filename" class="dq-output-filename">ircc_docqly.pdf</span>
@@ -303,18 +321,37 @@
                   </div>
                 </div>
 
-                <div id="dq-preview-box" class="dq-preview-box" hidden>
-                  <div class="dq-preview-bar">
-                    <span id="dq-preview-page-info" class="dq-preview-title">Page 1 of 1</span>
+                <!-- Before & After Side-by-Side Visual Compare -->
+                <div id="dq-preview-box" class="dq-compare-box" hidden>
+                  <div class="dq-compare-bar">
+                    <span class="dq-preview-title">Before &amp; After Compare</span>
                     <div class="dq-preview-controls">
-                      <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" disabled>&larr; Prev</button>
-                      <button id="dq-next-page-btn" class="dq-preview-btn" type="button" disabled>Next &rarr;</button>
-                      <button id="dq-zoom-1x-btn" class="dq-preview-btn is-active" type="button">1&times; Fit</button>
-                      <button id="dq-zoom-2x-btn" class="dq-preview-btn" type="button">2&times; Zoom</button>
+                      <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" aria-label="Previous page" disabled>&larr;</button>
+                      <span id="dq-preview-page-info" class="dq-page-pill dq-tabular">1 / 1</span>
+                      <button id="dq-next-page-btn" class="dq-preview-btn" type="button" aria-label="Next page" disabled>&rarr;</button>
+                      <button id="dq-zoom-1x-btn" class="dq-preview-btn is-active" type="button">1&times;</button>
+                      <button id="dq-zoom-2x-btn" class="dq-preview-btn" type="button">2&times;</button>
                     </div>
                   </div>
-                  <div id="dq-preview-viewport" class="dq-preview-viewport">
-                    <canvas id="dq-preview-canvas" class="dq-preview-canvas"></canvas>
+                  <div id="dq-compare-grid" class="dq-compare-grid">
+                    <div class="dq-compare-pane">
+                      <div class="dq-compare-pane-head">
+                        <span class="dq-compare-tag dq-tag-before">Before</span>
+                        <span id="dq-before-size" class="dq-compare-size dq-tabular">0 MB</span>
+                      </div>
+                      <div id="dq-before-viewport" class="dq-compare-viewport">
+                        <canvas id="dq-before-canvas" class="dq-preview-canvas"></canvas>
+                      </div>
+                    </div>
+                    <div class="dq-compare-pane">
+                      <div class="dq-compare-pane-head">
+                        <span class="dq-compare-tag dq-tag-after">After</span>
+                        <span id="dq-after-size" class="dq-compare-size dq-compare-size-ok dq-tabular">0 MB</span>
+                      </div>
+                      <div id="dq-after-viewport" class="dq-compare-viewport">
+                        <canvas id="dq-after-canvas" class="dq-preview-canvas"></canvas>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -453,7 +490,7 @@
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=5.1" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=5.1" defer></script>
+  <script src="/assets/js/site.js?v=5.2" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=5.2" defer></script>
 </body>
 </html>
