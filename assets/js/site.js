@@ -1,25 +1,62 @@
-/* Docqly.com — Minimal Site Navigation, Privacy Verification Drawer & Contact Helper */
+/* Docqly.com — Mobile Slide-Down Menu + Backdrop, Privacy Drawer (hidden attr) & Contact Helper (v3.0) */
 (function () {
   'use strict';
 
   var menuBtn = document.getElementById('dq-menu-btn');
   var mobileNav = document.getElementById('dq-mobile-nav');
+  var backdrop = null;
+
+  function setMenuState(open) {
+    if (!menuBtn || !mobileNav) return;
+    mobileNav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('dq-menu-open', open);
+    if (backdrop) {
+      backdrop.classList.toggle('is-open', open);
+    }
+  }
 
   if (menuBtn && mobileNav) {
+    // Inject clean translucent backdrop automatically so every page gets it cleanly
+    backdrop = document.createElement('div');
+    backdrop.className = 'dq-nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+
     menuBtn.addEventListener('click', function () {
-      var isOpen = mobileNav.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      var willOpen = !mobileNav.classList.contains('is-open');
+      setMenuState(willOpen);
+    });
+
+    backdrop.addEventListener('click', function () {
+      setMenuState(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        setMenuState(false);
+        menuBtn.focus();
+      }
     });
   }
 
-  // Live Online / Airplane Mode Status + Privacy Verification Drawer
+  // Privacy Verification Drawer using native HTML `hidden` attribute
   var proofToggle = document.getElementById('dq-proof-toggle');
   var proofDrawer = document.getElementById('dq-proof-drawer');
   if (proofToggle && proofDrawer) {
     proofToggle.addEventListener('click', function () {
-      var open = proofDrawer.classList.toggle('is-open');
-      proofToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      proofToggle.textContent = open ? 'Hide Verification' : 'Verify Privacy';
+      var isCurrentlyHidden = proofDrawer.hasAttribute('hidden');
+      if (isCurrentlyHidden) {
+        proofDrawer.removeAttribute('hidden');
+        proofDrawer.classList.add('is-open');
+        proofToggle.setAttribute('aria-expanded', 'true');
+        proofToggle.textContent = 'Hide';
+      } else {
+        proofDrawer.setAttribute('hidden', '');
+        proofDrawer.classList.remove('is-open');
+        proofToggle.setAttribute('aria-expanded', 'false');
+        proofToggle.textContent = 'Verify';
+      }
     });
   }
 
@@ -27,7 +64,7 @@
     var netPill = document.getElementById('dq-net-pill');
     if (!netPill) return;
     if (navigator.onLine === false) {
-      netPill.textContent = 'Offline / Airplane Mode Active';
+      netPill.textContent = 'Offline Mode Active';
     } else {
       netPill.textContent = 'Airplane-Mode Ready';
     }

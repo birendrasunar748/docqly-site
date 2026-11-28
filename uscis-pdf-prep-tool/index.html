@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=3">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3.0">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=3.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -143,24 +143,28 @@
         <nav class="dq-breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
-          <span>USCIS 6MB / 12MB Pre-Flight Prep Tool</span>
+          <span>USCIS 6MB / 12MB Pre-Flight Prep</span>
         </nav>
 
+        <h1>USCIS 6MB / 12MB PDF Pre-Flight &amp; Sanitizer</h1>
+        <p class="dq-tool-lead">Check encryption, sanitize restricted filenames, flatten forms, and compress under 6 MB (I-765/OPT) or 12 MB locally.</p>
+
+        <!-- Compact Single-Line Privacy Proof Strip + Native `hidden` Drawer -->
         <div class="dq-proof-bar" role="region" aria-label="Live Privacy Verification">
           <div class="dq-proof-main">
             <div class="dq-proof-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
-              <span>0 Bytes Uploaded — Works in Airplane Mode</span>
+              <span>0 Bytes Uploaded &bull; Airplane-Mode Safe</span>
             </div>
             <div class="dq-proof-right">
               <span id="dq-net-pill" class="dq-net-pill">Airplane-Mode Ready</span>
-              <button id="dq-proof-toggle" class="dq-proof-toggle" type="button" aria-expanded="false" aria-controls="dq-proof-drawer">Verify Privacy</button>
+              <button id="dq-proof-toggle" class="dq-proof-toggle" type="button" aria-expanded="false" aria-controls="dq-proof-drawer">Verify</button>
             </div>
           </div>
-          <div id="dq-proof-drawer" class="dq-proof-drawer">
+          <div id="dq-proof-drawer" class="dq-proof-drawer" hidden>
             <div class="dq-proof-metrics dq-tabular">
               <div class="dq-proof-metric">
                 <span>Uploaded to Any Server</span>
@@ -171,23 +175,13 @@
                 <strong id="dq-proof-bytes-local">0 B in RAM</strong>
               </div>
               <div class="dq-proof-metric">
-                <span>USCIS Compliance Mode</span>
+                <span>Execution Engine</span>
                 <strong>ASCII + Unencrypted (Local)</strong>
               </div>
             </div>
-            <p><strong>Airplane-Mode Proof Test:</strong> Disconnect Wi-Fi and test with <em>Try With Sample PDF</em>. Your I-20s, EAD scans, and tax documents never leave your browser. <a href="/privacy-policy/">Privacy Policy &rarr;</a></p>
+            <p><strong>Airplane-Mode Proof Test:</strong> Disconnect Wi-Fi or switch on Airplane Mode right now and click <em>Try With Sample PDF</em>. Your I-20s, EAD cards, and passports stay strictly on your device. <a href="/privacy-policy/">Privacy Policy &rarr;</a></p>
           </div>
         </div>
-
-        <div class="dq-verified-row">
-          <span class="dq-verified-badge">USCIS Rules Verified: November 2026</span>
-          <span>Sources: <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS.gov Filing Tips</a> &bull; <a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">WashU OISS I-765 Guide</a></span>
-        </div>
-
-        <h1>USCIS PDF Pre-Flight Checker, Flattener &amp; Compressor (6MB/12MB)</h1>
-        <p class="dq-tool-lead">
-          Verify USCIS non-encryption rules, automatically sanitize restricted filename characters (<code>[A-Za-z0-9 ._-()]</code>), flatten fillable form fields, and compress cleanly under <strong>6 MB (Form I-765/OPT)</strong> or <strong>12 MB</strong> in your browser.
-        </p>
       </div>
     </section>
 
@@ -374,6 +368,11 @@
               <span id="dq-output-filename" class="dq-output-filename"></span>
             </div>
           </div>
+          <!-- Official Rules Verified Strip inside Tool Card -->
+          <div class="dq-card-verified-foot">
+            <span class="dq-verified-badge">Official USCIS Rules Verified: November 2026</span>
+            <span>Sources: <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS.gov Filing Tips</a> &bull; <a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">WashU OISS I-765</a></span>
+          </div>
         </div>
       </div>
     </section>
@@ -505,53 +504,52 @@
 
   <footer class="dq-footer">
     <div class="dq-container">
-      <div class="dq-footer-grid">
+      <div class="dq-footer-top">
         <div>
           <a class="dq-brand" href="/">
             <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
             <span>Docqly</span>
           </a>
-          <p class="dq-footer-desc">Privacy-first, 100% client-side document pre-flight, compression, and flattening tools.</p>
+          <p class="dq-footer-desc">
+            100% client-side portal PDF tools. 0 bytes uploaded &mdash; works in Airplane Mode.
+          </p>
         </div>
-        <div>
-          <h3 class="dq-footer-heading">Live Tools</h3>
-          <ul class="dq-footer-links">
-            <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
-            <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
-            <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep Tool</a></li>
-            <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="dq-footer-heading">Portal Guides</h3>
-          <ul class="dq-footer-links">
-            <li><a href="/guides/ircc-compress-40mb-to-4mb/">Compress 40MB to 4MB (IRCC)</a></li>
-            <li><a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2MB vs 4MB vs 5MB Rules</a></li>
-            <li><a href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">Fix CEAC Invalid Image Error</a></li>
-            <li><a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6MB/12MB PDF Checklist</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="dq-footer-heading">Legal &amp; Trust</h3>
-          <ul class="dq-footer-links">
-            <li><a href="/about/">About Docqly</a></li>
-            <li><a href="/contact/">Contact Support</a></li>
-            <li><a href="/privacy-policy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms of Use</a></li>
-            <li><a href="/disclaimer/">Disclaimer</a></li>
-          </ul>
+
+        <div class="dq-footer-cols">
+          <div>
+            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
         </div>
       </div>
+
       <div class="dq-footer-bottom">
-        <p><strong>Independent Utility Notice:</strong> Docqly.com is an independent document preparation tool and is not affiliated with USCIS, DHS, NVC, IRCC, or any government agency.</p>
-        <p>&copy; 2026 Docqly.com. All files are processed locally in your browser.</p>
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
       </div>
     </div>
   </footer>
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=3" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=3" defer></script>
+  <script src="/assets/js/site.js?v=3.0" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=3.0" defer></script>
 </body>
 </html>
