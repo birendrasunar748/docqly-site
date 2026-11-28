@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge PDFs &amp; Scans Under 4MB Offline (IRCC, NVC, USCIS) | Docqly</title>
+  <meta name="description" content="Combine multiple PDFs, passport photos, and bank statements into one clean PDF under 4 MB, 2 MB, or 6 MB. Runs privately on your device with zero server uploads.">
+  <link rel="canonical" href="https://docqly.com/merge-pdf-under-4mb/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Merge PDFs &amp; Scans Under 4MB Offline (IRCC, NVC, USCIS)">
+  <meta property="og:description" content="Combine passport scans, JPGs, and bank statements into one portal-ready PDF under 4 MB, 2 MB, or 6 MB right on your device.">
+  <meta property="og:url" content="https://docqly.com/merge-pdf-under-4mb/">
+  <meta property="og:image" content="https://docqly.com/assets/images/merge-passport-bank-workflow.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/merge-passport-bank-workflow.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.0">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.0">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Merge PDF Under 4MB", "item": "https://docqly.com/merge-pdf-under-4mb/" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Docqly Offline PDF & Image Merger Under 4MB",
+        "url": "https://docqly.com/merge-pdf-under-4mb/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Merge Multiple PDFs and JPG, PNG, or WEBP Photos Into One PDF",
+          "100% On-Device Processing (Zero Server Upload — Works Offline)",
+          "Portal Target Presets for IRCC 4MB, NVC CEAC 2MB, and USCIS 6MB",
+          "Drag-and-Drop Queue Reordering and 2x Zoom Page Preview"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I combine both PDF files and JPG or PNG photos into one PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select or drop PDFs alongside JPG, PNG, or WEBP phone scans. Docqly places every photo and PDF page in your exact order and compresses the combined packet under your chosen portal limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do IRCC and USCIS require merging multiple documents into one PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Government portals such as Canada IRCC GCKey and PR Portal give only one upload slot per category (for example, Passport or Proof of Financial Support). Merging prevents replacing your previous file on upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size target should I pick so a merged 4 MB file is never rejected?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick Safe under 4 MB, which calibrates your merged PDF under 3.85 MB so binary vs decimal megabyte rounding never triggers an upload error. For NVC CEAC, pick Safe under 2 MB (1.90 MB target)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I reorder files before merging them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Up and Down buttons on phones or drag rows on desktop to put your passport bio page first, followed by visas, entry stamps, or chronological bank statements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if one of my PDFs is an official IRCC IMM form with a Validate button?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never merge an official validated Dynamic XFA IMM form (such as IMM 5257 or IMM 1294) with scanned pages, because combining breaks its 2D barcode. Docqly warns you automatically if an XFA form is added."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my passports and bank statements uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All file reading, page ordering, image resizing, and PDF assembly run strictly inside your browser on your device with zero uploads."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to Merge PDF tool</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/" aria-current="page">Merge 4MB</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/" aria-current="page">Merge 4MB</a>
+      <a href="/guides/">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-tool-header">
+      <div class="dq-container">
+        <h1>Merge PDFs &amp; Scans Under 4 MB</h1>
+        <p class="dq-tool-lead">Combine passports, bank statements, and JPG/PNG photos into one clean PDF. Files stay on your device.</p>
+      </div>
+    </section>
+
+    <section class="dq-tool-stage">
+      <div class="dq-container">
+        <div class="dq-tool-shell-wrap">
+          <div id="dq-tool-root" class="dq-tool-card-shell" data-default-preset="merge-ircc-4mb">
+            <!-- Portal Size Target Presets -->
+            <div class="dq-preset-group" role="group" aria-label="Choose combined PDF size limit">
+              <div class="dq-presets">
+                <button type="button" class="dq-preset-btn is-active" data-preset="merge-ircc-4mb" aria-pressed="true">
+                  <span class="dq-preset-title">Safe under 4 MB</span>
+                  <span class="dq-preset-sub">IRCC GCKey &amp; PR</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="merge-nvc-2mb" aria-pressed="false">
+                  <span class="dq-preset-title">Safe under 2 MB</span>
+                  <span class="dq-preset-sub">NVC CEAC / Web Form</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="merge-uscis-6mb" aria-pressed="false">
+                  <span class="dq-preset-title">Safe under 6 MB</span>
+                  <span class="dq-preset-sub">USCIS OPT / I-765</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="merge-ircc-5mb" aria-pressed="false">
+                  <span class="dq-preset-title">Safe under 5 MB</span>
+                  <span class="dq-preset-sub">IRCC Portal</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Multi-File Dropzone -->
+            <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select multiple PDFs or images from your device">
+              <div class="dq-dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="11" height="14" rx="2"></rect>
+                  <path d="M11 3h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path>
+                  <path d="M7.5 11v6"></path>
+                  <path d="M4.5 14h6"></path>
+                </svg>
+              </div>
+              <div class="dq-dropzone-title">Drop PDFs or photos here (in any order)</div>
+              <div class="dq-dropzone-actions">
+                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select PDFs / Photos</button>
+                <button id="dq-sample-btn" class="dq-btn dq-btn-secondary dq-btn-lg" type="button">Try Demo Files</button>
+              </div>
+              <div class="dq-privacy-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Files stay on your device &bull; Supports PDF, JPG, PNG &amp; WEBP</span>
+              </div>
+              <input id="dq-file-input" class="dq-file-input" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+            </div>
+
+            <div id="dq-error-box" class="dq-error-box" role="alert"></div>
+
+            <!-- Progressive Disclosure Workspace -->
+            <div id="dq-workspace" class="dq-workspace">
+              <div class="dq-merge-head">
+                <div id="dq-merge-summary" class="dq-merge-summary dq-tabular">0 files &bull; Safe under 4 MB</div>
+                <div class="dq-merge-head-actions">
+                  <button id="dq-add-more-btn" class="dq-btn dq-btn-secondary dq-btn-compact" type="button">+ Add More Files</button>
+                  <button id="dq-clear-all-btn" class="dq-link-reset" type="button">Clear All</button>
+                </div>
+              </div>
+
+              <!-- Reorderable Merge Queue -->
+              <ul id="dq-merge-list" class="dq-merge-list" aria-label="Files queued for merging"></ul>
+
+              <div class="dq-ready-row">
+                <span id="dq-ready-status" class="dq-ready-pill">&check; Ready to merge &amp; optimize under limit</span>
+              </div>
+
+              <div id="dq-lock-alert" class="dq-lock-alert" role="alert">
+                <h3>Password-Protected PDF Detected</h3>
+                <p>One of your PDFs is locked with a password. Open that PDF in Chrome, choose Print &rarr; Save as PDF to unlock it, then add it again.</p>
+              </div>
+
+              <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
+                <h3>Official Interactive IRCC Form Detected</h3>
+                <p>Official IMM forms (like IMM 5257 or IMM 1294) hold barcode data that breaks if merged with other scans. Upload validated IMM forms in their own separate slot unless you only need a visual copy.</p>
+                <label class="dq-xfa-confirm">
+                  <input id="dq-xfa-confirm-checkbox" type="checkbox">
+                  <span>I understand &mdash; merge anyway.</span>
+                </label>
+              </div>
+
+              <div class="dq-action-row">
+                <button id="dq-compress-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button" disabled>Merge &amp; Compress PDF</button>
+                <button id="dq-cancel-btn" class="dq-btn dq-btn-secondary dq-btn-full" type="button" style="display: none;">Cancel</button>
+              </div>
+
+              <div id="dq-progress-box" class="dq-progress-box" aria-live="polite">
+                <div class="dq-progress-top">
+                  <span id="dq-progress-label">Combining files on your device...</span>
+                  <span id="dq-progress-pct" class="dq-tabular">0%</span>
+                </div>
+                <div class="dq-progress-track">
+                  <div id="dq-progress-fill" class="dq-progress-fill"></div>
+                </div>
+              </div>
+
+              <!-- Collapsed Advanced Settings -->
+              <details class="dq-advanced-box">
+                <summary class="dq-advanced-summary">Advanced Settings</summary>
+                <div class="dq-advanced-body">
+                  <div class="dq-options-grid">
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-grayscale" type="checkbox">
+                      <span>
+                        <span class="dq-toggle-title">Black &amp; White Mode</span>
+                        <span class="dq-toggle-desc">Saves 30%+ on bank statements</span>
+                      </span>
+                    </label>
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-metadata" type="checkbox" checked>
+                      <span>
+                        <span class="dq-toggle-title">Lock Forms &amp; Clean Info</span>
+                        <span class="dq-toggle-desc">Keeps typed answers visible</span>
+                      </span>
+                    </label>
+                    <label class="dq-toggle-card">
+                      <input id="dq-opt-sanitize" type="checkbox" checked>
+                      <span>
+                        <span class="dq-toggle-title">Clean Filename</span>
+                        <span class="dq-toggle-desc">USCIS-safe letters &amp; numbers</span>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div class="dq-custom-inline">
+                    <label for="dq-custom-filename">Output Filename:</label>
+                    <input id="dq-custom-filename" type="text" placeholder="Merged_Portal_Packet" aria-label="Custom output filename" style="width: 210px;">
+                  </div>
+
+                  <div class="dq-custom-inline">
+                    <label for="dq-custom-value">Custom Size Limit:</label>
+                    <input id="dq-custom-value" type="number" min="0.2" max="500" step="0.1" placeholder="e.g. 3.5" aria-label="Custom size value">
+                    <select id="dq-custom-unit" aria-label="Size unit">
+                      <option value="MB" selected>MB</option>
+                      <option value="KB">KB</option>
+                    </select>
+                  </div>
+
+                  <div class="dq-preflight">
+                    <div class="dq-preflight-head">
+                      <h3>Combined Packet Check</h3>
+                    </div>
+                    <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
+                  </div>
+
+                  <div class="dq-privacy-mini">
+                    <span>0 bytes uploaded &bull; Works offline</span>
+                    <span id="dq-proof-bytes-local" class="dq-tabular">0 KB on your device</span>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Result Panel -->
+              <div id="dq-result-panel" class="dq-result-panel">
+                <div class="dq-result-simple">
+                  <h2 id="dq-result-headline" class="dq-result-headline">Merged &amp; Ready!</h2>
+                  <p id="dq-result-sub" class="dq-result-sub">Safely under the portal limit. Tap Download Merged PDF to save.</p>
+                  <div class="dq-download-row">
+                    <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="Merged_Portal_Packet_docqly.pdf">Download Merged PDF</a>
+                    <button id="dq-toggle-preview-btn" class="dq-btn dq-btn-secondary" type="button" aria-expanded="false" aria-controls="dq-preview-box">Preview Merged PDF</button>
+                  </div>
+                  <div class="dq-result-meta-foot">
+                    <span id="dq-output-filename" class="dq-output-filename">Merged_Portal_Packet_docqly.pdf</span>
+                    <button id="dq-reset-btn" class="dq-link-reset" type="button">Start a new packet</button>
+                  </div>
+                </div>
+
+                <!-- On-Demand Merged PDF Page & Zoom Preview -->
+                <div id="dq-preview-box" class="dq-compare-box" hidden>
+                  <div class="dq-compare-bar">
+                    <span class="dq-preview-title">Merged PDF Preview &bull; <span id="dq-after-size" class="dq-compare-size-ok dq-tabular">0 MB</span></span>
+                    <div class="dq-preview-controls">
+                      <button id="dq-prev-page-btn" class="dq-preview-btn" type="button" aria-label="Previous page" disabled>&larr;</button>
+                      <span id="dq-preview-page-info" class="dq-page-pill dq-tabular">1 / 1</span>
+                      <button id="dq-next-page-btn" class="dq-preview-btn" type="button" aria-label="Next page" disabled>&rarr;</button>
+                      <button id="dq-zoom-1x-btn" class="dq-preview-btn is-active" type="button">1&times;</button>
+                      <button id="dq-zoom-2x-btn" class="dq-preview-btn" type="button">2&times;</button>
+                    </div>
+                  </div>
+                  <div id="dq-after-viewport" class="dq-compare-viewport" style="max-height: 420px;">
+                    <canvas id="dq-after-canvas" class="dq-preview-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-guide-section">
+      <div class="dq-container">
+        <div class="dq-guide-article">
+          <div class="dq-info-card">
+            <h2>Single-File Merge Size Rules by Portal</h2>
+            <p>Government upload portals accept only one PDF per slot. Pick the target matching your portal so your merged packet fits cleanly on the first try.</p>
+            <div class="dq-table-wrap">
+              <table class="dq-table dq-table-responsive">
+                <thead>
+                  <tr>
+                    <th>Portal &amp; Document Packet</th>
+                    <th>Official Cap</th>
+                    <th>Docqly Safe Target</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Portal"><strong>Canada IRCC GCKey &amp; PR Portal</strong> (Passport + Stamps / Proof of Funds)</td>
+                    <td data-label="Official Cap">4 MB per slot</td>
+                    <td data-label="Safe Target">3.85 MB</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Portal"><strong>U.S. NVC CEAC</strong> (Form I-864 + W-2 + IRS Transcript)</td>
+                    <td data-label="Official Cap">2 MB per file</td>
+                    <td data-label="Safe Target">1.90 MB</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Portal"><strong>USCIS Online Filing</strong> (OPT I-765 + I-20 + Passport)</td>
+                    <td data-label="Official Cap">6 MB / 12 MB</td>
+                    <td data-label="Safe Target">5.85 MB</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Portal"><strong>IRCC Portal (Visitor / Study)</strong></td>
+                    <td data-label="Official Cap">5 MB per file</td>
+                    <td data-label="Safe Target">4.80 MB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dq-info-card">
+            <h2>Quick Answers</h2>
+            <div class="dq-faq-list">
+              <details class="dq-faq-item">
+                <summary>Can I combine PDF files and phone JPG or PNG photos together?</summary>
+                <div class="dq-faq-body"><p>Yes. Add PDFs, JPGs, PNGs, or WEBP photos in any order, reorder pages with the Up/Down buttons, and merge everything into one clean PDF.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Will my merged passport stamps and bank numbers stay readable?</summary>
+                <div class="dq-faq-body"><p>Yes. Docqly uses the full target allowance (up to 3.85 MB for a 4 MB slot) to preserve maximum sharpness instead of shrinking every file to blurry low resolution. Check every page in Preview Merged PDF with 2&times; Zoom before uploading.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Should I merge my official IRCC IMM 5257 or IMM 1294 form with scans?</summary>
+                <div class="dq-faq-body"><p>No. Official IRCC IMM forms contain interactive Adobe XFA barcodes that break if combined with other PDFs. Upload validated IMM forms into their own dedicated IRCC slot.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Are my files sent to a server during merging?</summary>
+                <div class="dq-faq-body"><p>No. Every file is read, reordered, compressed, and merged strictly inside your browser on your own device.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/guides/combine-passport-stamps-bank-statements-under-4mb/">
+              <strong>Guide: Combine Passports &amp; Bank Statements Under 4 MB &rarr;</strong>
+              <span>Recommended page order, color vs grayscale split, and Part 1/Part 2 LOE tips.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/why-government-portals-reject-fillable-pdfs/">
+              <strong>Guide: Why Portals Reject Fillable PDFs &rarr;</strong>
+              <span>Learn when to flatten supporting forms and when to keep IRCC IMM XFA intact.</span>
+            </a>
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool: IRCC 4 MB Single-PDF Compressor &rarr;</strong>
+              <span>Already have one combined PDF? Shrink it safely under 4 MB or 2 MB.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool: USCIS 6 MB / 12 MB Prep &rarr;</strong>
+              <span>Check filenames, encryption, and flatten USCIS packets locally.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="dq-sticky-bar" class="dq-sticky-bar" aria-live="polite">
+    <div class="dq-container dq-sticky-inner">
+      <div class="dq-sticky-meta">
+        <span id="dq-sticky-status" class="dq-sticky-status">Safe under 4 MB</span>
+        <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">Select Files</span>
+      </div>
+      <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button" disabled>Merge &amp; Compress</button>
+      <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download="Merged_Portal_Packet_docqly.pdf" style="display: none;">Download PDF</a>
+    </div>
+  </div>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">
+            Private, on-device PDF tools for immigration portals. Files never leave your device.
+          </p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="/assets/js/site.js?v=6.0" defer></script>
+  <script src="/assets/js/merge-engine.js?v=6.0" defer></script>
+</body>
+</html>

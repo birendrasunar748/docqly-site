@@ -34,6 +34,6 @@ Every existing guide (`/guides/...`) and every future guide/post (**G4, G6–G12
 
 ## Global Site Standards
 
-- **Uniform 5-Item Header Navigation (All Pages):** `IRCC 4MB` | `NVC 2MB` | `USCIS` | `Flatten` | `Guides` (`Guides` always LAST RIGHT).
+- **Uniform 6-Item Header Navigation (All Pages):** `IRCC 4MB` | `NVC 2MB` | `USCIS` | `Flatten` | `Merge 4MB` | `Guides` (`Guides` always LAST RIGHT).
 - **Zero-Upload Privacy:** All PDF processing runs strictly on-device in browser memory.
-- **Cache-Busting:** Bump `?v=X.Y` on all `/assets/css/*` and `/assets/js/*` references across every HTML page whenever CSS or JS changes. `_headers` serves `/assets/*` with `Cache-Control: public, max-age=300, must-revalidate`.
+- **Cache-Busting:** Bump `?v=X.Y` on all `/assets/css/*` and `/assets/js/*` references across every HTML page whenever CSS or JS changes (`v6.0` active). `_headers` serves `/assets/*` with `Cache-Control: public, max-age=300, must-revalidate`.

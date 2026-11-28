@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Combine Passport Stamps &amp; Bank Statements Into One PDF Under 4MB | Docqly</title>
+  <meta name="description" content="Step-by-step guide to merge passport pages, visa stamps, and 6-month bank statements into one clean PDF under 4 MB for IRCC or 6 MB for USCIS—with zero uploads.">
+  <link rel="canonical" href="https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="How to Combine Passport Stamps &amp; Bank Statements Into One PDF Under 4MB">
+  <meta property="og:description" content="Merge JPG phone scans and multi-page PDF bank statements into a single portal-ready PDF under 3.85 MB cleanly inside your browser.">
+  <meta property="og:url" content="https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/">
+  <meta property="og:image" content="https://docqly.com/assets/images/merge-passport-bank-workflow.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/merge-passport-bank-workflow.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.0">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Combine Passport Stamps & Bank Statements Under 4MB", "item": "https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "How to Combine Passport Stamps & Bank Statements Into One PDF Under 4MB",
+        "image": "https://docqly.com/assets/images/merge-passport-bank-workflow.webp",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "author": { "@type": "Organization", "name": "Docqly Document Engineering Team" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should blank passport pages be included when merging a passport PDF for IRCC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Official IRCC instructions ask for your biographic page plus every page containing visas, stamps, or markings. Dropping completely empty pages often saves 5 MB to 15 MB before compression even begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I merge JPG phone photos of stamps with downloaded PDF bank statements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Docqly's Merge PDF tool accepts PDFs alongside JPG, PNG, and WEBP images in one queue, normalizes page proportions, and calibrates the combined output safely under 3.85 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "In what order should I combine passport pages and travel documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Place your current passport biographic page first, followed by active visas, stamped entry/exit pages in chronological order, and any previous expired passport bio and stamp pages at the end."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did uploading a second PDF in my IRCC slot overwrite my first file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each document category in IRCC Secure Account and PR Portal holds only one file per slot. Uploading a second PDF replaces the previous file rather than appending to it, so all pages must be merged first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I merge a password-locked bank statement PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many banks apply an owner or open password to downloaded statements. Open the statement in Chrome or Edge, choose Print and then Save as PDF to create an unlocked copy, and add that unlocked file to Docqly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should passport stamps and bank statements go in the same PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only merge documents that belong to the same portal slot—for instance, all passport bio and stamp pages in the Passport slot, and all 6-month bank statements plus balance letters in the Proof of Financial Support slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if 6 months of merged bank statements still exceed 4 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Turn on Black & White Mode inside Advanced Settings, which shrinks text statements by 30% or more without hurting legibility. If a 50+ page bundle still needs extra room, split into Part 1 in the primary slot and Part 2 under Client Information (LOE)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Docqly upload my passport or bank statements when merging?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every photo and PDF is combined, resized, and compressed strictly inside your browser memory on your device with zero uploads."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to guide</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Combine Passport Stamps &amp; Bank Statements Under 4MB</span>
+        </nav>
+        <h1>How to Combine Passport Stamps &amp; Bank Statements Into One PDF Under 4MB</h1>
+        <p class="dq-guide-sub">Order scans, mix JPG photos with PDFs, and hit single-slot IRCC &amp; USCIS limits privately on your device.</p>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p>
+              <strong>Direct Answer:</strong> Because IRCC GCKey and PR portals accept only one PDF per upload slot, drop blank passport pages and bank marketing covers first, place pages in chronological order, combine JPG scans and downloaded PDFs together using an offline merger calibrated to <strong>3.85 MB</strong> (for 4 MB slots), and inspect stamp dates at <strong>2&times; Zoom</strong> before uploading.
+            </p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <h3>Merge &amp; Compress Your Scans Under 4 MB Now</h3>
+              <p>Combine PDFs and photos locally on your device &mdash; zero upload.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/merge-pdf-under-4mb/">Launch Merge PDF Tool &rarr;</a>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#single-slot-rule">Why Portals Force Single-File Merging</a></li>
+              <li><a href="#packet-order">Exact Page Order Templates (Passports &amp; Banks)</a></li>
+              <li><a href="#byte-budget">Single-Slot Byte Budget &amp; Mixed Scan Strategy</a></li>
+              <li><a href="#merge-steps">How to Combine PDFs &amp; Photos Offline</a></li>
+              <li><a href="#os-capture">OS Tips for Scanning &amp; Unlocking Bank PDFs</a></li>
+              <li><a href="#part1-part2">If Your Combined Financial Packet Exceeds 4 MB</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .ca &amp; .gov rules &mdash; Last Updated: November 2026</span>
+            </div>
+            <p>
+              Document rules verified against <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1123</a> (single combined file per slot, 4 MB limit) and <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a> (6 MB / 12 MB unencrypted PDF rules).
+            </p>
+          </div>
+
+          <h2 id="single-slot-rule">Why Government Portals Require Combining Multiple Documents Into One PDF</h2>
+          <p>When preparing a study permit, PR application, PGWP, or visitor visa, applicants quickly discover that portals provide one upload slot per category—not one slot per page. If your passport has a biographic page, three foreign visas, and eight stamped pages, uploading them individually overwrites the previous file every time.</p>
+          <p>A similar bottleneck happens with Proof of Financial Support or Employment Evidence. Six monthly bank statements, a bank balance verification letter, and a fixed-deposit certificate often total 10 MB to 25 MB across separate files—forcing you to combine everything cleanly while staying safely under Canada IRCC&rsquo;s 4 MB ceiling (or 2 MB on Web Forms).</p>
+          <p>Merging files first and then compressing them in one single pass keeps image sharpness uniform across every page, whereas compressing files separately and joining them afterward frequently pushes the final merged size above 4.0 MB.</p>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/merge-passport-bank-workflow.webp" alt="Four-step workflow combining mixed passport JPG photos and 6-month PDF bank statements from 18.4 MB down to one 3.52 MB portal-ready PDF under IRCC 3.85 MB target" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Figure 1: Four-stage zero-upload merge workflow combining mixed passport scans and monthly bank PDFs into a single 3.52 MB packet safely under Canada IRCC&rsquo;s 4 MB cap.</figcaption>
+          </figure>
+
+          <h2 id="packet-order">Exact Page Ordering Templates for Faster Officer Review</h2>
+          <p>Immigration officers review dozens of files an hour. Ordering your merged PDF logically prevents confusion and reduces the chance of an officer missing a key entry stamp or closing balance.</p>
+
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Portal Slot</th>
+                  <th>Exact Recommended Page Order</th>
+                  <th>Pages to Remove Before Merging</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Portal Slot"><strong>Passport / Travel Document</strong></td>
+                  <td data-label="Recommended Order">1. Current passport bio page &rarr; 2. Valid visas &amp; permits &rarr; 3. Stamped pages (oldest to newest) &rarr; 4. Previous expired passport bio &amp; stamps (if requested)</td>
+                  <td data-label="Remove First">Completely blank visa pages, passport cover outside photo</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Slot"><strong>Proof of Financial Support</strong></td>
+                  <td data-label="Recommended Order">1. 1-page summary / bank balance letter &rarr; 2. Most recent month statement &rarr; 3. Older months (newest to oldest) &rarr; 4. GIC / tuition receipt / scholarship letter</td>
+                  <td data-label="Remove First">Bank promotional flyers, terms &amp; conditions back pages</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Slot"><strong>Employment / Experience Packet</strong></td>
+                  <td data-label="Recommended Order">1. Signed employer reference letter &rarr; 2. Offer letter &rarr; 3. Recent pay stubs &rarr; 4. Tax slips (T4 / W-2 / NOA)</td>
+                  <td data-label="Remove First">Duplicate blank pages, unread instructions sheets</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Slot"><strong>USCIS OPT / I-130 Evidence</strong></td>
+                  <td data-label="Recommended Order">1. Signed form or I-20 &rarr; 2. Passport &amp; I-94 record &rarr; 3. Supporting civil or relationship proof with brief captions</td>
+                  <td data-label="Remove First">Password locks on bank PDFs or university portals</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="byte-budget">Mixed-Document Byte Budget: Keeping Stamps Colored &amp; Statements Compact</h2>
+          <p>Phone photos of physical passport stamps contain hundreds of thousands of subtle background pixels, whereas downloaded electronic bank statements are clean text tables. Merging both together requires smart budget management so you do not turn passport stamps into blurry thumbnails just to squeeze 20 pages of statements under 4 MB.</p>
+
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Combined Packet Scenario</th>
+                  <th>Recommended Settings</th>
+                  <th>Typical Final Size</th>
+                  <th>Legibility Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Scenario"><strong>Current Passport + 10 Stamped Pages</strong> (JPG + PDF)</td>
+                  <td data-label="Settings">Keep RGB Color &bull; <em>Safe under 4 MB</em></td>
+                  <td data-label="Final Size" class="dq-tabular">1.45 MB &ndash; 2.30 MB</td>
+                  <td data-label="Result">Red/blue entry stamp dates &amp; MRZ digits stay sharp</td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><strong>6-Month Bank Statements + Balance Letter</strong> (18 pages)</td>
+                  <td data-label="Settings">Turn on <em>Black &amp; White Mode</em> &bull; <em>Safe under 4 MB</em></td>
+                  <td data-label="Final Size" class="dq-tabular">1.80 MB &ndash; 2.95 MB</td>
+                  <td data-label="Result">Razor-sharp decimal balances &amp; account numbers</td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><strong>Sponsor Packet for NVC CEAC</strong> (Form I-864 + W-2 + Tax)</td>
+                  <td data-label="Settings"><em>Safe under 2 MB</em> &bull; Lock Forms checked</td>
+                  <td data-label="Final Size" class="dq-tabular">1.10 MB &ndash; 1.78 MB</td>
+                  <td data-label="Result">Fixes &ldquo;Invalid Image Detected&rdquo; &amp; clears 2 MB cap</td>
+                </tr>
+                <tr>
+                  <td data-label="Scenario"><strong>USCIS I-765 OPT Packet</strong> (I-20 + Passport + Photos)</td>
+                  <td data-label="Settings"><em>Safe under 6 MB</em> &bull; Clean Filename checked</td>
+                  <td data-label="Final Size" class="dq-tabular">2.40 MB &ndash; 4.60 MB</td>
+                  <td data-label="Result">Strips blocked symbols &amp; keeps signatures crisp</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Have Both JPG Scans and PDFs Ready?</h3>
+              <p>Combine them in exact order and fit under 3.85 MB, 1.90 MB, or 5.85 MB locally in one pass.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/merge-pdf-under-4mb/">Open Merge Tool &rarr;</a>
+          </div>
+
+          <h2 id="merge-steps">How to Combine Passports &amp; Bank Statements Offline in 5 Steps</h2>
+          <p>Follow this zero-upload sequence to build one clean, properly ordered PDF right on your phone or computer:</p>
+          <ol>
+            <li><strong>Open <a href="/merge-pdf-under-4mb/">Docqly Merge PDF Under 4 MB</a>:</strong> Pick <em>Safe under 4 MB</em> for Canada IRCC GCKey/PR slots, <em>Safe under 2 MB</em> for NVC CEAC or IRCC Web Forms, or <em>Safe under 6 MB</em> for USCIS Form I-765.</li>
+            <li><strong>Select all your files at once:</strong> Choose your passport JPG/PNG photos and downloaded bank statement PDFs together—or click <em>+ Add More Files</em> to append extra documents.</li>
+            <li><strong>Set exact page order:</strong> Use the <code>&uarr;</code> and <code>&darr;</code> buttons (or drag rows on desktop) so your biographic page or summary balance letter sits at position #1.</li>
+            <li><strong>Choose Color vs Black &amp; White:</strong> Keep <em>Black &amp; White Mode</em> off when merging colored passport stamps or certificates; open <em>Advanced Settings</em> and enable <em>Black &amp; White Mode</em> when merging pure black-and-white bank statements or tax transcripts.</li>
+            <li><strong>Merge, Preview at 2&times; Zoom &amp; Download:</strong> Click <em>Merge &amp; Compress PDF</em>, inspect stamp dates and account balances inside <em>Preview Merged PDF</em>, and save your portal-ready file.</li>
+          </ol>
+
+          <h2 id="os-capture">OS-Specific Tips for Capturing Clean Scans &amp; Unlocking Bank PDFs</h2>
+          <p>Clean inputs always produce smaller, sharper merged PDFs. Apply these quick device tips before merging:</p>
+          <ul>
+            <li><strong>Unlocking Bank Statements (Windows / Mac / Chrome):</strong> Electronic bank statements often arrive with hidden owner-password restrictions that prevent merging. Open the locked statement in Chrome or Edge, enter your view password if prompted, press <code>Ctrl+P</code> (or <code>Cmd+P</code>), and choose <em>Save as PDF</em> to create an unlocked copy ready for <a href="/merge-pdf-under-4mb/">Docqly&rsquo;s merger</a>.</li>
+            <li><strong>iPhone Passport Photos (Notes Scanner):</strong> Use <em>Apple Notes &rarr; Camera &rarr; Scan Documents</em> instead of shooting raw 12 MP camera photos over a dark table. Tight auto-cropping eliminates dark borders that waste half your 4 MB budget.</li>
+            <li><strong>Android Multi-Page Scans (Google Drive):</strong> Capture two facing passport pages cleanly per scan under even indoor lighting (flash off), crop tightly to the passport edges, and save directly to your phone before merging.</li>
+            <li><strong>macOS Finder Quick Actions Warning:</strong> Mac&rsquo;s built-in <em>Create PDF</em> right-click action embeds full uncompressed camera images, frequently producing a 28 MB file from 6 passport photos. Combine those photos directly inside Docqly to keep the packet around 1.5 MB.</li>
+          </ul>
+
+          <h2 id="part1-part2">What If Your Merged Bank Statements Still Exceed 4 MB? (Part 1 + Part 2 LOE)</h2>
+          <p>If you are merging 50 to 80 pages of detailed bank transactions or two full 36-page passports, squeezing everything under 3.85 MB in one file can drop resolution below 100 DPI and soften tiny transaction numbers.</p>
+          <p>Never submit blurry bank figures. Instead, split your packet into two clean, high-clarity PDFs using IRCC&rsquo;s official <strong>Client Information / Letter of Explanation (LOE)</strong> slot:</p>
+          <ul>
+            <li><strong>Primary Slot (Proof of Financial Support):</strong> Merge your bank balance letter plus the most recent 3&ndash;4 months of statements into <code>Financial_Support_Part1.pdf</code> (under 3.85 MB at crisp 140 DPI).</li>
+            <li><strong>Secondary Slot (Client Information / LOE):</strong> Merge a short 1-page cover note explaining the split together with the remaining older months into <code>LOE_and_Financial_Part2.pdf</code> (also under 3.85 MB), or compress single files via <a href="/ircc-pdf-compressor-4mb/">IRCC 4 MB Compressor</a>.</li>
+          </ul>
+          <p>For a deep breakdown of binary vs decimal megabyte rounding and why 3.9 MB uploads sometimes get rejected, read our <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC 2 MB vs 4 MB vs 5 MB Size Limits Guide</a> and <a href="/guides/ircc-compress-40mb-to-4mb/">40 MB to 4 MB Compression Walkthrough</a>.</p>
+
+          <h2 id="faqs">Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>Should blank passport pages be included when merging a passport PDF for IRCC?</summary>
+              <div class="dq-faq-body"><p>No. Official IRCC instructions ask for your biographic page plus every page containing visas, stamps, or markings. Dropping completely empty pages often saves 5 MB to 15 MB before compression even begins.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I merge JPG phone photos of stamps with downloaded PDF bank statements?</summary>
+              <div class="dq-faq-body"><p>Yes. Docqly&rsquo;s Merge PDF tool accepts PDFs alongside JPG, PNG, and WEBP images in one queue, normalizes page proportions, and calibrates the combined output safely under 3.85 MB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>In what order should I combine passport pages and travel documents?</summary>
+              <div class="dq-faq-body"><p>Place your current passport biographic page first, followed by active visas, stamped entry/exit pages in chronological order, and any previous expired passport bio and stamp pages at the end.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why did uploading a second PDF in my IRCC slot overwrite my first file?</summary>
+              <div class="dq-faq-body"><p>Each document category in IRCC Secure Account and PR Portal holds only one file per slot. Uploading a second PDF replaces the previous file rather than appending to it, so all pages must be merged first.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How do I merge a password-locked bank statement PDF?</summary>
+              <div class="dq-faq-body"><p>Many banks apply an owner or open password to downloaded statements. Open the statement in Chrome or Edge, choose Print and then Save as PDF to create an unlocked copy, and add that unlocked file to Docqly.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Should passport stamps and bank statements go in the same PDF?</summary>
+              <div class="dq-faq-body"><p>Only merge documents that belong to the same portal slot&mdash;for instance, all passport bio and stamp pages in the Passport slot, and all 6-month bank statements plus balance letters in the Proof of Financial Support slot.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What if 6 months of merged bank statements still exceed 4 MB?</summary>
+              <div class="dq-faq-body"><p>Turn on Black &amp; White Mode inside Advanced Settings, which shrinks text statements by 30% or more without hurting legibility. If a 50+ page bundle still needs extra room, split into Part 1 in the primary slot and Part 2 under Client Information (LOE).</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does Docqly upload my passport or bank statements when merging?</summary>
+              <div class="dq-faq-body"><p>No. Every photo and PDF is combined, resized, and compressed strictly inside your browser memory on your device with zero uploads.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <h3>Merge &amp; Compress Your Scans Under 4 MB Now</h3>
+              <p>Combine PDFs and photos locally on your device &mdash; zero upload.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/merge-pdf-under-4mb/">Launch Merge PDF Tool &rarr;</a>
+          </div>
+
+          <h2>Related Live Tools &amp; Official Portal Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/merge-pdf-under-4mb/">
+              <strong>Tool: Merge PDF &amp; Scans Under 4 MB &rarr;</strong>
+              <span>Combine PDFs and JPG/PNG scans locally with drag reorder &amp; 2&times; Zoom preview.</span>
+            </a>
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool: IRCC 4 MB Single-PDF Compressor &rarr;</strong>
+              <span>Shrink an already-merged PDF safely under 4 MB, 2 MB, or 5 MB.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/ircc-compress-40mb-to-4mb/">
+              <strong>Guide: Shrink 40 MB Scans to Under 4 MB &rarr;</strong>
+              <span>DPI math, grayscale vs color strategy, and officer legibility checks.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/why-government-portals-reject-fillable-pdfs/">
+              <strong>Guide: Why Portals Reject Fillable PDFs &rarr;</strong>
+              <span>Learn when to flatten supporting forms and protect IRCC IMM XFA barcodes.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">
+            100% client-side portal PDF tools. 0 bytes uploaded &mdash; works in Airplane Mode.
+          </p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.0" defer></script>
+</body>
+</html>

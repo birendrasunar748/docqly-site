@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Government Portals Reject Fillable PDFs (And How Flattening Fixes It) | Docqly</title>
+  <meta name="description" content="Learn why USCIS, NVC CEAC, and Canada IRCC reject or show blank fields on fillable PDFs, how offline flattening fixes it, and when NOT to flatten IRCC XFA forms.">
+  <link rel="canonical" href="https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Why Government Portals Reject Fillable PDFs (And How Flattening Fixes It)">
+  <meta property="og:description" content="Fix blank uploaded forms, NVC Invalid Image errors, and locked annotation layers safely on your device—plus the critical IRCC IMM XFA exception.">
+  <meta property="og:url" content="https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/">
+  <meta property="og:image" content="https://docqly.com/assets/images/flatten-vs-fillable-rejection.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/flatten-vs-fillable-rejection.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.0">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Why Government Portals Reject Fillable PDFs", "item": "https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Why Government Portals Reject Fillable PDFs (And How Flattening Fixes It)",
+        "image": "https://docqly.com/assets/images/flatten-vs-fillable-rejection.webp",
+        "datePublished": "2026-11-28",
+        "dateModified": "2026-11-28",
+        "author": { "@type": "Organization", "name": "Docqly Document Engineering Team" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do USCIS and NVC portals show blank boxes after uploading a filled PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Interactive PDFs store typed answers in a separate AcroForm annotation layer rather than in the page graphics. When agency portals strip dynamic form layers or convert pages with server viewers, typed answers disappear and appear blank."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does flattening a PDF actually change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flattening merges every typed text field, checkbox, dropdown selection, and digital signature permanently into static page graphics while removing editable widget code and embedded scripts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can flattening fix the NVC CEAC 'Invalid Image Detected' error on Form I-864?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Form I-864 contains active AcroForm scripting and non-standard layer objects that trigger NVC CEAC upload rejections. Flattening into a clean sRGB baseline PDF under 2 MB resolves the error."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which government forms must NEVER be flattened?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never flatten official Canada IRCC Dynamic XFA forms—such as IMM 5257, IMM 1294, IMM 5709, IMM 1295, and IMM 5645—that include a blue Validate button. Flattening destroys their embedded 2D XML barcodes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Mac Preview and Chrome browsers sometimes lose filled PDF data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS Preview and built-in browser PDF viewers sometimes save only raw form field values without updating PDF appearance streams, so a Windows or portal viewer sees empty boxes unless the file is flattened first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I flatten supporting letters and signed employment forms before uploading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Flattening signed agreements, tax schedules, W-9s, and supporting affidavits locks signatures and checkboxes permanently so reviewers cannot see missing text or edit fields."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Print to PDF better or worse than offline flattening?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "System Print to PDF can expand a 400 KB form to 8 MB or clip margins if the wrong paper size is chosen. Dedicated offline flattening preserves exact page dimensions at controlled 150–200 DPI clarity and stays under portal caps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my sensitive tax forms and affidavits uploaded when using Docqly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Docqly flattens every page locally inside your browser memory with zero network uploads. You can even turn on Airplane Mode after loading the tool page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="dq-skip-link" href="#main-content">Skip to guide</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Why Government Portals Reject Fillable PDFs</span>
+        </nav>
+        <h1>Why Government Portals Reject Fillable PDFs (And How Flattening Fixes It)</h1>
+        <p class="dq-guide-sub">Lock typed answers, checkboxes, and signatures into portal-safe pages without losing IRCC validation barcodes.</p>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p>
+              <strong>Direct Answer:</strong> Government portals reject fillable PDFs—or display blank boxes to reviewers—because interactive form answers sit in floating annotation layers rather than static page graphics, and agency servers strip active form scripts. Flattening bakes answers permanently into clean static pages (except official Canada IRCC Dynamic XFA IMM barcode forms, which must stay unflattened).
+            </p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <h3>Flatten Your Fillable PDF Offline Now</h3>
+              <p>Locks form answers permanently on your device &mdash; zero upload.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/flatten-pdf-offline/">Launch Offline Flattener &rarr;</a>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#technical-cause">Why Interactive PDFs Fail Portal Uploads</a></li>
+              <li><a href="#portal-rules">Portal-by-Portal Flattening Rules Table</a></li>
+              <li><a href="#acroform-vs-xfa">AcroForm vs Dynamic XFA (The IRCC Exception)</a></li>
+              <li><a href="#flatten-steps">How to Flatten PDFs Offline in 30 Seconds</a></li>
+              <li><a href="#os-fallbacks">OS-Specific Fixes (Windows, Mac, iPhone, Android)</a></li>
+              <li><a href="#pre-upload-checks">Pre-Upload Verification Checklist</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: November 2026</span>
+            </div>
+            <p>
+              Rules verified against <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a>, U.S. Department of State NVC CEAC scanning requirements, and <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1123</a>. Applies to Form I-864, Form I-130 supporting packets, OPT I-765 affidavits, court filings, and tax forms.
+            </p>
+          </div>
+
+          <h2 id="technical-cause">Why Interactive Fillable PDFs Fail Portal Uploads or Show Blank Fields</h2>
+          <p>When you open a fillable PDF form in a browser or desktop editor and type your name, your text is not written onto the actual page background. Instead, the PDF stores your characters inside an interactive widget overlay called an AcroForm field or an XML Forms Architecture (XFA) container.</p>
+          <p>To keep government servers safe from malicious embedded scripts, immigration and court portals run strict pre-flight scanners on every upload. Those scanners look for interactive scripts, hidden annotation dictionaries, and non-standard color profiles.</p>
+          <p>Even when an upload succeeds, agency case-management viewers frequently ignore floating widget layers that lack regenerated appearance streams. The result is an officer opening your uploaded Form I-864, signed employment verification, or financial declaration only to see completely empty form boxes—leading to a Request for Evidence (RFE) or a rejection notice.</p>
+
+          <h3>Four Hidden Triggers Inside Unflattened PDFs</h3>
+          <ul>
+            <li><strong>Missing Appearance Streams:</strong> Filling a PDF inside macOS Preview, Safari, or Chrome often saves only the raw field string without drawing the visible glyph stream, causing Windows and server viewers to render empty boxes.</li>
+            <li><strong>Active JavaScript Actions:</strong> Official tax, bank, and government templates include calculation or date-formatting scripts inside field triggers that trigger security blocks on portals like NVC CEAC.</li>
+            <li><strong>Owner-Password Permissions:</strong> Many fillable agency forms carry a silent permissions lock that prevents combining pages or editing structure even when no password is needed to open the file.</li>
+            <li><strong>Inconsistent Font Embedding:</strong> Unflattened fields rely on system fonts on the viewer&rsquo;s computer rather than locked page outlines, causing accented names or narrow tables to clip or shift.</li>
+          </ul>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/flatten-vs-fillable-rejection.webp" alt="Comparison diagram showing unflattened fillable PDF causing blank boxes and Invalid Image Detected errors versus flattened static 150-200 DPI sRGB PDF with IRCC Dynamic XFA exception warning" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Figure 1: Why unflattened fillable PDFs trigger portal rejections or blank fields, how static flattening fixes them, and when official Canada IRCC Dynamic XFA forms must remain untouched.</figcaption>
+          </figure>
+
+          <h2 id="portal-rules">Portal-by-Portal Flattening Rules (USCIS, NVC CEAC &amp; Canada IRCC)</h2>
+          <p>Not every agency treats fillable forms identically. Before modifying a form, match your target portal and exact form type against this verified compliance matrix:</p>
+
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Portal &amp; Document Type</th>
+                  <th>Should You Flatten?</th>
+                  <th>Recommended Target</th>
+                  <th>Technical Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Portal &amp; Document"><strong>NVC / CEAC</strong> (Form I-864, I-864A, W-2, Tax Transcripts)</td>
+                  <td data-label="Flatten?"><strong>Yes &mdash; Mandatory</strong></td>
+                  <td data-label="Target">Static sRGB under 1.90 MB</td>
+                  <td data-label="Reason">Eliminates &ldquo;Invalid Image Detected&rdquo; and removes IRS owner locks.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal &amp; Document"><strong>USCIS Online</strong> (Supporting forms, signed letters, I-20)</td>
+                  <td data-label="Flatten?"><strong>Yes &mdash; Recommended</strong></td>
+                  <td data-label="Target">Static PDF under 5.85 MB / 11.50 MB</td>
+                  <td data-label="Reason">Prevents blank typed fields and strips blocked encryption flags.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal &amp; Document"><strong>Canada IRCC</strong> (Bank letters, employer letters, itineraries)</td>
+                  <td data-label="Flatten?"><strong>Yes</strong></td>
+                  <td data-label="Target">Static PDF under 3.85 MB</td>
+                  <td data-label="Reason">Locks digital signatures and stamps cleanly for GCKey &amp; PR Portal.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal &amp; Document"><strong>Canada IRCC Official IMM Forms</strong> (IMM 5257, 1294, 5709, 1295)</td>
+                  <td data-label="Flatten?"><strong>NO &mdash; Never Flatten</strong></td>
+                  <td data-label="Target">Original Validated File</td>
+                  <td data-label="Reason">Uses Adobe Dynamic XFA 2D barcodes that break if flattened or printed.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="acroform-vs-xfa">AcroForm vs Dynamic XFA: Understanding the Critical IRCC Exception</h2>
+          <p>Two completely different form technologies exist inside modern PDFs, and confusing them causes the most frequent visa upload failures.</p>
+          <p><strong>Standard AcroForms</strong> are ordinary interactive PDFs used for U.S. tax returns, university verification sheets, employment contracts, and NVC Form I-864 packets. Flattening an AcroForm locks every typed answer safely into permanent ink on the page.</p>
+          <p><strong>Adobe LiveCycle Dynamic XFA Forms</strong> are used by Canada IRCC for core application forms such as IMM 5257, IMM 1294, IMM 5709, IMM 1295, and IMM 5645. When you click the blue <em>Validate</em> button inside Adobe Acrobat Reader, the XFA engine packs your entire application into machine-readable 2D barcodes on the last pages.</p>
+
+          <div class="dq-callout dq-callout-warn">
+            <p><strong>Never Flatten Validated IRCC IMM Forms:</strong> Printing to PDF, saving from a Mac browser, or running a flattener over a Dynamic XFA IMM form strips the hidden XML dataset behind the barcode. IRCC&rsquo;s GCKey intake scanner rejects flattened IMM forms immediately. Always upload validated IMM forms directly as saved from Adobe Reader.</p>
+          </div>
+
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Comparison Factor</th>
+                  <th>Standard Fillable PDF (AcroForm)</th>
+                  <th>Dynamic XFA Form (IRCC IMM)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Factor"><strong>Common Examples</strong></td>
+                  <td data-label="AcroForm">Form I-864, W-9, I-9, bank &amp; school forms</td>
+                  <td data-label="Dynamic XFA">IMM 5257, IMM 1294, IMM 5709, IMM 1295</td>
+                </tr>
+                <tr>
+                  <td data-label="Factor"><strong>Browser Compatibility</strong></td>
+                  <td data-label="AcroForm">Opens in Chrome/Safari/Preview (often with blank-save bugs)</td>
+                  <td data-label="Dynamic XFA">Shows &ldquo;Please wait...&rdquo; unless opened in Adobe Reader</td>
+                </tr>
+                <tr>
+                  <td data-label="Factor"><strong>Safe to Flatten?</strong></td>
+                  <td data-label="AcroForm"><strong>Yes</strong> &mdash; fixes blank boxes &amp; portal errors</td>
+                  <td data-label="Dynamic XFA"><strong>No</strong> &mdash; destroys 2D validation barcodes</td>
+                </tr>
+                <tr>
+                  <td data-label="Factor"><strong>Docqly Detection</strong></td>
+                  <td data-label="AcroForm">Detects editable fields &amp; locks cleanly</td>
+                  <td data-label="Dynamic XFA">Detects <code>/XFA</code> catalog tag &amp; alerts you first</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dq-cta-banner">
+            <div>
+              <h3>Not Sure If Your PDF Has Editable Fields or XFA?</h3>
+              <p>Drop your form into our Offline Flattener &mdash; it checks for passwords and IRCC XFA tags right on your device.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/flatten-pdf-offline/">Open Free Flattener &rarr;</a>
+          </div>
+
+          <h2 id="flatten-steps">How to Flatten Fillable PDFs Offline Without Cloud Uploads</h2>
+          <p>Uploading unflattened tax forms, Social Security numbers, or family sponsorship affidavits to random online servers creates unnecessary privacy risk. You can lock all form fields permanently inside your own browser memory in under 30 seconds:</p>
+          <ol>
+            <li><strong>Save a backup of your editable original:</strong> Once a PDF is flattened, typed fields cannot be clicked or edited again. Keep your editable copy on your computer in case you spot a typo later.</li>
+            <li><strong>Open <a href="/flatten-pdf-offline/">Docqly&rsquo;s Offline PDF Flattener</a>:</strong> Select <em>Standard (150 DPI)</em> for crisp everyday forms, <em>High (200 DPI)</em> for dense legal small print, or <em>Flatten &lt; 2 MB</em> for strict <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC Form I-864 uploads</a>.</li>
+            <li><strong>Select your PDF file:</strong> Docqly inspects the file locally for password locks and official IRCC XFA forms. If you only want to test how it works, click <em>Try Demo File</em>.</li>
+            <li><strong>Click Flatten PDF Now:</strong> Your browser renders every typed box, checkbox, and signature cleanly onto static sRGB pages and strips hidden creator tags.</li>
+            <li><strong>Inspect with Compare Before &amp; After:</strong> Toggle <strong>2&times; Zoom</strong> to verify every typed digit, signature line, and checkbox tick is sharp before clicking <em>Download PDF</em>.</li>
+          </ol>
+
+          <h2 id="os-fallbacks">OS-Specific Fixes If You Already Filled a Form on Mac, iPhone, Windows, or Android</h2>
+          <p>If your filled answers look visible on your screen right now, use these device-specific steps to lock them safely before portal submission:</p>
+          <ul>
+            <li><strong>Windows (Chrome / Edge + Offline Flattener):</strong> Do not rely solely on <em>Microsoft Print to PDF</em>, which can inflate a 400 KB form past 6 MB or clip footer barcodes. First verify your typed values show cleanly in Edge or Adobe Reader, save the file, and run it through <a href="/flatten-pdf-offline/">Docqly Offline Flattener</a> to keep page dimensions exact and file size compact.</li>
+            <li><strong>macOS (Fixing the Preview Blank-Save Bug):</strong> Apple Preview frequently omits PDF appearance streams when saving interactive forms. Open your completed PDF in Preview, export once, and immediately run it through Docqly or <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC Fixer</a> and inspect Page 1 in <em>Compare Before &amp; After</em>. If Preview already dropped a field, re-enter it in Adobe Acrobat Reader (free), save, and then flatten.</li>
+            <li><strong>iPhone &amp; iPad (Files App / Markup):</strong> When signing a letter or filling boxes with Apple Markup inside the Files app, tap <em>Done</em>, then share directly to Safari and flatten in Docqly so signatures cannot be dragged or deleted by another PDF viewer.</li>
+            <li><strong>Android (Chrome / Adobe Fill &amp; Sign):</strong> Save your signed PDF to local device storage, open <a href="/flatten-pdf-offline/">Docqly&rsquo;s Offline Flattener</a> in Chrome, choose your size cap, and save the locked static copy before uploading to <a href="/uscis-pdf-prep-tool/">USCIS</a> or IRCC.</li>
+          </ul>
+
+          <h2 id="pre-upload-checks">Pre-Upload Verification Checklist for Flattened Forms</h2>
+          <div class="dq-checklist-box">
+            <h3>Verify These 5 Items Before Submitting to Any Government Portal</h3>
+            <ul>
+              <li><strong>1. Non-Editable Test:</strong> Open your downloaded PDF in Chrome and try clicking inside a text box. You should not be able to type or move a signature—proving fields are locked.</li>
+              <li><strong>2. All Checkboxes &amp; Dates Visible:</strong> Scroll through every page using 2&times; Zoom to confirm radio buttons, &ldquo;Yes/No&rdquo; boxes, and signature dates rendered completely.</li>
+              <li><strong>3. Under Portal Size Cap:</strong> Confirm the file meets your target (under <strong>1.90 MB</strong> for NVC CEAC, <strong>3.85 MB</strong> for IRCC, or <strong>5.85 MB / 11.50 MB</strong> for USCIS).</li>
+              <li><strong>4. Clean Filename:</strong> Ensure the filename uses only letters, numbers, spaces, periods, hyphens, and underscores—no <code>&amp;</code>, <code>#</code>, or accents that USCIS rejects.</li>
+              <li><strong>5. Separate Official XFA Forms:</strong> Keep validated Canada IRCC IMM barcode forms untouched in their own upload slot; never flatten or <a href="/merge-pdf-under-4mb/">merge IMM barcode forms</a> with other PDFs.</li>
+            </ul>
+          </div>
+
+          <h2 id="faqs">Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>Why do USCIS and NVC portals show blank boxes after uploading a filled PDF?</summary>
+              <div class="dq-faq-body"><p>Interactive PDFs store typed answers in a separate AcroForm annotation layer rather than in the page graphics. When agency portals strip dynamic form layers or convert pages with server viewers, typed answers disappear and appear blank.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What does flattening a PDF actually change?</summary>
+              <div class="dq-faq-body"><p>Flattening merges every typed text field, checkbox, dropdown selection, and digital signature permanently into static page graphics while removing editable widget code and embedded scripts.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can flattening fix the NVC CEAC &ldquo;Invalid Image Detected&rdquo; error on Form I-864?</summary>
+              <div class="dq-faq-body"><p>Yes. Form I-864 contains active AcroForm scripting and non-standard layer objects that trigger NVC CEAC upload rejections. Flattening into a clean sRGB baseline PDF under 2 MB resolves the error.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Which government forms must NEVER be flattened?</summary>
+              <div class="dq-faq-body"><p>Never flatten official Canada IRCC Dynamic XFA forms&mdash;such as IMM 5257, IMM 1294, IMM 5709, IMM 1295, and IMM 5645&mdash;that include a blue Validate button. Flattening destroys their embedded 2D XML barcodes.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why do Mac Preview and Chrome browsers sometimes lose filled PDF data?</summary>
+              <div class="dq-faq-body"><p>macOS Preview and built-in browser PDF viewers sometimes save only raw form field values without updating PDF appearance streams, so a Windows or portal viewer sees empty boxes unless the file is flattened first.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Should I flatten supporting letters and signed employment forms before uploading?</summary>
+              <div class="dq-faq-body"><p>Yes. Flattening signed agreements, tax schedules, W-9s, and supporting affidavits locks signatures and checkboxes permanently so reviewers cannot see missing text or edit fields.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Is Print to PDF better or worse than offline flattening?</summary>
+              <div class="dq-faq-body"><p>System Print to PDF can expand a 400 KB form to 8 MB or clip margins if the wrong paper size is chosen. Dedicated offline flattening preserves exact page dimensions at controlled 150&ndash;200 DPI clarity and stays under portal caps.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Are my sensitive tax forms and affidavits uploaded when using Docqly?</summary>
+              <div class="dq-faq-body"><p>No. Docqly flattens every page locally inside your browser memory with zero network uploads. You can even turn on Airplane Mode after loading the tool page.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <h3>Flatten Your Fillable PDF Offline Now</h3>
+              <p>Locks form answers permanently on your device &mdash; zero upload.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/flatten-pdf-offline/">Launch Offline Flattener &rarr;</a>
+          </div>
+
+          <h2>Related Live Tools &amp; Official Portal Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/flatten-pdf-offline/">
+              <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
+              <span>Lock AcroForm answers permanently with automatic IRCC XFA detection.</span>
+            </a>
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>Tool: NVC CEAC 2 MB Image Fixer &rarr;</strong>
+              <span>Flatten Form I-864 and shrink cleanly under 2 MB in one step.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool: USCIS 6 MB / 12 MB Prep Tool &rarr;</strong>
+              <span>Check encryption, clean filenames, and shrink USCIS packets locally.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/nvc-ceac-invalid-image-detected-i864-fix/">
+              <strong>Guide: Fix NVC CEAC &ldquo;Invalid Image Detected&rdquo; &rarr;</strong>
+              <span>Step-by-step fix for Form I-864 and IRS Tax Return Transcript rejections.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">
+            100% client-side portal PDF tools. 0 bytes uploaded &mdash; works in Airplane Mode.
+          </p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB / 2MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Image Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.0" defer></script>
+</body>
+</html>

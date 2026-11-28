@@ -1137,3 +1137,169 @@
 .dq-info-card p:last-child {
   margin-bottom: 0;
 }
+
+/* ==========================================================================
+   Multi-File Merge Queue & Reorder Controls (T5)
+   ========================================================================== */
+.dq-merge-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dq-merge-summary {
+  font-family: var(--dq-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--dq-ink);
+}
+
+.dq-merge-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dq-merge-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dq-merge-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--dq-border);
+  background: var(--dq-surface-subtle);
+  cursor: grab;
+  transition: border-color var(--dq-transition), background-color var(--dq-transition);
+}
+
+.dq-merge-item:hover {
+  border-color: var(--dq-primary-border);
+  background: #FFFFFF;
+}
+
+.dq-merge-item.is-dragging {
+  opacity: 0.55;
+  border-color: var(--dq-primary);
+}
+
+.dq-merge-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+  font-family: var(--dq-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.dq-merge-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #FFFFFF;
+  border: 1px solid var(--dq-border-strong);
+  color: var(--dq-ink-secondary);
+  flex-shrink: 0;
+}
+
+.dq-merge-type.is-img {
+  background: var(--dq-ok-soft);
+  border-color: var(--dq-ok-border);
+  color: var(--dq-ok);
+}
+
+.dq-merge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dq-merge-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--dq-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dq-merge-meta {
+  font-size: 0.75rem;
+  color: var(--dq-ink-muted);
+}
+
+.dq-merge-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.dq-merge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--dq-border);
+  background: #FFFFFF;
+  color: var(--dq-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--dq-transition), background-color var(--dq-transition);
+}
+
+.dq-merge-btn:hover:not(:disabled) {
+  border-color: var(--dq-primary);
+  background: var(--dq-primary-soft);
+  color: var(--dq-primary);
+}
+
+.dq-merge-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dq-merge-btn-del:hover:not(:disabled) {
+  border-color: var(--dq-danger-border);
+  background: var(--dq-danger-soft);
+  color: var(--dq-danger);
+}
+
+@media (max-width: 479px) {
+  .dq-merge-item {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .dq-merge-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px solid var(--dq-border);
+  }
+}
+

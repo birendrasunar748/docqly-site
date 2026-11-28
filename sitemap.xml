@@ -31,6 +31,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://docqly.com/merge-pdf-under-4mb/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://docqly.com/guides/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -55,8 +61,20 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://docqly.com/guides/uscis-pdf-upload-requirements-6mb-12mb/</loc>
     <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
