@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=5.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5.1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,9 +81,19 @@
           <span>Cross-checked against IRCC.Canada.ca, USCIS.gov &amp; Travel.State.gov</span>
         </div>
         <h1>Official Portal PDF Troubleshooting &amp; Upload Rule Guides</h1>
-        <p style="max-width: 68ch; margin: 0;">
-          Government upload gateways reject otherwise valid immigration PDFs for specific technical reasons: binary MiB vs decimal MB rounding, 300 DPI color scan bloat, CMYK/JBIG2 streams, unflattened AcroForm layers, owner-password encryption, or disallowed filename punctuation. Use our diagnostic table below to jump straight to the exact engineering fix and matching zero-upload browser tool.
+        <p class="dq-guide-sub">
+          Step-by-step fixes for IRCC 4 MB limits, NVC CEAC Invalid Image errors, and USCIS 6 MB / 12 MB filename rules &mdash; paired with free on-device tools.
         </p>
+
+        <div class="dq-quick-launch-strip" aria-label="Quick Tool Launch Strip">
+          <div class="dq-quick-launch-label">Skip the reading? Launch a free private tool now (0 bytes uploaded):</div>
+          <div class="dq-quick-launch-btns">
+            <a class="dq-quick-launch-btn" href="/ircc-pdf-compressor-4mb/">IRCC 4 MB Tool &rarr;</a>
+            <a class="dq-quick-launch-btn" href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2 MB Fixer &rarr;</a>
+            <a class="dq-quick-launch-btn" href="/uscis-pdf-prep-tool/">USCIS 6 MB / 12 MB Tool &rarr;</a>
+            <a class="dq-quick-launch-btn" href="/flatten-pdf-offline/">Offline PDF Flattener &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -282,6 +292,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=5.0" defer></script>
+  <script src="/assets/js/site.js?v=5.1" defer></script>
 </body>
 </html>

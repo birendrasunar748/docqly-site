@@ -1663,3 +1663,154 @@ p {
   margin: 0 auto;
 }
 
+/* ==========================================================================
+   v5.1 High-Converting Guide Top & Bottom Launch Tool Card
+   ========================================================================== */
+.dq-guide-sub {
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: var(--dq-ink-secondary);
+  max-width: 66ch;
+}
+
+@media (min-width: 768px) {
+  .dq-guide-sub {
+    font-size: 1.02rem;
+  }
+}
+
+.dq-launch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFF 60%, #ECFDF5 100%);
+  border: 1.5px solid #93C5FD;
+  box-shadow: 0 4px 16px -6px rgba(29, 78, 216, 0.16);
+  margin: 0 0 1.4rem;
+}
+
+.dq-launch-card-bottom {
+  margin: 1.75rem 0 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .dq-launch-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    gap: 20px;
+  }
+}
+
+.dq-launch-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.dq-launch-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dq-ok);
+  margin-bottom: 5px;
+}
+
+.dq-launch-card h2,
+.dq-launch-card h3 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: none;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  color: var(--dq-ink);
+}
+
+.dq-launch-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--dq-ink-secondary);
+}
+
+.dq-launch-card .dq-btn {
+  width: 100%;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .dq-launch-card .dq-btn {
+    width: auto;
+    min-width: 224px;
+  }
+}
+
+/* Guides Hub Top Quick Tool Launch Strip */
+.dq-quick-launch-strip {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--dq-bg);
+  border: 1px solid var(--dq-border);
+  border-radius: 16px;
+}
+
+.dq-quick-launch-label {
+  font-family: var(--dq-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dq-ok);
+  margin: 0 0 10px;
+}
+
+.dq-quick-launch-btns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .dq-quick-launch-btns {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+}
+
+.dq-quick-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1px solid var(--dq-primary-border);
+  color: var(--dq-primary);
+  font-family: var(--dq-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--dq-shadow-xs);
+  transition: background-color var(--dq-transition), border-color var(--dq-transition), transform var(--dq-transition);
+}
+
+.dq-quick-launch-btn:hover {
+  background: var(--dq-primary);
+  border-color: var(--dq-primary);
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+
