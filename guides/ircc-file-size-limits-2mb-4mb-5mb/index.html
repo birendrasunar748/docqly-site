@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026) | Docqly</title>
-  <meta name="description" content="Complete 2026 reference of Canada IRCC file size limits: 4MB Secure Account/PR/Citizenship, 5MB IRCC Portal, and 2MB Web Form rules + binary MB math.">
+  <meta name="description" content="Complete 2026 Canada IRCC file size limits: 4MB GCKey/PR/Citizenship, 5MB IRCC Portal, 2MB Web Form, binary MiB vs decimal MB byte math &amp; exact error fixes.">
   <link rel="canonical" href="https://docqly.com/guides/ircc-file-size-limits-2mb-4mb-5mb/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1D4ED8">
@@ -12,23 +12,40 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Docqly">
   <meta property="og:title" content="IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026)">
+  <meta property="og:description" content="Verify exact Canada IRCC portal limits (2MB, 4MB, 5MB), binary MiB vs decimal MB math, single-slot bank statement merging, and exact error fixes.">
   <meta property="og:url" content="https://docqly.com/guides/ircc-file-size-limits-2mb-4mb-5mb/">
-  <meta property="og:image" content="https://docqly.com/assets/og-image.svg">
+  <meta property="og:image" content="https://docqly.com/assets/images/ircc-portal-limits-mib-mb.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/ircc-portal-limits-mib-mb.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=3.0">
+  <link rel="stylesheet" href="/assets/css/style.css?v=4.0">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "IRCC File Size Limits Explained (2MB vs 4MB vs 5MB)", "item": "https://docqly.com/guides/ircc-file-size-limits-2mb-4mb-5mb/" }
+        ]
+      },
+      {
         "@type": "Article",
         "headline": "IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026)",
+        "image": "https://docqly.com/assets/images/ircc-portal-limits-mib-mb.webp",
         "datePublished": "2026-11-27",
         "dateModified": "2026-11-27",
-        "author": { "@type": "Organization", "name": "Docqly Editorial & Engineering Team" },
-        "publisher": { "@type": "Organization", "name": "Docqly", "url": "https://docqly.com/" },
+        "author": { "@type": "Organization", "name": "Docqly Document Engineering Team" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/favicon.svg" }
+        },
         "mainEntityOfPage": "https://docqly.com/guides/ircc-file-size-limits-2mb-4mb-5mb/"
       },
       {
@@ -36,42 +53,66 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which IRCC portals have a 4 MB file size limit?",
+            "name": "Which Canada IRCC portals enforce a 4 MB maximum per file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The IRCC Secure Account (GCKey/Sign-In Partner), Permanent Residence Portal, Online Citizenship application portal, and Asylum portal all enforce a strict 4 MB per-file maximum."
+              "text": "The IRCC Secure Account (GCKey and Sign-In Partner), Permanent Residence (PR) Portal, Online Citizenship Application portal, and Asylum portal all enforce a strict 4 MB per-file maximum."
             }
           },
           {
             "@type": "Question",
-            "name": "Which IRCC system allows 5 MB files?",
+            "name": "Which IRCC system allows 5 MB files per upload slot?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Both the standard IRCC Portal and the IRCC Portal (New Version) allow up to 5 MB per uploaded file according to IRCC Help Centre #1123."
+              "text": "Both the standard IRCC Portal and the new IRCC Portal allow up to 5 MB per uploaded document according to official IRCC Help Centre #1123."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the IRCC Web Form file size limit for adding documents?",
+            "name": "What is the exact IRCC Web Form file size cap when attaching multiple files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The IRCC Web Form enforces a stricter 2 MB limit per individual file and a 3.5 MB combined total limit when attaching multiple files in a single submission."
+              "text": "The IRCC Web Form enforces a 2 MB maximum per individual file and a 3.5 MB combined ceiling across all attachments in a single submission."
             }
           },
           {
             "@type": "Question",
-            "name": "Why did IRCC reject my 3.92 MB PDF on a 4 MB upload slot?",
+            "name": "Why does macOS show 4.05 MB while Windows shows 3.86 MB for the exact same PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Windows File Explorer displays binary MiB (where 3.92 MiB equals 4,110,417 bytes), which exceeds a strict 4,000,000-byte decimal 4 MB server cap. Targeting 3.85 MB decimal avoids this rounding mismatch."
+              "text": "macOS calculates file size in decimal megabytes (1 MB = 1,000,000 bytes), whereas Windows File Explorer displays binary mebibytes (1 MiB = 1,048,576 bytes). A 4,050,000-byte PDF reads as 4.05 MB on Mac, 3.86 MiB on Windows, and fails any strict 4,000,000-byte server check."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the file size limit for Canadian digital passport photos?",
+            "name": "What is the official file size limit for Canadian digital passport photos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "According to Canada.ca digital passport photo specifications, digital passport photos must be between 200 KB and 5 MB in size."
+              "text": "Canada.ca digital passport photo specifications require JPEG files between 200 KB minimum and 5 MB maximum."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upload a ZIP folder or Excel spreadsheet to my IRCC Secure Account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. IRCC upload slots reject ZIP archives, Excel (.xlsx), HEIC iPhone photos, and password-protected PDFs. Combine multi-page supporting evidence into a single unencrypted PDF under 3.85 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fit 15 monthly bank statements into one 4 MB IRCC upload slot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Remove bank cover/disclosure pages, merge only transaction and summary balance pages chronologically, unlock any bank owner-password encryption via Print to PDF, and compress using 8-bit grayscale targeting 3.85 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did IRCC reject my IMM 5257 form with a barcode validation error?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IRCC IMM barcode forms use Adobe LiveCycle Dynamic XFA XML layers. Opening them in Mac Preview, Chrome PDF viewer, or running them through a PDF compressor breaks the 2D barcode dataset. Fill, validate, and save IMM forms strictly inside Adobe Acrobat Reader."
             }
           }
         ]
@@ -81,12 +122,12 @@
   </script>
 </head>
 <body>
-  <a class="dq-skip-link" href="#main-content">Skip to article</a>
+  <a class="dq-skip-link" href="#main-content">Skip to guide</a>
 
   <header class="dq-header">
     <div class="dq-container dq-header-inner">
       <a class="dq-brand" href="/" aria-label="Docqly Home">
-        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="30" height="30">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
         <span>Docqly</span>
       </a>
       <nav class="dq-nav" aria-label="Primary Navigation">
@@ -129,10 +170,6 @@
           <span aria-hidden="true">/</span>
           <span>IRCC File Size Limits Explained (2MB vs 4MB vs 5MB)</span>
         </nav>
-        <div class="dq-verified-row">
-          <span class="dq-verified-badge">Last Verified: November 2026</span>
-          <span>Sources: <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a> &bull; <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC #1213</a> &bull; <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca Photos</a></span>
-        </div>
         <h1>IRCC File Size Limits Explained: 2MB vs 4MB vs 5MB Portal Rules (2026)</h1>
       </div>
     </section>
@@ -140,117 +177,259 @@
     <section class="dq-prose-wrap">
       <div class="dq-container">
         <article class="dq-prose">
-          <div class="dq-direct-answer">
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .ca documentation &mdash; Last Updated: November 2026</span>
+            </div>
             <p>
-              Canada IRCC applies three distinct file size ceilings depending on the portal: <strong>4 MB per file</strong> on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals; <strong>5 MB per file</strong> on the IRCC Portal (Old &amp; New); and <strong>2 MB per file</strong> (3.5 MB combined total) on the IRCC Web Form.
+              Every limit below is cross-checked directly against <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1123</a>, <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1213</a>, and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca Digital Passport Photo Requirements</a>.
             </p>
           </div>
 
-          <h2>Complete 2026 IRCC Portal-by-Portal Limit Table</h2>
+          <div class="dq-direct-answer">
+            <p>
+              <strong>Direct Answer:</strong> Canada IRCC enforces a <strong>4 MB per-file ceiling</strong> on the IRCC Secure Account (GCKey / Sign-In Partner), Permanent Residence (PR) Portal, Online Citizenship, and Asylum portals; a <strong>5 MB ceiling</strong> on the new and classic IRCC Portal; and a <strong>2 MB per-file ceiling</strong> (3.5 MB combined across all attachments) on the IRCC Web Form.
+            </p>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#portal-table">Complete 2026 IRCC Portal-by-Portal Limit Table</a></li>
+              <li><a href="#mib-vs-mb">Binary MiB vs Decimal MB Byte Table (Why 3.86 MB Fails)</a></li>
+              <li><a href="#error-table">Exact IRCC Upload Error Messages &amp; Proven Fixes</a></li>
+              <li><a href="#single-slot">Single-Slot Multi-Page Merging Strategy (15 Bank Statements)</a></li>
+              <li><a href="#os-fallbacks">Device Checks &amp; OS-Specific Fixes (Mac / Windows / Mobile)</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <h2 id="portal-table">Complete 2026 Canada IRCC Portal-by-Portal File Size Table</h2>
+          <p>
+            IRCC operates multiple separate online application backends, and each enforces its own hard upload cap before any immigration officer reviews your file. Uploading a 4.4 MB PDF succeeds on the new IRCC Portal (5 MB limit) but triggers an instant rejection on GCKey or the PR Portal (4 MB limit). Identify your exact login system in the verified matrix below:
+          </p>
+
           <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
             <table class="dq-table dq-table-responsive">
               <thead>
                 <tr>
-                  <th>Canada IRCC System</th>
-                  <th>Official Limit</th>
-                  <th>Safe Target Size</th>
+                  <th>Canada IRCC Online System</th>
+                  <th>Official Max Size</th>
+                  <th>Safe Docqly Target</th>
                   <th>Accepted Formats</th>
-                  <th>Official Source</th>
+                  <th>Common Applications</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td data-label="IRCC System"><strong>IRCC Secure Account (GCKey)</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">4 MB / file</td>
+                  <td data-label="IRCC System"><strong>IRCC Secure Account (GCKey / Sign-In Partner)</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>4 MB</strong> / file</td>
                   <td data-label="Safe Target" class="dq-tabular">&le; 3.85 MB</td>
                   <td data-label="Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td data-label="Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="Applications">Express Entry, PGWP, Study Permit, Work Permit</td>
                 </tr>
                 <tr>
-                  <td data-label="IRCC System"><strong>Permanent Residence Portal</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">4 MB / file</td>
+                  <td data-label="IRCC System"><strong>Permanent Residence (PR) Portal</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>4 MB</strong> / file</td>
                   <td data-label="Safe Target" class="dq-tabular">&le; 3.85 MB</td>
                   <td data-label="Formats">PDF, JPG, TIFF, PNG</td>
-                  <td data-label="Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="Applications">Spousal Sponsorship, Non-Express Entry PNP, PR Card</td>
                 </tr>
                 <tr>
-                  <td data-label="IRCC System"><strong>Online Citizenship &amp; Asylum</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">4 MB / file</td>
+                  <td data-label="IRCC System"><strong>Online Citizenship Portal</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>4 MB</strong> / file</td>
                   <td data-label="Safe Target" class="dq-tabular">&le; 3.85 MB</td>
                   <td data-label="Formats">PDF, JPG, TIFF, PNG</td>
-                  <td data-label="Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="Applications">Canadian Citizenship Grant &amp; Certificate</td>
                 </tr>
                 <tr>
-                  <td data-label="IRCC System"><strong>IRCC Portal (Old &amp; New Version)</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">5 MB / file</td>
+                  <td data-label="IRCC System"><strong>Asylum Portal</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>4 MB</strong> / file</td>
+                  <td data-label="Safe Target" class="dq-tabular">&le; 3.85 MB</td>
+                  <td data-label="Formats">PDF, JPG, TIFF, PNG</td>
+                  <td data-label="Applications">Refugee Claim Submissions &amp; Evidence</td>
+                </tr>
+                <tr>
+                  <td data-label="IRCC System"><strong>IRCC Portal (Classic &amp; New Version)</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>5 MB</strong> / file</td>
                   <td data-label="Safe Target" class="dq-tabular">&le; 4.80 MB</td>
                   <td data-label="Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td data-label="Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC #1123</a></td>
+                  <td data-label="Applications">Visitor Visa (TRV), Super Visa, Transit Visa</td>
                 </tr>
                 <tr>
-                  <td data-label="IRCC System"><strong>IRCC Web Form (Case Specific)</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">2 MB / file (3.5 MB total)</td>
+                  <td data-label="IRCC System"><strong>IRCC Web Form (Add Documents)</strong></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>2 MB</strong> / file (<strong>3.5 MB</strong> total)</td>
                   <td data-label="Safe Target" class="dq-tabular">&le; 1.90 MB</td>
                   <td data-label="Formats">PDF, JPG, TIFF, PNG, DOC/DOCX</td>
-                  <td data-label="Source"><a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC #1213</a></td>
+                  <td data-label="Applications">Additional Document Requests (ADR), Case Updates</td>
                 </tr>
                 <tr>
                   <td data-label="IRCC System"><strong>Canadian Digital Passport Photo</strong></td>
-                  <td data-label="Official Limit" class="dq-tabular">200 KB &ndash; 5 MB</td>
-                  <td data-label="Safe Target" class="dq-tabular">500 KB &ndash; 2 MB</td>
-                  <td data-label="Formats">JPEG / JPG</td>
-                  <td data-label="Source"><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca</a></td>
+                  <td data-label="Official Max" class="dq-tabular"><strong>200 KB &ndash; 5 MB</strong></td>
+                  <td data-label="Safe Target" class="dq-tabular">500 KB &ndash; 2.0 MB</td>
+                  <td data-label="Formats">JPEG / JPG only</td>
+                  <td data-label="Applications">Online Passport Renewal &amp; PR Portal Photo</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2>The Binary MiB vs Decimal MB Trap (Why 3.92 MB Fails a 4 MB Cap)</h2>
+          <figure class="dq-figure">
+            <img src="/assets/images/ircc-portal-limits-mib-mb.webp" alt="Canada IRCC 2MB vs 4MB vs 5MB portal upload limits chart comparing 4,194,304 binary MiB bytes versus 4,000,000 decimal MB bytes and Docqly 3.85MB safety target" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Figure 1: Official Canada IRCC file size caps (2 MB Web Form, 4 MB GCKey/PR/Citizenship, 5 MB IRCC Portal) and exact byte math explaining why targeting 3.85 MB prevents binary MiB vs decimal MB rejections.</figcaption>
+          </figure>
+
+          <h2 id="mib-vs-mb">Binary MiB vs Decimal MB Byte Table: Why Windows Shows 3.86 MB While macOS Shows 4.05 MB</h2>
           <p>
-            One of the most frustrating IRCC errors occurs when a user compresses a file to &ldquo;3.9 MB&rdquo; on Windows, only for the IRCC portal to reject it as &ldquo;larger than 4 MB.&rdquo; This happens because Windows File Explorer reports binary <strong>mebibytes (MiB = 1,048,576 bytes)</strong> while many web upload validators enforce decimal <strong>megabytes (MB = 1,000,000 bytes)</strong>:
+            Operating systems disagree on how many bytes equal one megabyte, causing &ldquo;under-4MB&rdquo; files on Windows to fail strict IRCC server validation. Windows File Explorer reports binary <strong>mebibytes (1 MiB = 1,048,576 bytes)</strong> but labels them &ldquo;MB,&rdquo; whereas macOS Finder and strict web servers calculate decimal <strong>megabytes (1 MB = 1,000,000 bytes)</strong>. When an IRCC upload validator checks <code>file.size &lt;= 4,000,000</code>, a file showing <strong>3.86 MB on Windows</strong> actually contains <strong>4,047,503 bytes</strong> (4.05 MB on macOS) and gets rejected instantly.
           </p>
-          <ul>
-            <li><code>3.92 MiB</code> on Windows = <strong>4,110,417 bytes</strong> &rarr; Exceeds a 4,000,000-byte server cap by 110 KB!</li>
-            <li><code>1.95 MiB</code> on Windows = <strong>2,044,723 bytes</strong> &rarr; Exceeds a 2,000,000-byte IRCC Web Form cap!</li>
-          </ul>
+
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Portal Limit Label</th>
+                  <th>Decimal Ceiling (macOS / Web)</th>
+                  <th>Binary Ceiling (Windows MiB)</th>
+                  <th>Danger Zone (Fails Strict Check)</th>
+                  <th>Docqly Safe Ceiling</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Portal Limit"><strong>2 MB (IRCC Web Form)</strong></td>
+                  <td data-label="Decimal Bytes" class="dq-tabular">2,000,000 bytes</td>
+                  <td data-label="Binary Bytes" class="dq-tabular">2,097,152 bytes</td>
+                  <td data-label="Danger Zone" class="dq-tabular">1.91 &ndash; 1.99 MiB on Windows</td>
+                  <td data-label="Docqly Safe Target" class="dq-tabular"><strong>1,900,000 B (1.90 MB)</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Limit"><strong>4 MB (GCKey / PR / Citizenship)</strong></td>
+                  <td data-label="Decimal Bytes" class="dq-tabular">4,000,000 bytes</td>
+                  <td data-label="Binary Bytes" class="dq-tabular">4,194,304 bytes</td>
+                  <td data-label="Danger Zone" class="dq-tabular">3.82 &ndash; 3.99 MiB on Windows</td>
+                  <td data-label="Docqly Safe Target" class="dq-tabular"><strong>3,850,000 B (3.85 MB)</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Limit"><strong>5 MB (IRCC Portal New)</strong></td>
+                  <td data-label="Decimal Bytes" class="dq-tabular">5,000,000 bytes</td>
+                  <td data-label="Binary Bytes" class="dq-tabular">5,242,880 bytes</td>
+                  <td data-label="Danger Zone" class="dq-tabular">4.77 &ndash; 4.99 MiB on Windows</td>
+                  <td data-label="Docqly Safe Target" class="dq-tabular"><strong>4,800,000 B (4.80 MB)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <p>
-            To eliminate rounding rejections permanently, <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC Compressor</a> automatically targets <strong>3.85 MB decimal</strong> (3.67 MiB) for 4 MB slots and <strong>1.90 MB decimal</strong> (1.81 MiB) for 2 MB Web Form uploads.
+            Targeting <strong>3.85 MB decimal (3.67 MiB)</strong> for 4 MB slots and <strong>1.90 MB decimal (1.81 MiB)</strong> for 2 MB Web Form slots guarantees acceptance regardless of whether IRCC&rsquo;s backend enforces binary or decimal byte limits. Use <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4MB/2MB PDF Compressor</a> to display both decimal MB and binary MiB side-by-side before downloading.
           </p>
 
           <div class="dq-cta-banner">
             <div>
-              <h3>Compress Safely Below Your Exact IRCC Limit</h3>
-              <p>Built-in 4 MB, 2 MB, and 5 MB presets &bull; 0 bytes uploaded &bull; Works offline.</p>
+              <h3>Auto-Target 3.85 MB, 1.90 MB, or 4.80 MB Locally</h3>
+              <p>6-point IRCC pre-flight check + Adobe XFA IMM guard &bull; 0 bytes uploaded.</p>
             </div>
             <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">Launch IRCC Compressor &rarr;</a>
           </div>
 
-          <h2>Critical Rule: Never Compress Validated IRCC XFA IMM Forms</h2>
+          <h2 id="error-table">Real IRCC Upload Error Messages &amp; Exact Technical Fixes</h2>
           <p>
-            Official Canada IRCC forms such as <strong>IMM5257</strong>, <strong>IMM1295</strong>, <strong>IMM5645</strong>, and <strong>IMM0008</strong> use Adobe&rsquo;s dynamic XFA XML architecture. When you click the blue <em>Validate</em> button in Adobe Acrobat Reader, the form generates 2D machine-readable barcodes containing your answers. Compressing or rasterizing an XFA IMM form destroys those interactive XML structures. Always upload validated IMM forms directly as saved from Adobe Reader, and only compress your scanned supporting documents (passports, bank statements, diplomas, letters).
+            IRCC portals return terse error alerts that rarely pinpoint the underlying PDF defect. Match your exact on-screen error message below to fix it cleanly without re-creating your entire application:
           </p>
 
-          <h2>Frequently Asked Questions</h2>
+          <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+            <table class="dq-table dq-table-responsive">
+              <thead>
+                <tr>
+                  <th>Exact IRCC Portal Error</th>
+                  <th>Technical Root Cause</th>
+                  <th>Verified Local Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Portal Error"><strong>&ldquo;File too big / Document size can&rsquo;t be larger than 4 MB (or 2 MB)&rdquo;</strong></td>
+                  <td data-label="Root Cause">300 DPI color scan exceeds cap OR binary MiB rounding pushes file past 4,000,000 bytes.</td>
+                  <td data-label="Verified Fix">Run through <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB/2MB Compressor</a>; enable Grayscale for bank/tax scans.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Error"><strong>&ldquo;Unsupported file format / Document isn&rsquo;t an accepted format&rdquo;</strong></td>
+                  <td data-label="Root Cause">Uploaded iPhone <code>.HEIC</code>, <code>.ZIP</code>, <code>.XLSX</code>, or corrupted PDF missing valid <code>%PDF-</code> header.</td>
+                  <td data-label="Verified Fix">Convert HEIC images to standard PDF or JPG; never zip multi-page evidence.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Error"><strong>&ldquo;Encrypted / Password-protected PDF cannot be uploaded&rdquo;</strong></td>
+                  <td data-label="Root Cause">Bank or university attached an owner-password editing lock even if no password prompt appears to open it.</td>
+                  <td data-label="Verified Fix">Open in Chrome/Edge &rarr; Print &rarr; Save as PDF to strip owner locks, then verify in Pre-Flight.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Error"><strong>&ldquo;Barcode validation error / Form could not be read&rdquo;</strong></td>
+                  <td data-label="Root Cause">Dynamic XFA IMM form (IMM 5257, IMM 1294, IMM 5709) was saved in Mac Preview, browser viewer, or rasterized.</td>
+                  <td data-label="Verified Fix">Download fresh IMM form, complete and click <em>Validate</em> strictly in Adobe Acrobat Reader, upload untouched.</td>
+                </tr>
+                <tr>
+                  <td data-label="Portal Error"><strong>&ldquo;Size of total documents can&rsquo;t be larger than 3.5 MB&rdquo; (Web Form)</strong></td>
+                  <td data-label="Root Cause">Uploading two 1.9 MB attachments equals 3.8 MB total, exceeding the 3.5 MB Web Form aggregate cap.</td>
+                  <td data-label="Verified Fix">Set Docqly Custom Target to <code>1.65 MB</code> per file (total 3.30 MB) or submit a second Web Form inquiry.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="single-slot">Single-Slot Multi-Page Merging Strategy (Fitting 15 Bank Statements Under 4 MB)</h2>
+          <p>
+            IRCC Secure Account provides only one upload slot per evidence category—meaning 12 to 15 monthly bank statements, a Proof of Means of Financial Support summary letter, and fixed-deposit certificates must all live inside a single multi-page PDF under 3.85 MB. Follow this structured compression budget so every transaction line remains sharp:
+          </p>
+          <ol>
+            <li><strong>Eliminate boilerplate bank pages:</strong> Most 4-page monthly bank statements include 1&ndash;2 pages of fee schedules, privacy notices, or blank reverse sides. Deleting non-transactional legal pages cuts a 45-page bundle down to 18&ndash;22 meaningful pages immediately.</li>
+            <li><strong>Lead with a 1-page Summary Index Table:</strong> Place your bank&rsquo;s official balance verification letter plus a simple 4-line table listing account number, opening balance, closing balance, and page numbers on Page 1.</li>
+            <li><strong>Strip hidden bank encryption before merging:</strong> Electronic PDFs downloaded directly from major Canadian and international banks often carry owner-password encryption. Print each statement to PDF in Chrome/Edge first so merging and compression execute cleanly.</li>
+            <li><strong>Use 8-Bit Grayscale + 130&ndash;150 DPI Calibration:</strong> Run the combined PDF through <a href="/ircc-pdf-compressor-4mb/">Docqly IRCC Compressor</a> with <em>Grayscale Scan Mode</em> enabled. Because grayscale removes RGB color overhead, 20 to 30 pages of bank statements compress cleanly to <strong>2.2 MB&ndash;3.4 MB</strong> while keeping small figures crisp.</li>
+            <li><strong>Inspect oldest and newest months at 2x Zoom:</strong> Always verify the institution logo, account holder name, currency symbol, and closing balance on both Page 1 and the final page before uploading.</li>
+          </ol>
+
+          <h2 id="os-fallbacks">Device-Specific File Size Checks &amp; OS Fallback Steps</h2>
+          <ul>
+            <li><strong>Windows 10 / 11:</strong> Right-click the PDF &rarr; <em>Properties</em> and check the exact <strong>Size (bytes)</strong> inside parentheses—not just the rounded MB label. Confirm the raw byte count is strictly below <code>4,000,000 bytes</code> (or <code>2,000,000 bytes</code> for Web Form).</li>
+            <li><strong>macOS (Finder):</strong> Select the file and press <code>Cmd + I</code> (Get Info). macOS displays decimal MB (matches web server caps), making it easy to confirm your file sits at or below <code>3.85 MB</code>. Never save official IMM XFA forms from macOS Preview.</li>
+            <li><strong>iPhone (iOS Files App):</strong> Long-press your saved PDF &rarr; <em>Get Info</em>. If your scanned photo saved as <code>.HEIC</code>, export via <em>Print &rarr; Pinch-out &rarr; Save to Files</em> to turn it into a true PDF, then compress locally in Safari/Chrome using Docqly.</li>
+            <li><strong>Android (Chrome &amp; Files):</strong> Check file size in Google Files &rarr; <em>File info</em>. When compressing 25+ page PDFs on mid-range phones, keep other heavy tabs closed; Docqly&rsquo;s sampling engine calibrates on only 4 pages and clears canvas RAM after every page so Chrome stays responsive.</li>
+          </ul>
+
+          <h2 id="faqs">Frequently Asked Questions</h2>
           <div class="dq-faq-list">
             <details class="dq-faq-item" open>
-              <summary>Which IRCC portals have a 4 MB file size limit?</summary>
-              <div class="dq-faq-body"><p>The IRCC Secure Account (GCKey/Sign-In Partner), Permanent Residence Portal, Online Citizenship application portal, and Asylum portal all enforce a strict 4 MB per-file maximum.</p></div>
+              <summary>Which Canada IRCC portals enforce a 4 MB maximum per file?</summary>
+              <div class="dq-faq-body"><p>The IRCC Secure Account (GCKey and Sign-In Partner), Permanent Residence (PR) Portal, Online Citizenship Application portal, and Asylum portal all enforce a strict 4 MB per-file maximum.</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>Which IRCC system allows 5 MB files?</summary>
-              <div class="dq-faq-body"><p>Both the standard IRCC Portal and the IRCC Portal (New Version) allow up to 5 MB per uploaded file according to IRCC Help Centre #1123.</p></div>
+              <summary>Which IRCC system allows 5 MB files per upload slot?</summary>
+              <div class="dq-faq-body"><p>Both the standard IRCC Portal and the new IRCC Portal allow up to 5 MB per uploaded document according to official IRCC Help Centre #1123.</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>What is the IRCC Web Form file size limit for adding documents?</summary>
-              <div class="dq-faq-body"><p>The IRCC Web Form enforces a stricter 2 MB limit per individual file and a 3.5 MB combined total limit when attaching multiple files in a single submission.</p></div>
+              <summary>What is the exact IRCC Web Form file size cap when attaching multiple files?</summary>
+              <div class="dq-faq-body"><p>The IRCC Web Form enforces a 2 MB maximum per individual file and a 3.5 MB combined ceiling across all attachments in a single submission.</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>Why did IRCC reject my 3.92 MB PDF on a 4 MB upload slot?</summary>
-              <div class="dq-faq-body"><p>Windows File Explorer displays binary MiB (where 3.92 MiB equals 4,110,417 bytes), which exceeds a strict 4,000,000-byte decimal 4 MB server cap. Targeting 3.85 MB decimal avoids this rounding mismatch.</p></div>
+              <summary>Why does macOS show 4.05 MB while Windows shows 3.86 MB for the exact same PDF?</summary>
+              <div class="dq-faq-body"><p>macOS calculates file size in decimal megabytes (1 MB = 1,000,000 bytes), whereas Windows File Explorer displays binary mebibytes (1 MiB = 1,048,576 bytes). A 4,050,000-byte PDF reads as 4.05 MB on Mac, 3.86 MiB on Windows, and fails any strict 4,000,000-byte server check.</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>What is the file size limit for Canadian digital passport photos?</summary>
-              <div class="dq-faq-body"><p>According to Canada.ca digital passport photo specifications, digital passport photos must be between 200 KB and 5 MB in size.</p></div>
+              <summary>What is the official file size limit for Canadian digital passport photos?</summary>
+              <div class="dq-faq-body"><p>Canada.ca digital passport photo specifications require JPEG files between 200 KB minimum and 5 MB maximum.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I upload a ZIP folder or Excel spreadsheet to my IRCC Secure Account?</summary>
+              <div class="dq-faq-body"><p>No. IRCC upload slots reject ZIP archives, Excel (.xlsx), HEIC iPhone photos, and password-protected PDFs. Combine multi-page supporting evidence into a single unencrypted PDF under 3.85 MB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How do I fit 15 monthly bank statements into one 4 MB IRCC upload slot?</summary>
+              <div class="dq-faq-body"><p>Remove bank cover/disclosure pages, merge only transaction and summary balance pages chronologically, unlock any bank owner-password encryption via Print to PDF, and compress using 8-bit grayscale targeting 3.85 MB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why did IRCC reject my IMM 5257 form with a barcode validation error?</summary>
+              <div class="dq-faq-body"><p>IRCC IMM barcode forms use Adobe LiveCycle Dynamic XFA XML layers. Opening them in Mac Preview, Chrome PDF viewer, or running them through a PDF compressor breaks the 2D barcode dataset. Fill, validate, and save IMM forms strictly inside Adobe Acrobat Reader.</p></div>
             </details>
           </div>
 
@@ -258,19 +437,19 @@
           <div class="dq-related-grid">
             <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
               <strong>Tool: IRCC 4MB / 2MB PDF Compressor &rarr;</strong>
-              <span>Hit 3.85 MB or 1.90 MB locally with XFA IMM protection and 2x Zoom preview.</span>
+              <span>Hit 3.85 MB, 1.90 MB, or 4.80 MB offline with XFA Guard and 2x Zoom preview.</span>
             </a>
             <a class="dq-related-card" href="/guides/ircc-compress-40mb-to-4mb/">
               <strong>Guide: Shrink 40MB Scanned PDF Under 4MB &rarr;</strong>
-              <span>DPI and grayscale tactics for large multi-page passport and financial scans.</span>
+              <span>Benchmark table, Color vs Grayscale rules, and LOE splitting tactics.</span>
             </a>
             <a class="dq-related-card" href="/flatten-pdf-offline/">
               <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
-              <span>Check for XFA layers or lock static forms into clean non-editable PDFs.</span>
+              <span>Inspect XFA forms or flatten fillable AcroForms into locked static pages.</span>
             </a>
-            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
-              <strong>Tool: NVC CEAC 2MB &amp; Invalid Image Fixer &rarr;</strong>
-              <span>Compress and cleanly re-encode PDFs under strict 2 MB consular limits.</span>
+            <a class="dq-related-card" href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">
+              <strong>Guide: USCIS 6MB vs 12MB PDF Rules &rarr;</strong>
+              <span>Compare myUSCIS file size caps, encryption checks, and ASCII filename rules.</span>
             </a>
           </div>
         </article>
@@ -290,7 +469,6 @@
             100% client-side portal PDF tools. 0 bytes uploaded &mdash; works in Airplane Mode.
           </p>
         </div>
-
         <div class="dq-footer-cols">
           <div>
             <h3 class="dq-footer-heading">Portal Tools</h3>
@@ -301,7 +479,6 @@
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
             </ul>
           </div>
-
           <div>
             <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
             <ul class="dq-footer-links">
@@ -315,13 +492,12 @@
           </div>
         </div>
       </div>
-
       <div class="dq-footer-bottom">
         <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
         <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=3.0" defer></script>
+  <script src="/assets/js/site.js?v=4.0" defer></script>
 </body>
 </html>

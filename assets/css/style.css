@@ -138,6 +138,8 @@ code {
   padding: 2px 6px;
   border-radius: 6px;
   color: var(--dq-ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .dq-sr-only {
@@ -1083,12 +1085,145 @@ p {
   margin-bottom: 0.75rem;
   padding-top: 1.35rem;
   border-top: 1px solid var(--dq-border);
+  scroll-margin-top: 76px;
+}
+
+.dq-prose h3 {
+  font-size: 1.05rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 76px;
 }
 
 .dq-prose h2:first-child {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
+}
+
+/* Editorial Verification Box */
+.dq-editorial-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--dq-ok-soft);
+  border: 1px solid var(--dq-ok-border);
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--dq-ink);
+}
+
+.dq-editorial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--dq-ok);
+}
+
+.dq-editorial-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--dq-ink-secondary);
+}
+
+/* Mobile-Friendly Jump-to-Section Table of Contents */
+.dq-toc {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--dq-bg);
+  border: 1px solid var(--dq-border);
+  margin-bottom: 1.5rem;
+}
+
+.dq-toc-title {
+  font-family: var(--dq-font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dq-ink);
+  margin: 0 0 10px;
+}
+
+.dq-toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .dq-toc ol {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 20px;
+  }
+}
+
+.dq-toc li {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.dq-toc a {
+  color: var(--dq-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dq-toc a:hover {
+  color: var(--dq-primary);
+  text-decoration: underline;
+}
+
+/* Structured Checklist Box */
+.dq-checklist-box {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--dq-surface-subtle);
+  border: 1px solid var(--dq-border);
+  margin: 1.25rem 0;
+}
+
+.dq-checklist-box h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.dq-checklist-box ul {
+  margin-bottom: 0;
+}
+
+/* Technical Diagram Figures (Responsive WebP) */
+.dq-figure {
+  margin: 1.5rem 0;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--dq-border);
+  border-radius: 14px;
+  box-shadow: var(--dq-shadow-sm);
+}
+
+.dq-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dq-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--dq-ink-muted);
+  text-align: center;
 }
 
 .dq-prose ul,
