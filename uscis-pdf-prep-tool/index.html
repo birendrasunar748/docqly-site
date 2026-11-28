@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>USCIS PDF Prep Tool — 6MB/12MB Compressor &amp; Filename Cleaner | Docqly</title>
+  <title>USCIS PDF Prep Tool — 6MB/12MB &amp; Filename Fix | Docqly</title>
   <meta name="description" content="Prepare PDFs for USCIS online filing (6 MB OPT &amp; 12 MB limits). Clean blocked filename symbols, check password locks, and shrink files on your device.">
   <link rel="canonical" href="https://docqly.com/uscis-pdf-prep-tool/">
   <link rel="manifest" href="/manifest.json">
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="USCIS PDF Prep Tool (6MB/12MB &amp; Clean Filename)">
+  <meta property="og:title" content="USCIS PDF Prep Tool — 6MB/12MB &amp; Filename Fix">
   <meta property="og:description" content="Clean blocked filename symbols, lock fillable forms, and shrink PDFs under 6 MB or 12 MB for USCIS right on your device.">
   <meta property="og:url" content="https://docqly.com/uscis-pdf-prep-tool/">
   <meta property="og:image" content="https://docqly.com/assets/og-image.png">
@@ -27,12 +27,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.1">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "USCIS PDF Prep Tool", "item": "https://docqly.com/uscis-pdf-prep-tool/" }
+        ]
+      },
       {
         "@type": "WebApplication",
         "name": "Docqly USCIS PDF Pre-Flight Checker, Flattener & Compressor (6MB/12MB)",
@@ -105,6 +112,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
   <a class="dq-skip-link" href="#main-content">Skip to USCIS PDF Prep Tool</a>
 
   <header class="dq-header">
@@ -235,12 +243,12 @@
               </div>
 
               <div id="dq-lock-alert" class="dq-lock-alert" role="alert">
-                <h3>Password-Protected PDF</h3>
+                <p class="dq-alert-title">Password-Protected PDF</p>
                 <p>USCIS rejects password-protected PDFs. Open this file in Chrome, choose Print &rarr; Save as PDF to unlock it, then select it again.</p>
               </div>
 
               <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
-                <h3>Official Interactive Form Detected</h3>
+                <p class="dq-alert-title">Official Interactive Form Detected</p>
                 <p>This PDF uses interactive form barcode data. Confirm below only if you want a flattened static copy for supporting evidence.</p>
                 <label class="dq-xfa-confirm">
                   <input id="dq-xfa-confirm-checkbox" type="checkbox">
@@ -301,7 +309,7 @@
 
                   <div class="dq-preflight">
                     <div class="dq-preflight-head">
-                      <h3>File Check (Size, Password &amp; Form)</h3>
+                      <p class="dq-preflight-title">File Check (Size, Password &amp; Form)</p>
                     </div>
                     <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
                   </div>
@@ -315,7 +323,7 @@
 
               <div id="dq-result-panel" class="dq-result-panel">
                 <div class="dq-result-simple">
-                  <h2 id="dq-result-headline" class="dq-result-headline">Ready!</h2>
+                  <p id="dq-result-headline" class="dq-result-headline" role="status" aria-live="polite">Ready!</p>
                   <p id="dq-result-sub" class="dq-result-sub">Filename cleaned and size ready for USCIS upload.</p>
                   <div class="dq-download-row">
                     <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="uscis_docqly.pdf">Download PDF</a>
@@ -455,13 +463,11 @@
             <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
             <span>Docqly</span>
           </a>
-          <p class="dq-footer-desc">
-            Private, on-device PDF tools for immigration portals. Files never leave your device.
-          </p>
+          <p class="dq-footer-desc">Private, on-device PDF tools for immigration portals. Files never leave your device.</p>
         </div>
         <div class="dq-footer-cols">
           <div>
-            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <p class="dq-footer-heading">Portal Tools</p>
             <ul class="dq-footer-links">
               <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
               <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
@@ -471,7 +477,7 @@
             </ul>
           </div>
           <div>
-            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
             <ul class="dq-footer-links">
               <li><a href="/guides/">All Portal Guides</a></li>
               <li><a href="/about/">About Docqly</a></li>
@@ -492,7 +498,7 @@
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=6.1" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=6.1" defer></script>
+  <script src="/assets/js/site.js?v=6.3" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=6.3" defer></script>
 </body>
 </html>

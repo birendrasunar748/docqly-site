@@ -13,7 +13,7 @@
   var PRESET_DEFS = {
     'merge-ircc-4mb': { label: 'Safe under 4 MB', portalHardBytes: 4000000, targetBytes: 3850000, forceRebuild: false },
     'merge-nvc-2mb': { label: 'Safe under 2 MB', portalHardBytes: 2000000, targetBytes: 1900000, forceRebuild: true },
-    'merge-uscis-6mb': { label: 'Safe under 6 MB', portalHardBytes: 6000000, targetBytes: 5850000, forceRebuild: false },
+    'merge-uscis-6mb': { label: 'Safe under 6 MB', portalHardBytes: 6000000, targetBytes: 5750000, forceRebuild: false },
     'merge-ircc-5mb': { label: 'Safe under 5 MB', portalHardBytes: 5000000, targetBytes: 4800000, forceRebuild: false }
   };
 
@@ -34,7 +34,6 @@
     previewBaseCssWidth: 320,
     isProcessing: false,
     cancelRequested: false,
-    totalLocalBytes: 0,
     dragSrcIndex: -1
   };
 
@@ -427,8 +426,8 @@
         ? { status: 'fail', label: 'LOCKED', title: 'Password Check', detail: 'Remove the password-locked PDF before merging.' }
         : { status: 'pass', label: 'OK', title: 'Password Check', detail: 'All files are unlocked.' });
       checks.push(totals.anyXfa
-        ? { status: 'fail', label: 'XFA', title: 'Official IRCC Form Check', detail: 'Interactive IRCC IMM form detected. See warning above.' }
-        : { status: 'pass', label: 'OK', title: 'Official IRCC Form Check', detail: 'No locked XFA barcode forms found.' });
+        ? { status: 'fail', label: 'XFA', title: 'XFA / Dynamic Form Check', detail: 'Dynamic XFA barcode form detected. See warning above.' }
+        : { status: 'pass', label: 'OK', title: 'XFA / Dynamic Form Check', detail: 'No locked XFA barcode forms found.' });
       checks.push(totals.totalFormFields > 0
         ? { status: 'warn', label: 'LOCK', title: 'Fillable Fields', detail: totals.totalFormFields + ' editable field(s) will be locked into clean pages.' }
         : { status: 'pass', label: 'OK', title: 'Fillable Fields', detail: 'No editable form fields found.' });
@@ -457,7 +456,7 @@
     }
 
     var localEl = $('dq-proof-bytes-local');
-    if (localEl) localEl.textContent = formatBytesExact(state.totalLocalBytes) + ' on your device';
+    if (localEl) localEl.textContent = formatBytesExact(totals.totalBytes) + ' on your device';
     updatePrimaryButtonState();
   }
 
@@ -513,7 +512,6 @@
         continue;
       }
       var bytes = new Uint8Array(buf);
-      state.totalLocalBytes += bytes.length;
 
       if (isImg) {
         try {
@@ -1006,13 +1004,21 @@
     var origStr = formatBytes(totals.totalBytes);
     var outStr = formatBytes(outSize);
     var meetsLimit = outSize <= state.preset.portalHardBytes;
+    var fileWord = totals.count === 1 ? 'file' : 'files';
+    var pageWord = totals.totalPages === 1 ? 'page' : 'pages';
+    var grewSmallVector = meetsLimit && outSize > totals.totalBytes;
 
     headline.textContent = meetsLimit
-      ? 'Merged ' + totals.count + ' files (' + totals.totalPages + ' pages): ' + origStr + ' → ' + outStr + ' • Ready!'
+      ? 'Merged ' + totals.count + ' ' + fileWord + ' (' + totals.totalPages + ' ' + pageWord + '): ' + origStr + ' → ' + outStr + ' • Ready!'
       : 'Merged: ' + origStr + ' → ' + outStr + ' (Try Black & White Mode)';
-    sub.textContent = meetsLimit
-      ? 'Safely under the portal limit. Tap Download Merged PDF to save.'
-      : 'Open Advanced Settings and turn on Black & White Mode for a smaller file.';
+
+    if (!meetsLimit) {
+      sub.textContent = 'Open Advanced Settings and turn on Black & White Mode for a smaller file.';
+    } else if (grewSmallVector) {
+      sub.textContent = 'Safely under the portal limit. Note: Flattening or Black & White mode converts digital vector pages into portal-safe page images, which can increase small PDF sizes while staying well under the portal cap.';
+    } else {
+      sub.textContent = 'Safely under the portal limit. Tap Download Merged PDF to save.';
+    }
 
     dlBtn.href = state.outputBlobUrl;
     dlBtn.download = state.outputFilename;
@@ -1027,6 +1033,8 @@
 
   async function openMergedPreview() {
     var box = $('dq-preview-box');
+    var vpBox = $('dq-after-viewport');
+    var pageInfo = $('dq-preview-page-info');
     if (!box || !state.outputBytes) return;
     box.removeAttribute('hidden');
     var toggleBtn = $('dq-toggle-preview-btn');
@@ -1035,17 +1043,29 @@
       toggleBtn.setAttribute('aria-expanded', 'true');
     }
 
+    if (vpBox) vpBox.classList.add('is-loading');
+    if (pageInfo) pageInfo.textContent = 'Loading...';
+    if ($('dq-prev-page-btn')) $('dq-prev-page-btn').disabled = true;
+    if ($('dq-next-page-btn')) $('dq-next-page-btn').disabled = true;
+
     try {
-      state.previewPdfDoc = await window.pdfjsLib.getDocument({ data: state.outputBytes.slice(0) }).promise;
+      var doc = await window.pdfjsLib.getDocument({ data: state.outputBytes.slice(0) }).promise;
+      state.previewPdfDoc = doc;
       state.previewPageNum = 1;
       state.previewZoom2x = false;
+      if (pageInfo) pageInfo.textContent = '1 / ' + doc.numPages;
+      if ($('dq-prev-page-btn')) $('dq-prev-page-btn').disabled = true;
+      if ($('dq-next-page-btn')) $('dq-next-page-btn').disabled = doc.numPages <= 1;
       await renderPreviewPage(1);
-    } catch (e) {}
+    } catch (e) {
+      if (vpBox) vpBox.classList.remove('is-loading');
+    }
   }
 
   async function renderPreviewPage(pageNum) {
     if (!state.previewPdfDoc) return;
-    var total = state.previewPdfDoc.numPages;
+    var activeDoc = state.previewPdfDoc;
+    var total = activeDoc.numPages;
     state.previewPageNum = Math.max(1, Math.min(total, pageNum));
     if ($('dq-preview-page-info')) $('dq-preview-page-info').textContent = state.previewPageNum + ' / ' + total;
     if ($('dq-prev-page-btn')) $('dq-prev-page-btn').disabled = state.previewPageNum <= 1;
@@ -1057,9 +1077,14 @@
     }
 
     var canvas = $('dq-after-canvas');
+    var vpBox = $('dq-after-viewport');
     if (!canvas) return;
+    canvas.setAttribute('data-preview-ready', 'false');
+    if (vpBox) vpBox.classList.add('is-loading');
+
     try {
-      var page = await state.previewPdfDoc.getPage(state.previewPageNum);
+      var page = await activeDoc.getPage(state.previewPageNum);
+      if (state.previewPdfDoc !== activeDoc) return;
       var baseVp = page.getViewport({ scale: 1.0 });
       var backingScale = Math.min(2.0, 1100 / Math.max(baseVp.width, baseVp.height));
       var vp = page.getViewport({ scale: backingScale });
@@ -1074,10 +1099,14 @@
       if (state.previewRenderTask === task) state.previewRenderTask = null;
       if (typeof page.cleanup === 'function') page.cleanup();
 
-      var vpBox = $('dq-after-viewport');
       state.previewBaseCssWidth = vpBox ? Math.max(200, vpBox.clientWidth - 24) : 320;
       applyZoomStyle();
-    } catch (e) {}
+      canvas.setAttribute('data-preview-ready', 'true');
+      if (vpBox) vpBox.classList.remove('is-loading');
+    } catch (e) {
+      if (e && (e.name === 'RenderingCancelledException' || String(e).indexOf('RenderingCancelled') !== -1)) return;
+      if (vpBox) vpBox.classList.remove('is-loading');
+    }
   }
 
   function applyZoomStyle() {
@@ -1122,10 +1151,13 @@
   function resetAll() {
     revokeOutput();
     state.items = [];
+    if ($('dq-merge-list')) $('dq-merge-list').innerHTML = '';
     if ($('dq-file-input')) $('dq-file-input').value = '';
     if ($('dq-workspace')) $('dq-workspace').classList.remove('is-visible');
     if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
     if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
+    if ($('dq-proof-bytes-local')) $('dq-proof-bytes-local').textContent = '0 B on your device';
+    if ($('dq-preview-page-info')) $('dq-preview-page-info').textContent = 'Loading...';
     hideProgress();
     showError('');
     syncStickyBar();

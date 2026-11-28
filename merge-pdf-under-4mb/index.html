@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merge PDFs &amp; Scans Under 4MB Offline (IRCC, NVC, USCIS) | Docqly</title>
-  <meta name="description" content="Combine multiple PDFs, passport photos, and bank statements into one clean PDF under 4 MB, 2 MB, or 6 MB. Runs privately on your device with zero server uploads.">
+  <title>Merge PDFs &amp; Scans Under 4MB (IRCC, NVC, USCIS) | Docqly</title>
+  <meta name="description" content="Combine multiple PDFs, passport photos, and bank statements into one clean PDF under 4 MB, 2 MB, or 6 MB right on your device — zero server uploads.">
   <link rel="canonical" href="https://docqly.com/merge-pdf-under-4mb/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1D4ED8">
@@ -15,8 +15,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="Merge PDFs &amp; Scans Under 4MB Offline (IRCC, NVC, USCIS)">
-  <meta property="og:description" content="Combine passport scans, JPGs, and bank statements into one portal-ready PDF under 4 MB, 2 MB, or 6 MB right on your device.">
+  <meta property="og:title" content="Merge PDFs &amp; Scans Under 4MB (IRCC, NVC, USCIS)">
+  <meta property="og:description" content="Combine multiple PDFs, passport photos, and bank statements into one clean PDF under 4 MB, 2 MB, or 6 MB right on your device — zero server uploads.">
   <meta property="og:url" content="https://docqly.com/merge-pdf-under-4mb/">
   <meta property="og:image" content="https://docqly.com/assets/images/merge-passport-bank-workflow.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.1">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -109,6 +109,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
   <a class="dq-skip-link" href="#main-content">Skip to Merge PDF tool</a>
 
   <header class="dq-header">
@@ -227,12 +228,12 @@
               </div>
 
               <div id="dq-lock-alert" class="dq-lock-alert" role="alert">
-                <h3>Password-Protected PDF Detected</h3>
+                <p class="dq-alert-title">Password-Protected PDF Detected</p>
                 <p>One of your PDFs is locked with a password. Open that PDF in Chrome, choose Print &rarr; Save as PDF to unlock it, then add it again.</p>
               </div>
 
               <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
-                <h3>Official Interactive IRCC Form Detected</h3>
+                <p class="dq-alert-title">Official Interactive IRCC Form Detected</p>
                 <p>Official IMM forms (like IMM 5257 or IMM 1294) hold barcode data that breaks if merged with other scans. Upload validated IMM forms in their own separate slot unless you only need a visual copy.</p>
                 <label class="dq-xfa-confirm">
                   <input id="dq-xfa-confirm-checkbox" type="checkbox">
@@ -299,7 +300,7 @@
 
                   <div class="dq-preflight">
                     <div class="dq-preflight-head">
-                      <h3>Combined Packet Check</h3>
+                      <p class="dq-preflight-title">Combined Packet Check</p>
                     </div>
                     <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
                   </div>
@@ -314,7 +315,7 @@
               <!-- Result Panel -->
               <div id="dq-result-panel" class="dq-result-panel">
                 <div class="dq-result-simple">
-                  <h2 id="dq-result-headline" class="dq-result-headline">Merged &amp; Ready!</h2>
+                  <p id="dq-result-headline" class="dq-result-headline" role="status" aria-live="polite">Merged &amp; Ready!</p>
                   <p id="dq-result-sub" class="dq-result-sub">Safely under the portal limit. Tap Download Merged PDF to save.</p>
                   <div class="dq-download-row">
                     <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="Merged_Portal_Packet_docqly.pdf">Download Merged PDF</a>
@@ -378,7 +379,7 @@
                   <tr>
                     <td data-label="Portal"><strong>USCIS Online Filing</strong> (OPT I-765 + I-20 + Passport)</td>
                     <td data-label="Official Cap">6 MB / 12 MB</td>
-                    <td data-label="Safe Target">5.85 MB</td>
+                    <td data-label="Safe Target">5.75 MB</td>
                   </tr>
                   <tr>
                     <td data-label="Portal"><strong>IRCC Portal (Visitor / Study)</strong></td>
@@ -454,13 +455,11 @@
             <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
             <span>Docqly</span>
           </a>
-          <p class="dq-footer-desc">
-            Private, on-device PDF tools for immigration portals. Files never leave your device.
-          </p>
+          <p class="dq-footer-desc">Private, on-device PDF tools for immigration portals. Files never leave your device.</p>
         </div>
         <div class="dq-footer-cols">
           <div>
-            <h3 class="dq-footer-heading">Portal Tools</h3>
+            <p class="dq-footer-heading">Portal Tools</p>
             <ul class="dq-footer-links">
               <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
               <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
@@ -470,7 +469,7 @@
             </ul>
           </div>
           <div>
-            <h3 class="dq-footer-heading">Guides &amp; Legal</h3>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
             <ul class="dq-footer-links">
               <li><a href="/guides/">All Portal Guides</a></li>
               <li><a href="/about/">About Docqly</a></li>
@@ -491,7 +490,7 @@
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=6.1" defer></script>
-  <script src="/assets/js/merge-engine.js?v=6.1" defer></script>
+  <script src="/assets/js/site.js?v=6.3" defer></script>
+  <script src="/assets/js/merge-engine.js?v=6.3" defer></script>
 </body>
 </html>

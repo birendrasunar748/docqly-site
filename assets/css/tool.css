@@ -367,14 +367,18 @@
 }
 
 .dq-lock-alert h3,
-.dq-xfa-alert h3 {
+.dq-xfa-alert h3,
+.dq-lock-alert .dq-alert-title,
+.dq-xfa-alert .dq-alert-title {
+  font-family: var(--dq-font-display);
   font-size: 0.94rem;
+  font-weight: 700;
   color: var(--dq-danger);
   margin: 0 0 4px;
 }
 
-.dq-lock-alert p,
-.dq-xfa-alert p {
+.dq-lock-alert p:not(.dq-alert-title),
+.dq-xfa-alert p:not(.dq-alert-title) {
   font-size: 0.85rem;
   color: #7F1D1D;
   margin: 0 0 10px;
@@ -569,8 +573,12 @@
   border-bottom: 1px solid var(--dq-border);
 }
 
-.dq-preflight-head h3 {
+.dq-preflight-head h3,
+.dq-preflight-head .dq-preflight-title {
+  font-family: var(--dq-font-display);
   font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--dq-ink);
   margin: 0;
 }
 
@@ -1303,3 +1311,51 @@
   }
 }
 
+/* ==========================================================================
+   v6.3 UX Polish: Sticky-Header Scroll Margins, Preset Helper Note,
+   and Preview Canvas Loading State (Eliminates Initial Blank White Flash)
+   ========================================================================== */
+.dq-preset-group,
+.dq-tool-card-shell,
+.dq-workspace,
+.dq-result-panel,
+.dq-options-row {
+  scroll-margin-top: 84px;
+}
+
+.dq-preset-note {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--dq-ink-muted);
+}
+
+.dq-live-viewport.is-loading,
+.dq-compare-viewport.is-loading {
+  position: relative;
+  min-height: 150px;
+}
+
+.dq-live-viewport.is-loading .dq-preview-canvas,
+.dq-compare-viewport.is-loading .dq-preview-canvas {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.dq-live-viewport.is-loading::after,
+.dq-compare-viewport.is-loading::after {
+  content: 'Rendering preview...';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
