@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix USCIS &ldquo;Unsupported Characters in File Name&rdquo; | Docqly</title>
+  <meta name="description" content="Fix myUSCIS Unsupported characters in file name errors on Form I-765 OPT, I-130 &amp; N-400. Allowed [A-Za-z0-9 ._-()], 16 Bad-to-Good fixes &amp; OS steps.">
+  <link rel="canonical" href="https://docqly.com/guides/uscis-unsupported-characters-in-file-name-fix/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="How to Fix Unsupported Characters in File Name Error on USCIS Online Portal">
+  <meta property="og:description" content="Fix myUSCIS Unsupported characters in file name errors on Form I-765 OPT, I-130 &amp; N-400 with the exact allowed ASCII set, 16 real examples, and OS steps.">
+  <meta property="og:url" content="https://docqly.com/guides/uscis-unsupported-characters-in-file-name-fix/">
+  <meta property="og:image" content="https://docqly.com/assets/images/uscis-filename-rules-diagram.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/uscis-filename-rules-diagram.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Fix USCIS Unsupported Characters in File Name Error", "item": "https://docqly.com/guides/uscis-unsupported-characters-in-file-name-fix/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "How to Fix \"Unsupported Characters in File Name\" Error on USCIS Online Portal",
+        "image": "https://docqly.com/assets/images/uscis-filename-rules-diagram.webp",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "author": {
+          "@type": "Person",
+          "@id": "https://docqly.com/about/#founder",
+          "name": "Birendra Sunar",
+          "jobTitle": "Founder & Web Developer",
+          "url": "https://docqly.com/about/#founder",
+          "image": "https://docqly.com/assets/images/birendra-sunar.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/uscis-unsupported-characters-in-file-name-fix/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which exact characters are allowed in USCIS online upload file names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "myUSCIS accepts only English ASCII letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (). For maximum compatibility across Form I-765, I-130, and N-400 slots, stick to plain letters, digits, hyphens, underscores, and one single dot before .pdf or .jpg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did myUSCIS reject my file name when it only has letters and a dash?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On macOS, iPhone, and Microsoft Word, typing two hyphens or pasting a title often inserts a Unicode en-dash or em-dash instead of a standard ASCII hyphen (-). Visually they look nearly identical, but the myUSCIS validator flags non-ASCII dashes immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I include an apostrophe or accented letter from my legal name in the PDF filename?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Apostrophes (O'Brien) and accented letters (José, Müller, Nuñez) trigger the Unsupported characters in file name error. Keep your legal spelling inside the form and passport document, but rename the file itself using plain English ASCII letters such as OBrien_I20_Signed.pdf or Jose_Garcia_Passport.pdf."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are spaces allowed in USCIS online file names?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard single spaces are listed in official USCIS guidance, but leading spaces, trailing spaces before .pdf, and non-breaking spaces copied from emails or university portals routinely fail validation. Replacing spaces with underscores (_) prevents hidden whitespace errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do CamScanner and iPhone Files scans fail on myUSCIS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobile scanning apps auto-generate timestamp filenames containing colons (10:30), square brackets ([1]), slashes, or multiple dots (scan.11.28.2026.pdf). Renaming the file to a clean ASCII name like Passport_Bio_Page.pdf resolves the error immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does renaming my Form I-20 or EAD scan affect USCIS review?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Renaming a PDF file changes only the file label on disk, never the official content, DSO signature, or barcode inside the PDF. Clean descriptive names like LastName_I20_OPT_2026.pdf actually help adjudicating officers locate evidence faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my filename is already clean ASCII and myUSCIS still refuses the upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check four secondary causes: (1) file size exceeding 6 MB on Form I-765 OPT or 12 MB on Form I-130/N-400, (2) owner-level encryption on university-issued Form I-20 PDFs, (3) unsupported file extensions like .heic or .docx, or (4) a stale myUSCIS session requiring a browser refresh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Docqly sanitize my USCIS filename without uploading my documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Docqly's USCIS PDF Prep Tool runs 100% locally inside your browser memory, strips every blocked character automatically into strict [A-Za-z0-9 ._-()] format, checks for encryption locks, and compresses under 5.75 MB or 11.50 MB with zero bytes uploaded."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Fix USCIS Unsupported Characters in File Name</span>
+        </nav>
+        <h1>How to Fix &ldquo;Unsupported Characters in File Name&rdquo; Error on USCIS Online Portal</h1>
+        <p class="dq-guide-sub">Allowed ASCII characters, real forum edge cases (apostrophes, accents, macOS dashes, CamScanner), 16 Bad &rarr; Good examples, and OS rename steps.</p>
+        <div class="dq-byline">
+          <img class="dq-byline-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar" width="28" height="28" decoding="async">
+          <span>Written &amp; tested by <a href="/about/#founder">Birendra Sunar</a>, Founder &amp; Web Developer &bull; Verified Nov 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p><strong>Direct Answer:</strong> To fix the myUSCIS <strong>&ldquo;Unsupported characters in file name&rdquo;</strong> error, rename your PDF or JPG using only plain English letters (<code>A-Z</code>, <code>a-z</code>), digits (<code>0-9</code>), hyphens (<code>-</code>), underscores (<code>_</code>), and a single dot before <code>.pdf</code>.</p>
+            <p>Remove apostrophes (<code>'</code>), accents (<code>é</code>, <code>ñ</code>), smart dashes (<code>—</code>), ampersands (<code>&amp;</code>), hash marks (<code>#</code>), commas, colons, brackets, double dots, and leading or trailing spaces.</p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <p class="dq-launch-title">Auto-Clean Your USCIS Filename &amp; Check PDF Locks Now</p>
+              <p>Sanitizes filenames to strict ASCII, checks encryption, and fits under 6 MB / 12 MB locally.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/uscis-pdf-prep-tool/">Launch USCIS PDF Tool &rarr;</a>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#official-rules">Official USCIS &amp; University OISS Filename Character Rules</a></li>
+              <li><a href="#forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (r/USCIS &amp; r/f1visa)</a></li>
+              <li><a href="#bad-to-good">16 Real Bad &rarr; Good USCIS Filename Conversions</a></li>
+              <li><a href="#form-naming-templates">Recommended Naming Templates for I-765 OPT, I-130 &amp; N-400</a></li>
+              <li><a href="#os-rename-steps">Safe Rename Steps on Windows, macOS, iPhone &amp; Android</a></li>
+              <li><a href="#still-failing">Still Rejected With a Clean Filename? 4 Hidden Causes</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .gov &amp; .edu documentation &mdash; Last Updated: November 2026</span>
+            </div>
+            <p>
+              Verified against <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online (uscis.gov)</a>, <a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">Washington University OISS Form I-765 Guide</a>, <a href="https://www.northwestern.edu/international/international-students/student-employment/f-1-practical-training/post-completion-opt/online-application-post-completion-opt.html" target="_blank" rel="noopener noreferrer">Northwestern University OISS OPT Guide</a>, <a href="https://www.colorado.edu/isss/students/current-students/f-1-student-overview/post-completion-optional-practical-training-opt" target="_blank" rel="noopener noreferrer">CU Boulder ISSS OPT Filing Rules</a>, <a href="https://ois.jhu.edu/students/current-f-1-students/f-1-training-and-employment/post-completion-opt/" target="_blank" rel="noopener noreferrer">Johns Hopkins OIS OPT Instructions</a>, and <a href="https://icenter.tufts.edu/immigration/f1-students/f1-employment/online-i765/" target="_blank" rel="noopener noreferrer">Tufts International Center Online I-765 Guide</a>.
+            </p>
+          </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/uscis-filename-rules-diagram.webp" alt="Visual chart of USCIS online filing allowed ASCII filename characters versus top blocked characters and Bad-to-Good examples" width="1200" height="675" loading="eager" decoding="async">
+            <figcaption>USCIS online portal filename validator allowlist (<code>[A-Za-z0-9 ._-()]</code>) compared with the hidden characters that trigger upload errors across Form I-765, I-130, and N-400.</figcaption>
+          </figure>
+
+          <h2 id="official-rules">Official USCIS &amp; University OISS Filename Character Rules</h2>
+          <p>When you upload supporting evidence inside <code>myaccount.uscis.gov</code> (also known as myUSCIS / ELIS), the upload handler runs a strict character whitelist before storing your file in the federal Electronic Immigration System. If even a single byte in the file name falls outside that whitelist, the portal immediately rejects the upload with an error such as <em>&ldquo;Unsupported characters in file name&rdquo;</em> or <em>&ldquo;The file name contains invalid characters.&rdquo;</em></p>
+          <p>Both <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a> and updated 2026 university international student guides&mdash;including <a href="https://oiss.washu.edu/guide-to-completing-the-form-i-765/" target="_blank" rel="noopener noreferrer">WashU OISS</a>, <a href="https://www.northwestern.edu/international/international-students/student-employment/f-1-practical-training/post-completion-opt/online-application-post-completion-opt.html" target="_blank" rel="noopener noreferrer">Northwestern OISS</a>, <a href="https://www.colorado.edu/isss/students/current-students/f-1-student-overview/post-completion-optional-practical-training-opt" target="_blank" rel="noopener noreferrer">CU Boulder ISSS</a>, and <a href="https://ois.jhu.edu/students/current-f-1-students/f-1-training-and-employment/post-completion-opt/" target="_blank" rel="noopener noreferrer">Johns Hopkins OIS</a>&mdash;document the exact character set permitted by USCIS:</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Character Category</th>
+                  <th>Exact Symbols</th>
+                  <th>USCIS Status</th>
+                  <th>Practical Filing Advice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Category"><strong>English Letters</strong></td>
+                  <td data-label="Symbols"><code>A-Z</code>, <code>a-z</code></td>
+                  <td data-label="Status"><strong>Allowed</strong></td>
+                  <td data-label="Advice">Plain ASCII only &mdash; strip accents (<code>é</code> &rarr; <code>e</code>).</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Numbers</strong></td>
+                  <td data-label="Symbols"><code>0-9</code></td>
+                  <td data-label="Status"><strong>Allowed</strong></td>
+                  <td data-label="Advice">Great for dates (<code>2026-11-29</code>) and page numbering.</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Hyphen &amp; Underscore</strong></td>
+                  <td data-label="Symbols"><code>-</code> and <code>_</code></td>
+                  <td data-label="Status"><strong>Allowed (Best)</strong></td>
+                  <td data-label="Advice">Safest word separators; never confuse with em-dash (<code>—</code>).</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Period &amp; Parentheses</strong></td>
+                  <td data-label="Symbols"><code>.</code> and <code>( )</code></td>
+                  <td data-label="Status"><strong>Allowed (Caution)</strong></td>
+                  <td data-label="Advice">Keep only ONE dot before <code>.pdf</code>; avoid double dots <code>..</code>.</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Spaces</strong></td>
+                  <td data-label="Symbols">Standard space</td>
+                  <td data-label="Status"><strong>Allowed (Risky)</strong></td>
+                  <td data-label="Advice"><a href="https://icenter.tufts.edu/immigration/f1-students/f1-employment/online-i765/" target="_blank" rel="noopener noreferrer">Tufts iCenter</a> advises avoiding spaces altogether; use <code>_</code> instead.</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Common Symbols</strong></td>
+                  <td data-label="Symbols"><code>' &amp; # @ % $ ! , ; : + = / \ [ ] { } ~</code></td>
+                  <td data-label="Status"><strong>Blocked</strong></td>
+                  <td data-label="Advice">Immediate upload rejection on all myUSCIS forms.</td>
+                </tr>
+                <tr>
+                  <td data-label="Category"><strong>Unicode / Non-English</strong></td>
+                  <td data-label="Symbols"><code>é ñ ü ç ö — – &ldquo; &rdquo;</code> &amp; emojis</td>
+                  <td data-label="Status"><strong>Blocked</strong></td>
+                  <td data-label="Advice">Silent killer on macOS, iOS, and translated records.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Golden Rule:</strong> Even though spaces and parentheses are technically on the USCIS allowlist, naming every file strictly with <code>[A-Za-z0-9_-]</code> plus a single dot before <code>.pdf</code> or <code>.jpg</code> guarantees zero edge-case rejections on both myUSCIS and companion portals like NVC CEAC or Canada IRCC.</p>
+
+          <h2 id="forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (r/USCIS, r/f1visa &amp; VisaJourney)</h2>
+          <p>Most applicants already know not to put <code>@</code> or <code>#</code> in a filename. Yet threads across <code>r/USCIS</code>, <code>r/f1visa</code>, and VisaJourney show hundreds of filers staring at <em>&ldquo;Unsupported characters in file name&rdquo;</em> while swearing their filename looks completely normal. Every time, one of these seven invisible edge cases is hiding inside the name:</p>
+
+          <h3>1. Apostrophes in Real Legal Surnames &amp; Possessives (<code>O'Brien</code>, <code>John's</code>)</h3>
+          <p>Students and marriage-based petitioners frequently name files <code>O'Brien_OPT_I-20.pdf</code> or <code>Maria's_Birth_Certificate.pdf</code>. Both straight apostrophes (<code>'</code>) and curly smart apostrophes (<code>&rsquo;</code>) are blocked by myUSCIS. Drop the apostrophe entirely in the filename (<code>OBrien_OPT_I-20.pdf</code>)&mdash;your legal name inside the form and passport stays untouched.</p>
+
+          <h3>2. Accented Characters &amp; macOS Invisible NFD Decomposition (<code>José</code>, <code>García</code>, <code>Müller</code>)</h3>
+          <p>Spanish, French, Portuguese, German, and Vietnamese names downloaded from university portals or email attachments often keep diacritics like <code>José_Passport.pdf</code>. Even worse, macOS APFS/HFS+ stores accented characters in decomposed Unicode (NFD), splitting <code>é</code> into <code>e</code> plus an invisible combining accent byte. If you delete only part of a character in Finder, an invisible combining mark can stay behind. Always retype the entire filename from scratch in plain English ASCII (<code>Jose_Passport.pdf</code>).</p>
+
+          <h3>3. macOS Smart Dashes &amp; Word En-Dashes (<code>—</code> and <code>–</code> vs. <code>-</code>)</h3>
+          <p>One of the most frustrating <code>r/USCIS</code> traps happens when applicants copy a document title from Google Docs, Apple Notes, or Microsoft Word and paste it as a filename. Word processors automatically convert two hyphens into an em-dash (<code>—</code>) or en-dash (<code>–</code>). On a laptop screen, <code>I-130 – Marriage Certificate.pdf</code> looks almost identical to a standard hyphen, yet the USCIS validator blocks it every single time.</p>
+
+          <h3>4. Double Dots &amp; Versioned Periods (<code>I-20..pdf</code>, <code>EAD.v2.final.pdf</code>)</h3>
+          <p>Applicants who rename files directly in Windows File Explorer or macOS Finder when extensions are hidden often accidentally create <code>Passport_Scan..pdf</code> or <code>I-765.OPT.2026.pdf</code>. Some myUSCIS upload slots parse everything after the first period as a file extension and reject multiple dots or consecutive dots as an invalid format. Always keep exactly <strong>one dot</strong> right before <code>.pdf</code>.</p>
+
+          <h3>5. Leading Spaces, Trailing Spaces &amp; Non-Breaking Spaces</h3>
+          <p>Copying a name like <code> Form I-94.pdf</code> or <code>Passport_Bio .pdf</code> leaves a space at the very beginning or immediately before <code>.pdf</code>. On macOS, screenshots also contain an invisible narrow no-break space (<code>U+202F</code>) right before <code>AM</code> or <code>PM</code> (for example, <code>Screenshot 2026-11-28 at 10.15.22&#8239;AM.png</code>). That single invisible Unicode character breaks myUSCIS uploads immediately.</p>
+
+          <h3>6. iPhone Files, Adobe Scan &amp; CamScanner Auto-Generated Names</h3>
+          <p>Phone scanning apps routinely export names such as <code>CamScanner 11-28-2026 10:30 [1].pdf</code>, <code>Scanned Document 11/28/26.pdf</code>, or <code>Adobe Scan Nov 28, 2026.pdf</code>. Colons (<code>:</code>), commas (<code>,</code>), slashes (<code>/</code>), and square brackets (<code>[ ]</code>) are all prohibited on myUSCIS. Always rename phone scans before selecting them in Safari or Chrome.</p>
+
+          <h3>7. Bank Statements &amp; University Portal Downloads With <code>&amp;</code>, <code>#</code>, <code>,</code>, and <code>%20</code></h3>
+          <p>Online banking PDFs and registrar transcripts frequently download as <code>Joint_Checking_Statement_Jan&amp;Feb_2026.pdf</code>, <code>Transcript_#1042,_Official.pdf</code>, or URL-encoded names containing <code>%20</code>. Every one of <code>&amp;</code>, <code>#</code>, <code>,</code>, and <code>%</code> triggers immediate rejection on Form I-130, N-400, and Form I-765 OPT evidence slots.</p>
+
+          <h2 id="bad-to-good">16 Real Bad &rarr; Good USCIS Filename Conversions</h2>
+          <p>Use this reference table to spot hidden invalid symbols in common Form I-765 OPT, Form I-130, Form N-400, and Form I-539 evidence files:</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Rejected Filename (Fails myUSCIS)</th>
+                  <th>USCIS-Safe Filename (Passes)</th>
+                  <th>What Triggered Rejection</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="#">1</td>
+                  <td data-label="Rejected"><code>O'Brien_OPT_I-20.pdf</code></td>
+                  <td data-label="Safe"><code>OBrien_OPT_I-20.pdf</code></td>
+                  <td data-label="Cause">Apostrophe (<code>'</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">2</td>
+                  <td data-label="Rejected"><code>José_García_Passport.pdf</code></td>
+                  <td data-label="Safe"><code>Jose_Garcia_Passport.pdf</code></td>
+                  <td data-label="Cause">Accented letters (<code>é</code>, <code>í</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">3</td>
+                  <td data-label="Rejected"><code>I-130 — Marriage Certificate.pdf</code></td>
+                  <td data-label="Safe"><code>I-130_Marriage_Certificate.pdf</code></td>
+                  <td data-label="Cause">macOS smart em-dash (<code>—</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">4</td>
+                  <td data-label="Rejected"><code>CamScanner 11-28-2026 10:30 [1].pdf</code></td>
+                  <td data-label="Safe"><code>CamScanner_2026-11-28_1.pdf</code></td>
+                  <td data-label="Cause">Colon (<code>:</code>) and brackets (<code>[ ]</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">5</td>
+                  <td data-label="Rejected"><code>Screenshot 2026-11-28 at 9.15 AM.png</code></td>
+                  <td data-label="Safe"><code>I94_Travel_History_2026.png</code></td>
+                  <td data-label="Cause">macOS hidden narrow space (<code>U+202F</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">6</td>
+                  <td data-label="Rejected"><code>Bank &amp; Tax Return #1.pdf</code></td>
+                  <td data-label="Safe"><code>Bank_Tax_Return_1.pdf</code></td>
+                  <td data-label="Cause">Ampersand (<code>&amp;</code>) and hash (<code>#</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">7</td>
+                  <td data-label="Rejected"><code>Adobe Scan Nov 28, 2026.pdf</code></td>
+                  <td data-label="Safe"><code>OPT_I20_Signed_Nov_2026.pdf</code></td>
+                  <td data-label="Cause">Comma (<code>,</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">8</td>
+                  <td data-label="Rejected"><code>EAD_Card..Front.pdf</code></td>
+                  <td data-label="Safe"><code>EAD_Card_Front.pdf</code></td>
+                  <td data-label="Cause">Double dot (<code>..</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">9</td>
+                  <td data-label="Rejected"><code> Passport_Bio_Page .pdf</code></td>
+                  <td data-label="Safe"><code>Passport_Bio_Page.pdf</code></td>
+                  <td data-label="Cause">Leading &amp; trailing spaces</td>
+                </tr>
+                <tr>
+                  <td data-label="#">10</td>
+                  <td data-label="Rejected"><code>Joint_Lease_100%_Signed.pdf</code></td>
+                  <td data-label="Safe"><code>Joint_Lease_Signed_2026.pdf</code></td>
+                  <td data-label="Cause">Percent sign (<code>%</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">11</td>
+                  <td data-label="Rejected"><code>N-400_Tax_Transcript_2023+2024.pdf</code></td>
+                  <td data-label="Safe"><code>N-400_Tax_Transcript_2023_2024.pdf</code></td>
+                  <td data-label="Cause">Plus sign (<code>+</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">12</td>
+                  <td data-label="Rejected"><code>Müller_Diploma@University.pdf</code></td>
+                  <td data-label="Safe"><code>Muller_Diploma_University.pdf</code></td>
+                  <td data-label="Cause">Umlaut (<code>ü</code>) and <code>@</code></td>
+                </tr>
+                <tr>
+                  <td data-label="#">13</td>
+                  <td data-label="Rejected"><code>I-765_CPT_I20_(Page 1/3).pdf</code></td>
+                  <td data-label="Safe"><code>I-765_CPT_I20_Page_1_of_3.pdf</code></td>
+                  <td data-label="Cause">Forward slash (<code>/</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">14</td>
+                  <td data-label="Rejected"><code>Letter_of_Employment_$85k!.pdf</code></td>
+                  <td data-label="Safe"><code>Letter_of_Employment_2026.pdf</code></td>
+                  <td data-label="Cause">Dollar sign (<code>$</code>) and <code>!</code></td>
+                </tr>
+                <tr>
+                  <td data-label="#">15</td>
+                  <td data-label="Rejected"><code>Birth_Certificate_Original;Translated.pdf</code></td>
+                  <td data-label="Safe"><code>Birth_Certificate_Original_Translated.pdf</code></td>
+                  <td data-label="Cause">Semicolon (<code>;</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="#">16</td>
+                  <td data-label="Rejected"><code>I-94_Record_Download%20(1).pdf</code></td>
+                  <td data-label="Safe"><code>I-94_Most_Recent_Record.pdf</code></td>
+                  <td data-label="Cause">URL-encoded percent (<code>%20</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="dq-cta-banner">
+            <div>
+              <p class="dq-cta-title">Fix Blocked Filenames &amp; Check Size Limits Automatically</p>
+              <p>Drop your PDF into Docqly&rsquo;s USCIS Prep Tool &mdash; it strips every blocked character and keeps your file under 5.75 MB or 11.50 MB locally.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary" href="/uscis-pdf-prep-tool/">Open USCIS Prep Tool &rarr;</a>
+          </div>
+
+          <h2 id="form-naming-templates">Recommended Naming Templates for I-765 OPT, I-130 &amp; N-400</h2>
+          <p>USCIS officers review your evidence inside a browser-based document tree sorted by category and filename. Keeping names short (under 50 characters), descriptive, and free of special symbols helps both the automated upload validator and the human adjudicator.</p>
+          <ul>
+            <li><strong>Form I-765 (F-1 OPT / STEM OPT &mdash; 6 MB cap):</strong> <code>LastName_I20_OPT_Signed.pdf</code>, <code>LastName_Passport_Bio.pdf</code>, <code>LastName_I94_Latest.pdf</code>, <code>LastName_Prior_CPT_I20s.pdf</code>, <code>LastName_EAD_Front_Back.pdf</code>, <code>LastName_Passport_Photo_2x2.jpg</code>.</li>
+            <li><strong>Form I-130 (Marriage / Family Petition &mdash; 12 MB cap):</strong> <code>Marriage_Certificate_Original_Translated.pdf</code>, <code>Joint_Lease_2025_2026.pdf</code>, <code>Joint_Bank_Statements_6Mo.pdf</code>, <code>Petitioner_US_Passport.pdf</code>.</li>
+            <li><strong>Form N-400 (Naturalization &mdash; 12 MB cap):</strong> <code>Green_Card_Front_Back.pdf</code>, <code>IRS_Tax_Transcripts_2021_2025.pdf</code>, <code>Selective_Service_Verification.pdf</code>.</li>
+          </ul>
+          <p>When uploading a foreign-language civil record (such as a birth or marriage certificate), combine the original document and its certified English translation under 8 CFR &sect; 103.2(b)(3) into a single clean PDF using our <a href="/merge-pdf-under-4mb/">Offline PDF Merger</a> before uploading.</p>
+
+          <h2 id="os-rename-steps">Safe Rename Steps on Windows, macOS, iPhone &amp; Android</h2>
+          <p>Never rely on copy-pasting names from email subjects or Word documents. Retype a short ASCII filename directly using your operating system:</p>
+          <ul>
+            <li><strong>Windows 11 / Windows 10:</strong> Open File Explorer &rarr; click <strong>View &rarr; Show &rarr; File name extensions</strong> so you can clearly see <code>.pdf</code> and avoid accidental double dots (<code>..pdf</code>). Right-click the file &rarr; <strong>Rename</strong> (or press <code>F2</code>) &rarr; type only plain letters, numbers, and underscores before <code>.pdf</code> &rarr; press Enter.</li>
+            <li><strong>macOS (Finder):</strong> Open <strong>Finder &rarr; Settings &rarr; Advanced</strong> and enable <strong>Show all filename extensions</strong>. Click the file once &rarr; press <code>Return</code> &rarr; delete the entire filename before <code>.pdf</code> (clearing any hidden NFD accents or narrow spaces) &rarr; type a clean ASCII name &rarr; press <code>Return</code>.</li>
+            <li><strong>iPhone / iPad (Files App):</strong> Open the <strong>Files</strong> app &rarr; press and hold the scanned PDF &rarr; tap <strong>Rename</strong> &rarr; delete auto-generated timestamps, colons, and commas &rarr; type a simple name like <code>OPT_I20_Signed</code> &rarr; tap <strong>Done</strong>.</li>
+            <li><strong>Android (Files by Google / My Files):</strong> Open <strong>Files</strong> &rarr; tap the three-dot menu next to your PDF &rarr; tap <strong>Rename</strong> &rarr; replace CamScanner timestamps, brackets, and spaces with underscores &rarr; tap <strong>OK</strong>.</li>
+          </ul>
+
+          <h2 id="still-failing">Still Rejected With a Clean Filename? 4 Hidden Causes</h2>
+          <p>If your filename uses strictly <code>A-Z</code>, <code>0-9</code>, and <code>_</code> and myUSCIS still blocks the file, one of four non-filename issues is almost always responsible:</p>
+          <ol>
+            <li><strong>University Form I-20 Encryption Lock:</strong> Many university ISSS portals digitally certify Form I-20 PDFs with owner-level restrictions. myUSCIS rejects encrypted PDFs even when they open without a password. Check our <a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">USCIS 6 MB / 12 MB &amp; Encryption Guide</a> to unlock cleanly.</li>
+            <li><strong>File Size Exceeds 6 MB (OPT) or 12 MB (I-130 / N-400):</strong> Check exact size in KB/MB. Target <strong>5.75 MB</strong> for Form I-765 OPT and <strong>11.50 MB</strong> for 12 MB forms to stay clear of binary vs. decimal megabyte rounding.</li>
+            <li><strong>Unsupported Extension (<code>.heic</code>, <code>.docx</code>, <code>.zip</code>):</strong> iPhone photos saved as HEIC fail immediately; export as standard <code>.jpg</code> or convert document photos to <code>.pdf</code>.</li>
+            <li><strong>Hidden PDF Metadata or Unflattened Form Fields:</strong> Some malformed PDF headers or editable form layers fail portal ingestion. You can scrub hidden headers losslessly with our <a href="/remove-pdf-metadata-offline/">Offline PDF Metadata Scrubber</a> or lock editable boxes with our <a href="/flatten-pdf-offline/">Offline PDF Flattener</a>.</li>
+          </ol>
+
+          <h2 id="faqs">Frequently Asked Questions</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item" open>
+              <summary>Which exact characters are allowed in USCIS online upload file names?</summary>
+              <div class="dq-faq-body"><p>myUSCIS permits English ASCII letters (<code>A-Z</code>, <code>a-z</code>), numbers (<code>0-9</code>), spaces, periods (<code>.</code>), hyphens (<code>-</code>), underscores (<code>_</code>), and parentheses (<code>()</code>). For zero errors across every form, stick to letters, digits, underscores, hyphens, and one single dot before <code>.pdf</code>.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why did myUSCIS reject my file name when it only has letters and a dash?</summary>
+              <div class="dq-faq-body"><p>macOS, iOS, and Word often substitute a Unicode en-dash (<code>–</code>) or em-dash (<code>—</code>) when you type or copy-paste text. Delete the dash and retype a standard keyboard hyphen (<code>-</code>) or underscore (<code>_</code>).</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I include an apostrophe or accented letter from my legal name in the filename?</summary>
+              <div class="dq-faq-body"><p>No. Apostrophes (<code>O'Brien</code>) and accented characters (<code>José</code>, <code>Müller</code>) trigger rejection. Keep your true legal spelling inside the application and documents, and use plain ASCII letters in the filename itself.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Are spaces allowed in USCIS online file names?</summary>
+              <div class="dq-faq-body"><p>Regular single spaces are permitted, but leading spaces, trailing spaces, and macOS invisible narrow spaces (<code>U+202F</code>) frequently fail validation. Underscores (<code>_</code>) eliminate whitespace bugs completely.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why do CamScanner and iPhone Files scans fail on myUSCIS?</summary>
+              <div class="dq-faq-body"><p>Scanner apps insert colons (<code>10:30</code>), commas, slashes, or square brackets (<code>[1]</code>) into default filenames. Rename every mobile scan to a clean ASCII name before uploading.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does renaming my Form I-20 or EAD scan affect USCIS review?</summary>
+              <div class="dq-faq-body"><p>Not at all. Renaming alters only the disk label, never the signed content inside the PDF. Clear descriptive names make your file easier for an officer to identify.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What if my filename is clean ASCII and myUSCIS still refuses the upload?</summary>
+              <div class="dq-faq-body"><p>Verify four other limits: (1) file size under 6 MB (Form I-765) or 12 MB (Form I-130/N-400), (2) no hidden password/owner encryption on Form I-20, (3) accepted extension (PDF/JPG/TIF), and (4) refresh your myUSCIS login session.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can Docqly clean my USCIS filename without uploading my files?</summary>
+              <div class="dq-faq-body"><p>Yes. Docqly&rsquo;s <a href="/uscis-pdf-prep-tool/">USCIS PDF Prep Tool</a> runs 100% inside your browser RAM with zero server uploads, sanitizing filenames automatically while checking encryption and size limits.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <p class="dq-launch-title">Clean Your USCIS Filename &amp; Compress Privately</p>
+              <p>Zero server uploads &bull; Works offline &bull; Instant USCIS filename sanitizer &amp; 5.75 MB / 11.50 MB presets.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/uscis-pdf-prep-tool/">Launch USCIS PDF Tool &rarr;</a>
+          </div>
+
+          <aside class="dq-author-box" aria-label="About the Author">
+            <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+            <div class="dq-author-content">
+              <div class="dq-author-title">About the Author: Birendra Sunar</div>
+              <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+              <p>
+                Hi, I&rsquo;m Birendra &mdash; I build 100% browser-based, zero-upload PDF tools for Canada IRCC, NVC CEAC, and USCIS portals. I test every guide on real PDFs and verify all limits against official .ca, .gov, and university .edu documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a>
+              </p>
+            </div>
+          </aside>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool: USCIS 6 MB / 12 MB PDF Prep &rarr;</strong>
+              <span>Auto-sanitize filenames, detect encryption locks, and compress OPT packets locally.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">
+              <strong>Guide: USCIS 6 MB vs 12 MB &amp; Encryption Rules &rarr;</strong>
+              <span>Complete form-by-form table, OPT size budget, and unlocking Form I-20 PDFs.</span>
+            </a>
+            <a class="dq-related-card" href="/remove-pdf-metadata-offline/">
+              <strong>Tool: Remove PDF Metadata Offline &rarr;</strong>
+              <span>Inspect and erase hidden author, device, and XMP XML data in one click.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/flatten-pdf-vs-print-to-pdf/">
+              <strong>Guide: Flatten PDF vs Print to PDF &rarr;</strong>
+              <span>Which flattening method is safest for USCIS, federal courts, and IRCC barcode forms.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.4" defer></script>
+</body>
+</html>

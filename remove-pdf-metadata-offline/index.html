@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove PDF Metadata Offline — Privacy Cleaner | Docqly</title>
+  <meta name="description" content="Inspect and remove hidden PDF metadata (Author, Creator, Dates, XMP stream) in one click right on your device. 100% lossless, zero upload, works offline.">
+  <link rel="canonical" href="https://docqly.com/remove-pdf-metadata-offline/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="PDF Metadata &amp; Hidden Data Scrubber (Offline Privacy Cleaner)">
+  <meta property="og:description" content="Inspect and erase hidden Author, Creator, Dates, and XMP XML streams from sensitive PDFs right on your device — 0 bytes uploaded.">
+  <meta property="og:url" content="https://docqly.com/remove-pdf-metadata-offline/">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.4">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Remove PDF Metadata Offline", "item": "https://docqly.com/remove-pdf-metadata-offline/" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Docqly PDF Metadata & Hidden Data Scrubber (Offline Privacy Cleaner)",
+        "url": "https://docqly.com/remove-pdf-metadata-offline/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Instant Local Inspection of PDF Title, Author, Subject, Keywords, Creator, Producer, Dates & XMP Stream",
+          "One-Click 100% Lossless Metadata & XMP XML Stream Scrubbing",
+          "Before vs After Local Verification Proof Table",
+          "100% On-Device Client-Side Privacy (Zero Server Upload — Works Offline)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What hidden metadata is stored inside a normal PDF file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most PDFs silently store your computer username (Author), document title, editing app or scanner name (Creator and Producer), exact creation and modification timestamps, keywords, and an embedded XMP XML packet containing edit history and unique tracking IDs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does removing PDF metadata reduce text sharpness or break searchable OCR text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Docqly removes only hidden document properties, XMP XML packets, and private app data without re-encoding or rasterizing your pages. All fonts, vector text, images, and searchable text stay 100% identical."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I scrub PDF metadata before immigration, court, or job portal uploads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hidden metadata can reveal personal device names, employer computer usernames, third-party PDF converter tags, or mismatched draft edit timestamps. Scrubbing removes unnecessary personal traces and clears malformed XMP streams that some portals flag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I scrub an official Canada IRCC barcode form like IMM 5257 or IMM 1294?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Official IRCC dynamic XFA forms rely on embedded XML structures to preserve 2D validation barcodes. Docqly automatically checks for XFA forms and warns you before touching them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Docqly upload my passport, tax return, or court PDF to clean metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Inspection and scrubbing execute strictly inside your browser's local memory with zero bytes uploaded. Once the page loads, you can switch on Airplane Mode and clean files completely offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does removing metadata also flatten fillable form fields?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — metadata scrubbing is lossless and keeps page content untouched. If you also need to permanently lock fillable form boxes and checkboxes, use Docqly's Offline PDF Flattener."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/" aria-current="page">Metadata</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/" aria-current="page">Metadata</a>
+      <a href="/guides/">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-tool-header">
+      <div class="dq-container">
+        <h1>PDF Metadata &amp; Hidden Data Scrubber</h1>
+        <p class="dq-tool-lead">Inspect hidden author names, device tags, edit dates, and XMP streams &mdash; then erase them in one click without changing page quality.</p>
+      </div>
+    </section>
+
+    <section class="dq-tool-stage">
+      <div class="dq-container">
+        <div class="dq-tool-shell-wrap">
+          <div id="dq-tool-root" class="dq-tool-card-shell" data-tool="metadata">
+            <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select a PDF file to inspect hidden metadata">
+              <div class="dq-dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <div class="dq-dropzone-title">Drop any PDF to inspect hidden data</div>
+              <div class="dq-dropzone-actions">
+                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select PDF</button>
+                <button id="dq-sample-btn" class="dq-btn dq-btn-secondary dq-btn-lg" type="button">Try Demo File</button>
+              </div>
+              <div class="dq-privacy-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Files stay on your device &bull; 100% Offline Privacy Cleaner</span>
+              </div>
+              <input id="dq-file-input" class="dq-file-input" type="file" accept=".pdf,application/pdf">
+            </div>
+
+            <div id="dq-error-box" class="dq-error-box" role="alert"></div>
+
+            <div id="dq-workspace" class="dq-workspace">
+              <div class="dq-file-bar">
+                <div class="dq-file-meta">
+                  <div id="dq-file-name" class="dq-file-name">document.pdf</div>
+                  <div id="dq-file-stats" class="dq-file-stats dq-tabular">0 KB &middot; 100% lossless clean</div>
+                </div>
+                <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary dq-btn-compact" type="button">Change</button>
+              </div>
+
+              <div id="dq-lock-alert" class="dq-lock-alert" role="alert">
+                <p class="dq-alert-title">Password-Protected PDF</p>
+                <p>This PDF has a password or encryption lock. Open it in Chrome or Edge, choose Print &rarr; Save as PDF to create an unlocked copy, then select it again.</p>
+              </div>
+
+              <div id="dq-xfa-alert" class="dq-xfa-alert" role="alert">
+                <p class="dq-alert-title">Official Interactive XFA Form Detected</p>
+                <p>Official Canada IRCC barcode forms (such as IMM 5257 or IMM 1294) rely on embedded XML data for their 2D validation barcodes. Upload the original validated form directly instead of rewriting it.</p>
+              </div>
+
+              <!-- Instant Metadata Inspection Summary & Simple Table -->
+              <div id="dq-meta-summary" class="dq-meta-summary">
+                <div>
+                  <p id="dq-meta-summary-title" class="dq-meta-summary-title">Scanning hidden metadata...</p>
+                  <p id="dq-meta-summary-sub" class="dq-meta-summary-sub">All inspection runs strictly inside your browser.</p>
+                </div>
+                <span id="dq-meta-pill" class="dq-meta-pill dq-meta-pill-clean">Ready</span>
+              </div>
+
+              <div class="dq-meta-table-wrap">
+                <table class="dq-meta-table" aria-label="Detected PDF Metadata Fields">
+                  <thead>
+                    <tr>
+                      <th>Hidden Field</th>
+                      <th>Value Stored Inside Your PDF</th>
+                      <th style="text-align: right;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dq-meta-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="dq-primary-action-row">
+                <button id="dq-scrub-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button" disabled>Remove All Metadata Now</button>
+              </div>
+
+              <!-- Progressive Disclosure: Collapsed Advanced Settings -->
+              <details class="dq-advanced">
+                <summary>Advanced Settings &amp; Deep Privacy Check</summary>
+                <div class="dq-advanced-body">
+                  <div class="dq-option-list">
+                    <label class="dq-check-row" for="dq-opt-clean-name">
+                      <input id="dq-opt-clean-name" type="checkbox" checked>
+                      <div>
+                        <span class="dq-check-title">Clean Filename for USCIS / IRCC Upload</span>
+                        <span class="dq-check-desc">Automatically removes blocked symbols (&amp;, #, &apos;, accents) so the downloaded PDF uses safe English characters only.</span>
+                      </div>
+                    </label>
+                    <label class="dq-check-row" for="dq-opt-strip-annots">
+                      <input id="dq-opt-strip-annots" type="checkbox">
+                      <div>
+                        <span class="dq-check-title">Also Remove Comments, Sticky Notes &amp; Bookmarks</span>
+                        <span class="dq-check-desc">Optional extra scrub for review notes, highlight pop-ups, and outline bookmarks. Leave unchecked to keep clickable links intact.</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="dq-preflight">
+                    <div class="dq-preflight-head">
+                      <p class="dq-preflight-title">Deep Hidden-Data Inspection (6 Checks)</p>
+                    </div>
+                    <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Result Panel with Before vs After Local Proof -->
+              <div id="dq-result-panel" class="dq-result-panel">
+                <div class="dq-result-simple">
+                  <p id="dq-result-headline" class="dq-result-headline" role="status" aria-live="polite">All Hidden Metadata Removed &bull; Ready!</p>
+                  <p id="dq-result-sub" class="dq-result-sub">100% lossless pages. Tap Download Clean PDF to save.</p>
+
+                  <div class="dq-meta-proof-grid">
+                    <div class="dq-meta-proof-card">
+                      <div class="dq-meta-proof-label">Before Scrubbing</div>
+                      <div id="dq-proof-before-stat" class="dq-meta-proof-stat dq-tabular">0 hidden fields</div>
+                      <div id="dq-proof-before-note" class="dq-meta-proof-note">Original PDF properties</div>
+                    </div>
+                    <div class="dq-meta-proof-card is-after">
+                      <div class="dq-meta-proof-label">After Scrubbing (Verified)</div>
+                      <div id="dq-proof-after-stat" class="dq-meta-proof-stat dq-tabular">0 hidden fields remaining</div>
+                      <div id="dq-proof-after-note" class="dq-meta-proof-note">0 B XMP stream &bull; Verified locally</div>
+                    </div>
+                  </div>
+
+                  <div class="dq-download-row">
+                    <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="document_clean.pdf">Download Clean PDF</a>
+                    <button id="dq-reset-btn" class="dq-link-reset" type="button">Clean another PDF</button>
+                  </div>
+                  <div class="dq-output-name-line">Saved as <code id="dq-output-filename">document_clean.pdf</code></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dq-privacy-mini" style="margin-top: 14px;">
+              <span>0 bytes uploaded &bull; Works offline</span>
+              <span id="dq-proof-bytes-local" class="dq-tabular">0 B on your device</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-info-section">
+      <div class="dq-container">
+        <div class="dq-info-wrap">
+          <div class="dq-info-card">
+            <h2>What Hidden Data Gets Removed?</h2>
+            <p>When you export a PDF from Microsoft Word, macOS Preview, Adobe Acrobat, or a phone scanner app, hidden fields are saved inside the file header even though you cannot see them on the page.</p>
+            <div class="dq-table-wrap">
+              <table class="dq-table">
+                <thead>
+                  <tr>
+                    <th>Hidden PDF Field</th>
+                    <th>What It Commonly Leaks</th>
+                    <th>Docqly Scrubber Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Hidden PDF Field"><strong>Author &amp; Title</strong></td>
+                    <td data-label="What It Commonly Leaks">Your laptop username, full personal name, or draft document title</td>
+                    <td data-label="Docqly Scrubber Action">Permanently erased from Info dictionary</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Hidden PDF Field"><strong>Creator &amp; Producer</strong></td>
+                    <td data-label="What It Commonly Leaks">Word version, CamScanner, macOS Quartz, or third-party PDF tool names</td>
+                    <td data-label="Docqly Scrubber Action">Permanently erased</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Hidden PDF Field"><strong>Creation &amp; Mod Dates</strong></td>
+                    <td data-label="What It Commonly Leaks">Exact timezone, creation timestamp, and every edit timestamp</td>
+                    <td data-label="Docqly Scrubber Action">Completely stripped from trailer Info</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Hidden PDF Field"><strong>XMP XML Stream</strong></td>
+                    <td data-label="What It Commonly Leaks">Hidden XML edit history, <code>DocumentID</code>, <code>InstanceID</code>, and app tags</td>
+                    <td data-label="Docqly Scrubber Action">Catalog &amp; page <code>/Metadata</code> deleted (0 bytes)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Hidden PDF Field"><strong>Private App Data</strong></td>
+                    <td data-label="What It Commonly Leaks">Embedded Photoshop/Illustrator <code>/PieceInfo</code> bloat</td>
+                    <td data-label="Docqly Scrubber Action">Removed while keeping pages 100% lossless</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dq-info-card">
+            <h2>Quick Answers</h2>
+            <div class="dq-faq-list">
+              <details class="dq-faq-item" open>
+                <summary>Does removing PDF metadata make text blurry or remove searchable text?</summary>
+                <div class="dq-faq-body"><p>No. Scrubbing deletes only invisible file properties and XML metadata streams. Your pages are never rasterized, so fonts, vector text, OCR searchability, and scanned image clarity remain 100% identical.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Does my PDF ever leave my computer or phone?</summary>
+                <div class="dq-faq-body"><p>Never. Both the metadata scan and the cleaning process run strictly inside your browser memory with zero network uploads. You can even enable Airplane Mode after opening this page.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Should I scrub official Canada IRCC barcode forms (IMM 5257 / IMM 1294)?</summary>
+                <div class="dq-faq-body"><p>No. Validated IRCC dynamic XFA forms must be uploaded unmodified so their 2D validation barcodes remain intact. Docqly checks for XFA forms automatically and alerts you first.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>What if I also need to lock fillable form answers or shrink file size?</summary>
+                <div class="dq-faq-body"><p>Metadata scrubbing is lossless and does not flatten interactive form fields. To lock fillable answers or fit under 2 MB / 4 MB / 6 MB caps, use our <a href="/flatten-pdf-offline/">Offline PDF Flattener</a> or <a href="/uscis-pdf-prep-tool/">USCIS PDF Prep Tool</a>.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/flatten-pdf-offline/">
+              <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
+              <span>Lock typed form fields and signatures into clean non-editable pages.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/flatten-pdf-vs-print-to-pdf/">
+              <strong>Guide: Flatten PDF vs Print to PDF &rarr;</strong>
+              <span>Learn which method preserves searchability, stops metadata leaks, and passes court &amp; USCIS checks.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="dq-sticky-bar" class="dq-sticky-bar" aria-live="polite">
+    <div class="dq-container dq-sticky-inner">
+      <div class="dq-sticky-meta">
+        <span id="dq-sticky-status" class="dq-sticky-status">Metadata Scrubber</span>
+        <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">Select PDF</span>
+      </div>
+      <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button" disabled>Remove Metadata</button>
+      <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download="document_clean.pdf" style="display: none;">Download PDF</a>
+    </div>
+  </div>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="/assets/js/site.js?v=6.4" defer></script>
+  <script src="/assets/js/metadata-engine.js?v=6.4" defer></script>
+</body>
+</html>

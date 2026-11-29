@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +36,6 @@
 </head>
 <body>
   <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
-  <a class="dq-skip-link" href="#main-content">Skip to guides</a>
 
   <header class="dq-header">
     <div class="dq-container dq-header-inner">
@@ -50,6 +49,7 @@
         <a href="/uscis-pdf-prep-tool/">USCIS</a>
         <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
         <a href="/guides/" aria-current="page">Guides</a>
       </nav>
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
@@ -67,6 +67,7 @@
       <a href="/uscis-pdf-prep-tool/">USCIS</a>
       <a href="/flatten-pdf-offline/">Flatten</a>
       <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
       <a href="/guides/" aria-current="page">Guides</a>
       <div class="dq-nav-divider"></div>
       <a href="/about/">About</a>
@@ -168,19 +169,31 @@
                 <td data-label="Root Cause">One file allowed per slot &amp; uncompressed mixed JPG + bank scans</td>
                 <td data-label="Instant Fix"><a href="/merge-pdf-under-4mb/">Merge PDF Under 4 MB</a> &bull; <a href="/guides/combine-passport-stamps-bank-statements-under-4mb/">Read G6 &rarr;</a></td>
               </tr>
+              <tr>
+                <td data-label="Portal"><strong>myUSCIS</strong></td>
+                <td data-label="Error Message">&ldquo;Unsupported characters in file name&rdquo;</td>
+                <td data-label="Root Cause">Apostrophe, accent, macOS em-dash, CamScanner colon, or <code>&amp; #</code></td>
+                <td data-label="Fix"><a href="/guides/uscis-unsupported-characters-in-file-name-fix/">Read G7 &rarr;</a></td>
+              </tr>
+              <tr>
+                <td data-label="Portal"><strong>Courts / Portals</strong></td>
+                <td data-label="Error Message">Print to PDF bloated size or broke XFA barcode</td>
+                <td data-label="Root Cause">Virtual printer rasterized pages or printed &ldquo;Please wait...&rdquo;</td>
+                <td data-label="Fix"><a href="/guides/flatten-pdf-vs-print-to-pdf/">Read G8 &rarr;</a></td>
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- All 4 Deep Semantic Technical Guides -->
+    <!-- All 8 Deep Semantic Technical Guides -->
     <section class="dq-section dq-section-alt">
       <div class="dq-container">
         <div class="dq-section-head">
           <h2>Deep Technical Guides (1,600+ Words Each, Source-Verified)</h2>
           <p>
-            Every guide includes real byte benchmarks, Color vs 8-bit Grayscale strategies, OS-specific instructions (Windows, macOS, iPhone, Android), and verified official links.
+            Every guide includes real byte benchmarks, official <code>.gov</code> / <code>.ca</code> / <code>.edu</code> citations, real applicant forum edge cases, and OS-specific instructions (Windows, macOS, iPhone, Android).
           </p>
         </div>
 
@@ -238,15 +251,33 @@
             </p>
             <a class="dq-guide-link" href="/guides/combine-passport-stamps-bank-statements-under-4mb/">Read Complete Guide G6 &rarr;</a>
           </article>
+
+          <article class="dq-guide-card">
+            <div class="dq-card-head"><span class="dq-portal-label">Guide G7 &bull; myUSCIS</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
+            <h3>How to Fix &ldquo;Unsupported Characters in File Name&rdquo; Error on USCIS Online Portal</h3>
+            <p>
+              Allowed ASCII characters, real Reddit &amp; OISS edge cases (apostrophes, accents, macOS smart dashes, CamScanner timestamps), 16 Bad &rarr; Good examples, and OS rename steps.
+            </p>
+            <a class="dq-guide-link" href="/guides/uscis-unsupported-characters-in-file-name-fix/">Read Complete Guide G7 &rarr;</a>
+          </article>
+
+          <article class="dq-guide-card">
+            <div class="dq-card-head"><span class="dq-portal-label">Guide G8 &bull; Portals &amp; Courts</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
+            <h3>Flatten PDF vs Print to PDF: Which Is Safer for Immigration &amp; Court Filings?</h3>
+            <p>
+              True AcroForm flattening vs Microsoft Print to PDF &amp; macOS Preview, CM/ECF federal court rules, IRCC 2D barcode protection, file size, OCR searchability, and metadata leaks.
+            </p>
+            <a class="dq-guide-link" href="/guides/flatten-pdf-vs-print-to-pdf/">Read Complete Guide G8 &rarr;</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Direct Links to All 4 Live Client-Side Tools -->
+    <!-- Direct Links to All 6 Live Client-Side Tools -->
     <section class="dq-section">
       <div class="dq-container">
         <div class="dq-section-head">
-          <h2>Apply These Rules Locally With Our 5 Zero-Upload Tools</h2>
+          <h2>Apply These Rules Locally With Our 6 Zero-Upload Tools</h2>
           <p>
             Every tool runs strictly in your device&rsquo;s browser RAM using <code>pdf.js</code> and <code>pdf-lib</code>, works in Airplane Mode, and includes an instant browser-generated Sample PDF for risk-free testing.
           </p>
@@ -272,6 +303,10 @@
           <a class="dq-related-card" href="/merge-pdf-under-4mb/">
             <strong>T5: Merge PDFs &amp; Scans Under 4 MB &rarr;</strong>
             <span>Combines PDFs and JPG/PNG photos in custom order safely under 3.85 MB, 1.90 MB, or 5.75 MB.</span>
+          </a>
+          <a class="dq-related-card" href="/remove-pdf-metadata-offline/">
+            <strong>T8: PDF Metadata &amp; Hidden Data Scrubber &rarr;</strong>
+            <span>Inspects and erases hidden Author, Creator, Dates, and XMP XML streams losslessly offline.</span>
           </a>
         </div>
 
@@ -306,6 +341,7 @@
               <li><a href="/uscis-pdf-prep-tool/">USCIS 6MB / 12MB Prep</a></li>
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
               <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
             </ul>
           </div>
           <div>
@@ -327,6 +363,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=6.3" defer></script>
+  <script src="/assets/js/site.js?v=6.4" defer></script>
 </body>
 </html>

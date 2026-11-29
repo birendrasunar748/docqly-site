@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.3">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.4">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +62,6 @@
 </head>
 <body>
   <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
-  <a class="dq-skip-link" href="#main-content">Skip to PDF tool</a>
 
   <header class="dq-header">
     <div class="dq-container dq-header-inner">
@@ -77,6 +76,7 @@
         <a href="/uscis-pdf-prep-tool/">USCIS</a>
         <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
         <a href="/guides/">Guides</a>
       </nav>
 
@@ -96,6 +96,7 @@
       <a href="/uscis-pdf-prep-tool/">USCIS</a>
       <a href="/flatten-pdf-offline/">Flatten</a>
       <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
       <a href="/guides/">Guides</a>
       <div class="dq-nav-divider"></div>
       <a href="/about/">About</a>
@@ -429,17 +430,33 @@
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
-          <a class="dq-dir-card dq-dir-card-wide" href="/merge-pdf-under-4mb/">
+          <a class="dq-dir-card" href="/merge-pdf-under-4mb/">
             <div class="dq-dir-left">
               <div class="dq-dir-icon dq-dir-icon-ok" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="13" height="13" rx="2"></rect><path d="M4 9v10a2 2 0 0 0 2 2h10"></path></svg>
               </div>
               <div class="dq-dir-meta">
                 <div class="dq-dir-top">
-                  <h3>Merge Multiple PDFs &amp; Photos Under 4 MB</h3>
-                  <span class="dq-dir-badge dq-dir-badge-ok">PDF + JPG / PNG</span>
+                  <h3>Merge PDFs &amp; Photos</h3>
+                  <span class="dq-dir-badge dq-dir-badge-ok">Under 4 MB</span>
                 </div>
-                <p>Combine passport stamps, bank statements, and phone photos into one portal-ready PDF.</p>
+                <p>Combine passport stamps, bank PDFs, and photos into one portal file.</p>
+              </div>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="dq-dir-card" href="/remove-pdf-metadata-offline/">
+            <div class="dq-dir-left">
+              <div class="dq-dir-icon dq-dir-icon-ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              </div>
+              <div class="dq-dir-meta">
+                <div class="dq-dir-top">
+                  <h3>PDF Metadata Scrubber</h3>
+                  <span class="dq-dir-badge dq-dir-badge-ok">Privacy Clean</span>
+                </div>
+                <p>Inspect &amp; erase hidden author names, device tags, dates, and XMP data.</p>
               </div>
             </div>
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
@@ -537,6 +554,24 @@
             </div>
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
+
+          <a class="dq-guide-row" href="/guides/uscis-unsupported-characters-in-file-name-fix/">
+            <div class="dq-guide-row-body">
+              <span class="dq-guide-cat">USCIS Online</span>
+              <h3>Fix &ldquo;Unsupported Characters in File Name&rdquo;</h3>
+              <p>16 real Bad &rarr; Good fixes for apostrophes, accents &amp; CamScanner.</p>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="dq-guide-row" href="/guides/flatten-pdf-vs-print-to-pdf/">
+            <div class="dq-guide-row-body">
+              <span class="dq-guide-cat">Courts &amp; Portals</span>
+              <h3>Flatten PDF vs Print to PDF: Which Is Safer?</h3>
+              <p>File size, OCR searchability, CM/ECF rules &amp; IRCC XFA barcodes.</p>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -574,6 +609,7 @@
               <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
               <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
             </ul>
           </div>
 
@@ -598,7 +634,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6.3" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=6.3" defer></script>
+  <script src="/assets/js/site.js?v=6.4" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=6.4" defer></script>
 </body>
 </html>
