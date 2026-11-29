@@ -179,9 +179,10 @@
     if (!box) return;
     box.classList.add('is-visible');
     var clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    var stepTag = clamped < 20 ? 'Step 1/3 · ' : (clamped < 90 ? 'Step 2/3 · ' : 'Step 3/3 · ');
     if (fill) fill.style.width = clamped + '%';
     if (pct) pct.textContent = clamped + '%';
-    if (txt && label) txt.textContent = label;
+    if (txt && label) txt.textContent = stepTag + label;
   }
 
   function hideProgress() {
@@ -1018,6 +1019,26 @@
       sub.textContent = 'Safely under the portal limit. Note: Flattening or Black & White mode converts digital vector pages into portal-safe page images, which can increase small PDF sizes while staying well under the portal cap.';
     } else {
       sub.textContent = 'Safely under the portal limit. Tap Download Merged PDF to save.';
+    }
+
+    var savedPct = totals.totalBytes > 0 ? Math.round((1 - outSize / totals.totalBytes) * 100) : 0;
+    var pill = panel.querySelector('.dq-saved-pill');
+    if (!pill && headline && headline.parentNode) {
+      pill = document.createElement('div');
+      pill.className = 'dq-saved-pill';
+      headline.parentNode.insertBefore(pill, headline);
+    }
+    if (pill) {
+      pill.classList.remove('is-neutral', 'is-warn');
+      if (!meetsLimit) {
+        pill.classList.add('is-warn');
+        pill.textContent = savedPct > 0 ? 'Reduced ' + savedPct + '% · Try Black & White Mode' : 'Try Black & White Mode';
+      } else if (savedPct > 0) {
+        pill.textContent = '✓ Saved ' + savedPct + '% · Portal-Ready Packet';
+      } else {
+        pill.classList.add('is-neutral');
+        pill.textContent = '✓ Merged & Under Portal Limit';
+      }
     }
 
     dlBtn.href = state.outputBlobUrl;

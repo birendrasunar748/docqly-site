@@ -1557,3 +1557,275 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v6.5 Pure Modern CSS Tool & Dropzone Polish (Linear / Stripe Refinement)
+   Zero HTML/JS modifications • Crisp Depth, Preset States & 375px Rhythm
+   ========================================================================== */
+.dq-tool-card-shell {
+  border-color: var(--dq-hairline, rgba(15, 23, 42, 0.08));
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -10px rgba(15, 23, 42, 0.10);
+}
+
+/* Refined Segmented Portal Tabs */
+.dq-portal-tabs {
+  border: 1px solid var(--dq-hairline, rgba(15, 23, 42, 0.07));
+  background: #F1F5F9;
+}
+
+.dq-portal-tab {
+  letter-spacing: -0.015em;
+  transition:
+    background-color var(--dq-transition),
+    color var(--dq-transition),
+    box-shadow var(--dq-transition),
+    border-color var(--dq-transition);
+}
+
+.dq-portal-tab.is-active {
+  border-color: rgba(29, 78, 216, 0.16);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 10px -4px rgba(29, 78, 216, 0.18);
+}
+
+/* Unmistakable Active Preset State with Subtle Blue / Emerald Refinement */
+.dq-preset-btn {
+  border-color: var(--dq-hairline, rgba(15, 23, 42, 0.09));
+  background: #F8FAFC;
+  transition:
+    transform var(--dq-transition),
+    border-color var(--dq-transition),
+    background-color var(--dq-transition),
+    box-shadow var(--dq-transition);
+}
+
+.dq-preset-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(29, 78, 216, 0.35);
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.07);
+}
+
+.dq-preset-btn.is-active {
+  border-color: var(--dq-primary);
+  background: linear-gradient(180deg, #F5F9FF 0%, #EFF6FF 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(29, 78, 216, 0.45),
+    0 2px 10px -3px rgba(29, 78, 216, 0.22);
+}
+
+.dq-preset-btn.is-active .dq-preset-sub {
+  color: var(--dq-ok);
+  font-weight: 600;
+}
+
+/* Upgraded Dropzone Hover & Drag-Active Ambient Glow */
+.dq-dropzone {
+  border: 1.5px dashed rgba(29, 78, 216, 0.28);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(29, 78, 216, 0.055) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #FAFCFF 0%, #F4F8FF 100%);
+  transition:
+    border-color var(--dq-transition),
+    background var(--dq-transition),
+    box-shadow var(--dq-transition),
+    transform var(--dq-transition);
+}
+
+.dq-dropzone:hover,
+.dq-dropzone.is-dragover {
+  border-color: var(--dq-primary);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(29, 78, 216, 0.11) 0%, rgba(239, 246, 255, 0.45) 75%),
+    #EFF6FF;
+  box-shadow:
+    0 0 0 4px rgba(29, 78, 216, 0.09),
+    0 12px 28px -14px rgba(29, 78, 216, 0.24);
+}
+
+.dq-dropzone-icon {
+  transition: transform var(--dq-transition), box-shadow var(--dq-transition), border-color var(--dq-transition);
+}
+
+.dq-dropzone:hover .dq-dropzone-icon,
+.dq-dropzone.is-dragover .dq-dropzone-icon {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.4);
+  box-shadow: 0 6px 14px -6px rgba(29, 78, 216, 0.28);
+}
+
+.dq-privacy-line {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(4, 120, 87, 0.07);
+}
+
+/* Result & File Bar Refined Elevation */
+.dq-file-bar,
+.dq-advanced,
+.dq-result-panel {
+  border-color: var(--dq-hairline, rgba(15, 23, 42, 0.09));
+}
+
+.dq-result-panel.is-visible {
+  box-shadow:
+    0 1px 2px rgba(4, 120, 87, 0.06),
+    0 10px 26px -12px rgba(4, 120, 87, 0.18);
+}
+
+/* Mobile 375px Vertical Rhythm & Breathing Room */
+@media (max-width: 479px) {
+  .dq-tool-header {
+    padding: 18px 0 16px;
+  }
+  .dq-tool-stage {
+    padding: 14px 0 26px;
+  }
+  .dq-tool-card-shell {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .dq-dropzone {
+    padding: 24px 14px 20px;
+  }
+  .dq-preset-btn {
+    padding: 8px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dq-preset-btn:hover,
+  .dq-dropzone:hover .dq-dropzone-icon,
+  .dq-dropzone.is-dragover .dq-dropzone-icon {
+    transform: none !important;
+  }
+  .dq-progress-fill::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   v6.5 UX Upgrades: Step Progress Sheen, Saved % Badge & 48px+ Mobile Targets
+   ========================================================================== */
+.dq-dropzone.is-dragover {
+  transform: scale(1.006);
+}
+
+.dq-progress-box {
+  border-color: rgba(29, 78, 216, 0.18);
+  background: linear-gradient(180deg, #F8FAFF 0%, #F1F5FF 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dq-progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.dq-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  animation: dq-progress-sheen 1.4s ease-in-out infinite;
+}
+
+@keyframes dq-progress-sheen {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Emerald Size-Reduction Highlight Pill ("Saved XX%") */
+.dq-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+  color: #065F46;
+  font-family: var(--dq-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.dq-saved-pill.is-neutral {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E40AF;
+}
+
+.dq-saved-pill.is-warn {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+/* Thumb-Friendly 48px+ Primary Actions & Compare Controls on 375px Mobile */
+.dq-dropzone-actions .dq-btn,
+.dq-action-row .dq-btn-primary,
+.dq-primary-action-row .dq-btn-primary,
+.dq-download-row .dq-btn-success,
+.dq-sticky-bar .dq-btn {
+  min-height: 48px;
+}
+
+.dq-compare-box {
+  border-color: var(--dq-hairline, rgba(15, 23, 42, 0.09));
+  box-shadow: var(--dq-shadow-sm);
+}
+
+.dq-compare-bar {
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--dq-border);
+}
+
+.dq-preview-btn {
+  transition: background-color var(--dq-transition), border-color var(--dq-transition), color var(--dq-transition);
+}
+
+.dq-preview-btn:hover:not(:disabled):not(.is-active) {
+  border-color: var(--dq-primary);
+  color: var(--dq-primary);
+  background: var(--dq-primary-soft);
+}
+
+@media (max-width: 639px) {
+  .dq-preview-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dq-preview-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+  .dq-download-row {
+    gap: 10px;
+  }
+  .dq-download-row .dq-btn-success,
+  .dq-download-row .dq-btn-secondary {
+    width: 100%;
+    min-height: 48px;
+  }
+  .dq-compare-pane-head {
+    padding: 9px 8px;
+  }
+  .dq-compare-size {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+

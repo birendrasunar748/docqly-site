@@ -238,9 +238,10 @@
     if (!box) return;
     box.classList.add('is-visible');
     var clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    var stepTag = clamped < 20 ? 'Step 1/3 · ' : (clamped < 90 ? 'Step 2/3 · ' : 'Step 3/3 · ');
     fill.style.width = clamped + '%';
     if (pct) pct.textContent = clamped + '%';
-    if (txt && label) txt.textContent = label;
+    if (txt && label) txt.textContent = stepTag + label;
   }
 
   function hideProgress() {
@@ -1047,6 +1048,31 @@
     } else {
       headline.textContent = origStr + ' → ' + outStr + ' (Try Grayscale)';
       sub.textContent = 'Open Advanced Settings and turn on Black & White mode for a smaller file.';
+    }
+
+    // Crisp visual reduction badge ("Saved XX%") above headline
+    var pill = panel.querySelector('.dq-saved-pill');
+    if (!pill && headline && headline.parentNode) {
+      pill = document.createElement('div');
+      pill.className = 'dq-saved-pill';
+      headline.parentNode.insertBefore(pill, headline);
+    }
+    if (pill) {
+      pill.classList.remove('is-neutral', 'is-warn');
+      if (info.guardTriggered) {
+        pill.classList.add('is-neutral');
+        pill.textContent = '✓ Already Optimal · Original Kept';
+      } else if (state.preset.mode === 'flatten') {
+        pill.textContent = savedPct > 0 ? '✓ Flattened & Saved ' + savedPct + '%' : '✓ Locked Static Pages';
+      } else if (!info.meetsLimit) {
+        pill.classList.add('is-warn');
+        pill.textContent = savedPct > 0 ? 'Reduced ' + savedPct + '% · Try Black & White Mode' : 'Try Black & White Mode';
+      } else if (savedPct > 0) {
+        pill.textContent = '✓ Saved ' + savedPct + '% · Safe Under Limit';
+      } else {
+        pill.classList.add('is-neutral');
+        pill.textContent = '✓ Portal-Ready PDF';
+      }
     }
 
     dlBtn.href = state.outputBlobUrl;

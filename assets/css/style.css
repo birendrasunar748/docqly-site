@@ -4,12 +4,14 @@
    ========================================================================== */
 
 :root {
-  /* Color System */
-  --dq-bg: #F6F8FC;
+  /* Color System (Slate / Zinc Clean Canvas) */
+  --dq-bg: #F8FAFC;
   --dq-surface: #FFFFFF;
   --dq-surface-subtle: #F8FAFC;
+  --dq-surface-soft: #F8FAFC;
   --dq-surface-muted: #F1F5F9;
   --dq-border: #E2E8F0;
+  --dq-hairline: rgba(15, 23, 42, 0.08);
   --dq-border-strong: #CBD5E1;
 
   --dq-ink: #0F172A;
@@ -50,16 +52,18 @@
   --dq-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --dq-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Layout & Elevation */
+  /* Layout & Multi-Layered SaaS Elevation */
   --dq-container: 1120px;
   --dq-prose: 820px;
   --dq-radius-sm: 10px;
   --dq-radius-md: 16px;
   --dq-radius-lg: 18px;
   --dq-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --dq-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -10px rgba(15, 23, 42, 0.08);
-  --dq-shadow-md: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 32px -14px rgba(15, 23, 42, 0.12);
-  --dq-shadow-primary: 0 2px 6px rgba(29, 78, 216, 0.24), 0 8px 18px -6px rgba(29, 78, 216, 0.30);
+  --dq-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --dq-shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -8px rgba(15, 23, 42, 0.09);
+  --dq-shadow-hover: 0 2px 4px rgba(15, 23, 42, 0.04), 0 12px 28px -10px rgba(29, 78, 216, 0.14);
+  --dq-shadow-primary: 0 1px 2px rgba(29, 78, 216, 0.22), 0 6px 16px -4px rgba(29, 78, 216, 0.28);
+  --dq-focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.22);
   --dq-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -206,8 +210,10 @@ code {
   z-index: 120;
   max-width: 100%;
   overflow-x: clip;
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--dq-border);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dq-hairline);
 }
 
 .dq-header-inner {
@@ -2463,6 +2469,157 @@ p {
   color: var(--dq-ink-muted);
   margin: 0;
 }
+
+/* ==========================================================================
+   v6.5 Pure Modern CSS SaaS Polish (Linear / Stripe Refinement)
+   Zero HTML/JS modifications • Enhanced Typography, Depth, Motion & A11y
+   ========================================================================== */
+h1, h2, h3 {
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+/* Tabular Numerals for All Byte, Size, Percentage & Page Counters */
+.dq-tabular,
+.dq-dir-badge,
+.dq-status-tag,
+.dq-step-dot,
+.dq-meta-proof-stat,
+.dq-page-pill,
+.dq-file-stats,
+.dq-sticky-size,
+.dq-result-headline,
+.dq-merge-meta,
+.dq-preset-title,
+.dq-preset-sub,
+.dq-saved-pill {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Focus-Visible Rings Across All Interactive Controls */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--dq-primary);
+  outline-offset: 2px;
+  box-shadow: var(--dq-focus-ring);
+}
+
+/* Refined Card Surfaces, Hairline Borders & Smooth Micro-Interactions */
+.dq-steps-strip,
+.dq-trust-split,
+.dq-info-card,
+.dq-editorial-box,
+.dq-author-box {
+  border-color: var(--dq-hairline);
+  box-shadow: var(--dq-shadow-sm);
+}
+
+.dq-dir-card,
+.dq-guide-card,
+.dq-guide-row,
+.dq-related-card,
+.dq-launch-card {
+  border-color: var(--dq-hairline);
+  box-shadow: var(--dq-shadow-xs);
+  transition:
+    transform var(--dq-transition),
+    border-color var(--dq-transition),
+    box-shadow var(--dq-transition),
+    background-color var(--dq-transition);
+}
+
+.dq-dir-card:hover,
+.dq-guide-card:hover,
+.dq-guide-row:hover,
+.dq-related-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(29, 78, 216, 0.36);
+  box-shadow: var(--dq-shadow-hover);
+}
+
+.dq-dir-card:active,
+.dq-guide-card:active,
+.dq-guide-row:active,
+.dq-related-card:active {
+  transform: translateY(0);
+}
+
+/* Crisp Button Micro-Elevation */
+.dq-btn {
+  letter-spacing: -0.01em;
+  transition:
+    transform var(--dq-transition),
+    background-color var(--dq-transition),
+    border-color var(--dq-transition),
+    box-shadow var(--dq-transition),
+    color var(--dq-transition);
+}
+
+.dq-btn-primary:hover:not(:disabled),
+.dq-btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.dq-btn-secondary {
+  border-color: var(--dq-hairline);
+  box-shadow: var(--dq-shadow-xs);
+}
+
+.dq-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: var(--dq-shadow-sm);
+}
+
+.dq-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Refined Nav Link Active/Hover Polish */
+.dq-nav a {
+  letter-spacing: -0.01em;
+  transition: background-color var(--dq-transition), color var(--dq-transition);
+}
+
+/* Balanced Mobile Rhythm (375px) */
+@media (max-width: 479px) {
+  .dq-home-section {
+    padding: 32px 0;
+  }
+  .dq-dir-card,
+  .dq-guide-row {
+    padding: 14px 15px;
+  }
+}
+
+/* Accessibility: Honor User Reduced-Motion Preference Globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dq-dir-card:hover,
+  .dq-guide-card:hover,
+  .dq-guide-row:hover,
+  .dq-related-card:hover,
+  .dq-btn:hover {
+    transform: none !important;
+  }
+}
+
 
 
 

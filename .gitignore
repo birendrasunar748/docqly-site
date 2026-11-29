@@ -1,0 +1,6 @@
+# Keep local agent skills private and out of public GitHub / Cloudflare Pages deploys
+.agents/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
