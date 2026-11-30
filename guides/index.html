@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,6 +50,7 @@
         <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
         <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
         <a href="/guides/" aria-current="page">Guides</a>
       </nav>
       <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
@@ -68,6 +69,8 @@
       <a href="/flatten-pdf-offline/">Flatten</a>
       <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
         <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
       <a href="/guides/" aria-current="page">Guides</a>
       <div class="dq-nav-divider"></div>
       <a href="/about/">About</a>
@@ -99,8 +102,8 @@
             <a class="dq-quick-launch-btn" href="/ircc-pdf-compressor-4mb/">IRCC 4 MB Tool &rarr;</a>
             <a class="dq-quick-launch-btn" href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2 MB Fixer &rarr;</a>
             <a class="dq-quick-launch-btn" href="/uscis-pdf-prep-tool/">USCIS 6 MB / 12 MB Tool &rarr;</a>
-            <a class="dq-quick-launch-btn" href="/flatten-pdf-offline/">Offline PDF Flattener &rarr;</a>
-            <a class="dq-quick-launch-btn" href="/merge-pdf-under-4mb/">Merge PDF Under 4 MB &rarr;</a>
+            <a class="dq-quick-launch-btn" href="/visa-passport-photo-maker/">Visa &amp; Passport Photo &rarr;</a>
+            <a class="dq-quick-launch-btn" href="/compress-image-exact-kb/">Exact-KB Image Tool &rarr;</a>
           </div>
         </div>
       </div>
@@ -148,14 +151,14 @@
               <tr>
                 <td data-label="Portal Error"><strong>&ldquo;Unsupported characters in file name&rdquo;</strong></td>
                 <td data-label="Portal">myUSCIS</td>
-                <td data-label="Root Cause">Filename contains <code>&amp; # % @</code>, commas, or accented letters outside <code>[A-Za-z0-9 ._-()]</code></td>
-                <td data-label="Instant Fix"><a href="/uscis-pdf-prep-tool/">USCIS Prep Tool</a> &bull; <a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/">Read G5 &rarr;</a></td>
+                <td data-label="Root Cause">Apostrophe, accent, macOS em-dash, CamScanner colon, or <code>&amp; # % @</code> outside <code>[A-Za-z0-9 ._-()]</code></td>
+                <td data-label="Instant Fix"><a href="/uscis-pdf-prep-tool/">USCIS Prep Tool</a> &bull; <a href="/guides/uscis-unsupported-characters-in-file-name-fix/">Read G7 &rarr;</a></td>
               </tr>
               <tr>
                 <td data-label="Portal Error"><strong>&ldquo;Encrypted / Password-protected PDF rejected&rdquo;</strong></td>
                 <td data-label="Portal">USCIS / IRCC / CEAC</td>
                 <td data-label="Root Cause">Bank statement, IRS PDF, or university I-20 carries hidden owner-password lock</td>
-                <td data-label="Instant Fix"><a href="/uscis-pdf-prep-tool/">USCIS Pre-Flight</a> &bull; <a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/#encryption-fix">Unlock Steps &rarr;</a></td>
+                <td data-label="Instant Fix"><a href="/uscis-pdf-prep-tool/">USCIS Pre-Flight</a> &bull; <a href="/guides/uscis-pdf-upload-requirements-6mb-12mb/#encryption-fix">Read G5 &rarr;</a></td>
               </tr>
               <tr>
                 <td data-label="Portal Error"><strong>Uploaded fillable PDF displays blank answers to reviewer</strong></td>
@@ -170,16 +173,22 @@
                 <td data-label="Instant Fix"><a href="/merge-pdf-under-4mb/">Merge PDF Under 4 MB</a> &bull; <a href="/guides/combine-passport-stamps-bank-statements-under-4mb/">Read G6 &rarr;</a></td>
               </tr>
               <tr>
-                <td data-label="Portal"><strong>myUSCIS</strong></td>
-                <td data-label="Error Message">&ldquo;Unsupported characters in file name&rdquo;</td>
-                <td data-label="Root Cause">Apostrophe, accent, macOS em-dash, CamScanner colon, or <code>&amp; #</code></td>
-                <td data-label="Fix"><a href="/guides/uscis-unsupported-characters-in-file-name-fix/">Read G7 &rarr;</a></td>
+                <td data-label="Portal Error"><strong>Print to PDF bloated file size or broke XFA barcode</strong></td>
+                <td data-label="Portal">Courts / Portals</td>
+                <td data-label="Root Cause">Virtual printer rasterized pages or printed &ldquo;Please wait...&rdquo; placeholder</td>
+                <td data-label="Instant Fix"><a href="/flatten-pdf-offline/">Offline PDF Flattener</a> &bull; <a href="/guides/flatten-pdf-vs-print-to-pdf/">Read G8 &rarr;</a></td>
               </tr>
               <tr>
-                <td data-label="Portal"><strong>Courts / Portals</strong></td>
-                <td data-label="Error Message">Print to PDF bloated size or broke XFA barcode</td>
-                <td data-label="Root Cause">Virtual printer rasterized pages or printed &ldquo;Please wait...&rdquo;</td>
-                <td data-label="Fix"><a href="/guides/flatten-pdf-vs-print-to-pdf/">Read G8 &rarr;</a></td>
+                <td data-label="Portal Error"><strong>&ldquo;Photo failed quality standards&rdquo; / &ldquo;Exceeds 240 KB&rdquo; / &ldquo;Overly compressed (&gt;20:1)&rdquo;</strong></td>
+                <td data-label="Portal">US DS-160 / CEAC</td>
+                <td data-label="Root Cause">Non-square ratio, &gt; 240 KB, compressed under ~55 KB (&gt;20:1), iPhone .HEIC, or head outside 50%&ndash;69%</td>
+                <td data-label="Instant Fix"><a href="/visa-passport-photo-maker/">Visa Photo Resizer</a> &bull; <a href="/guides/ds-160-canadian-passport-digital-photo-rules/">Read G9 &rarr;</a></td>
+              </tr>
+              <tr>
+                <td data-label="Portal Error"><strong>Canada Passport &ldquo;&lt; 200 KB&rdquo; or PR Portal &ldquo;2000&times;2999 px / Too dark&rdquo;</strong></td>
+                <td data-label="Portal">Canada Passport / IRCC</td>
+                <td data-label="Root Cause">WhatsApp/compressor dropped below 200 KB floor or studio photo exceeded 2000&times;2800 px max</td>
+                <td data-label="Instant Fix"><a href="/visa-passport-photo-maker/">Visa Photo Resizer</a> &bull; <a href="/guides/ds-160-canadian-passport-digital-photo-rules/">Read G9 &rarr;</a></td>
               </tr>
             </tbody>
           </table>
@@ -187,7 +196,7 @@
       </div>
     </section>
 
-    <!-- All 8 Deep Semantic Technical Guides -->
+    <!-- All 9 Deep Semantic Technical Guides -->
     <section class="dq-section dq-section-alt">
       <div class="dq-container">
         <div class="dq-section-head">
@@ -269,17 +278,26 @@
             </p>
             <a class="dq-guide-link" href="/guides/flatten-pdf-vs-print-to-pdf/">Read Complete Guide G8 &rarr;</a>
           </article>
+
+          <article class="dq-guide-card">
+            <div class="dq-card-head"><span class="dq-portal-label">Guide G9 &bull; DS-160 &amp; Canada Photo</span><span class="dq-status-tag dq-status-guide">Verified Guide</span></div>
+            <h3>US Visa (DS-160) &amp; Canadian Passport Digital Photo Size Rules (KB, Pixels, DPI)</h3>
+            <p>
+              3-way comparison of US DS-160 (&le; 240 KB, 20:1 ratio), Canada Digital Passport (200 KB&ndash;5 MB floor), &amp; IRCC PR Portal (715&times;1000&ndash;2000&times;2800 px), plus Reddit fixes &amp; iPhone HEIC steps.
+            </p>
+            <a class="dq-guide-link" href="/guides/ds-160-canadian-passport-digital-photo-rules/">Read Complete Guide G9 &rarr;</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Direct Links to All 6 Live Client-Side Tools -->
+    <!-- Direct Links to All 8 Live Client-Side Tools -->
     <section class="dq-section">
       <div class="dq-container">
         <div class="dq-section-head">
-          <h2>Apply These Rules Locally With Our 6 Zero-Upload Tools</h2>
+          <h2>Apply These Rules Locally With Our 8 Zero-Upload Tools</h2>
           <p>
-            Every tool runs strictly in your device&rsquo;s browser RAM using <code>pdf.js</code> and <code>pdf-lib</code>, works in Airplane Mode, and includes an instant browser-generated Sample PDF for risk-free testing.
+            Every PDF and digital photo tool runs strictly inside your device&rsquo;s local browser memory, works in Airplane Mode, and includes an instant built-in Demo File for risk-free testing.
           </p>
         </div>
 
@@ -307,6 +325,14 @@
           <a class="dq-related-card" href="/remove-pdf-metadata-offline/">
             <strong>T8: PDF Metadata &amp; Hidden Data Scrubber &rarr;</strong>
             <span>Inspects and erases hidden Author, Creator, Dates, and XMP XML streams losslessly offline.</span>
+          </a>
+          <a class="dq-related-card" href="/visa-passport-photo-maker/">
+            <strong>T6: US Visa &amp; Canada Passport Photo Resizer &rarr;</strong>
+            <span>Client-side DS-160 (600&times;600 px &le; 235 KB + 20:1 guard), Canada 5:7 (200 KB&ndash;5 MB) &amp; IRCC PR calibration.</span>
+          </a>
+          <a class="dq-related-card" href="/compress-image-exact-kb/">
+            <strong>T7: Exact-KB Image Compressor (20KB&ndash;240KB) &rarr;</strong>
+            <span>Binary-search quality + smart scaling to hit 20 KB, 50 KB, 100 KB, 200 KB, or custom KB offline.</span>
           </a>
         </div>
 
@@ -342,6 +368,8 @@
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
               <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
               <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
             </ul>
           </div>
           <div>
@@ -363,6 +391,6 @@
       </div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=6.5" defer></script>
+  <script src="/assets/js/site.js?v=6.6" defer></script>
 </body>
 </html>

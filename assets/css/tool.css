@@ -1829,3 +1829,162 @@
   }
 }
 
+/* ==========================================================================
+   v6.6 Digital Photo Cluster Styles (T6 Visa Photo Maker + T7 Exact-KB)
+   ========================================================================== */
+.dq-presets-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 599px) {
+  .dq-presets-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dq-presets-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (min-width: 640px) {
+  .dq-presets-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.dq-custom-kb-row {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--dq-surface-subtle);
+  border: 1px solid var(--dq-hairline, rgba(15, 23, 42, 0.09));
+}
+
+.dq-custom-kb-row.is-visible {
+  display: flex;
+}
+
+.dq-custom-kb-row label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dq-ink);
+}
+
+.dq-custom-kb-input {
+  width: 96px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dq-border-strong);
+  font-family: var(--dq-font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--dq-ink);
+  background: #FFFFFF;
+}
+
+.dq-photo-editor {
+  margin: 14px 0;
+  border: 1px solid var(--dq-hairline, rgba(15, 23, 42, 0.09));
+  border-radius: 14px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.dq-photo-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--dq-border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dq-ink);
+}
+
+.dq-photo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 14px;
+  background: #E2E8F0;
+}
+
+.dq-photo-canvas-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+  background: #FFFFFF;
+}
+
+.dq-photo-canvas-wrap canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 290px;
+  width: auto;
+  height: auto;
+}
+
+.dq-photo-sliders {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--dq-border);
+}
+
+@media (min-width: 560px) {
+  .dq-photo-sliders {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+.dq-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dq-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--dq-ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dq-slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--dq-primary);
+  cursor: pointer;
+}
+
+.dq-img-compare-preview {
+  display: inline-block;
+  max-width: 100%;
+  max-height: 280px;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+

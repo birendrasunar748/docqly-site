@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US Visa (DS-160) &amp; Canada Passport Photo Resizer | Docqly</title>
+  <meta name="description" content="Resize &amp; crop US Visa DS-160 (600x600, &le;240KB) and Canada IRCC / Passport digital photos (200KB-5MB) 100% offline on your device. Zero server upload.">
+  <link rel="canonical" href="https://docqly.com/visa-passport-photo-maker/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="US Visa (DS-160) &amp; Canadian Passport Digital Photo Resizer">
+  <meta property="og:description" content="Crop and calibrate US Visa DS-160 (600x600 &le;235 KB) and Canada Digital Passport / IRCC photos (200 KB–5 MB) strictly in your browser with zero uploads.">
+  <meta property="og:url" content="https://docqly.com/visa-passport-photo-maker/">
+  <meta property="og:image" content="https://docqly.com/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.6">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Visa & Passport Photo Resizer", "item": "https://docqly.com/visa-passport-photo-maker/" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Docqly US Visa (DS-160) & Canadian Passport Digital Photo Resizer",
+        "url": "https://docqly.com/visa-passport-photo-maker/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "US Visa DS-160 / DS-260 Square Crop (600x600 to 1200x1200 px, sRGB JPEG <= 235 KB)",
+          "Canada Digital Passport Photo (5:7 Ratio, 200 KB to 5 MB Minimum Floor Guard)",
+          "Canada IRCC PR Portal Photo (715x1000 to 2000x2800 px, <= 4 MB)",
+          "100% On-Device Canvas Processing (Zero Server Upload — Works Offline)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the exact digital photo dimensions for US Visa DS-160?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Official travel.state.gov specifications require a 1:1 square sRGB JPEG between 600x600 and 1200x1200 pixels, file size equal to or less than 240 KB, and compression ratio <= 20:1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Canada Digital Passport require a minimum of 200 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canada's online passport portal rejects low-detail compressed images under 200 KB to guarantee sharp facial biometrics. Docqly automatically protects the 200 KB minimum floor on the Canada Passport preset."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Docqly alter my face or replace my background with AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both travel.state.gov and Canada.ca explicitly prohibit digital retouching, filters, and AI background cut-outs. Docqly only crops framing, resizes pixels, and calibrates JPEG file size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my passport or visa photos uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Cropping, pixel resizing, and sRGB JPEG encoding happen 100% inside your device's browser memory with 0 bytes uploaded."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/" aria-current="page">Visa Photo</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/" aria-current="page">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
+      <a href="/guides/">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-tool-header">
+      <div class="dq-container">
+        <h1>US Visa (DS-160) &amp; Canadian Passport Digital Photo Resizer</h1>
+        <p class="dq-tool-lead">Crop to exact official ratios and calibrate JPEG size (&le; 235 KB for US DS-160 or 200 KB&ndash;5 MB for Canada) right on your device.</p>
+      </div>
+    </section>
+
+    <section class="dq-tool-stage">
+      <div class="dq-container">
+        <div class="dq-tool-shell-wrap">
+          <div id="dq-tool-root" class="dq-tool-card-shell" data-tool="visa-photo">
+            <div class="dq-preset-group" role="group" aria-label="Choose official photo preset">
+              <div class="dq-presets dq-presets-3">
+                <button type="button" class="dq-preset-btn is-active" data-preset="us-ds160" aria-pressed="true">
+                  <span class="dq-preset-title">US Visa (DS-160)</span>
+                  <span class="dq-preset-sub">600&times;600 &middot; &le; 235 KB sRGB</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="ca-passport" aria-pressed="false">
+                  <span class="dq-preset-title">Canada Passport</span>
+                  <span class="dq-preset-sub">5:7 Ratio &middot; 200 KB&ndash;5 MB</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="ca-ircc" aria-pressed="false">
+                  <span class="dq-preset-title">IRCC PR Portal</span>
+                  <span class="dq-preset-sub">1000&times;1400 &middot; &le; 3.85 MB</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="dq-dropzone" class="dq-dropzone" role="button" tabindex="0" aria-label="Select a portrait photo from your device">
+              <div class="dq-dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="12" cy="10" r="3"></circle>
+                  <path d="M7 21v-1a5 5 0 0 1 10 0v1"></path>
+                </svg>
+              </div>
+              <div class="dq-dropzone-title">Drop your portrait photo here (JPG, PNG, WebP)</div>
+              <div class="dq-dropzone-actions">
+                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select Photo</button>
+                <button id="dq-sample-btn" class="dq-btn dq-btn-secondary dq-btn-lg" type="button">Try Demo Photo</button>
+              </div>
+              <div class="dq-privacy-line">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Photos never leave your device &bull; No AI alteration</span>
+              </div>
+              <input id="dq-file-input" class="dq-file-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+            </div>
+
+            <div id="dq-error-box" class="dq-error-box" role="alert"></div>
+
+            <div id="dq-workspace" class="dq-workspace">
+              <div class="dq-file-bar">
+                <div class="dq-file-meta">
+                  <div id="dq-file-name" class="dq-file-name">portrait.jpg</div>
+                  <div id="dq-file-stats" class="dq-file-stats dq-tabular">Loading image dimensions...</div>
+                </div>
+                <button id="dq-change-file-btn" class="dq-btn dq-btn-secondary dq-btn-compact" type="button">Change</button>
+              </div>
+
+              <!-- Live Framing Preview + Adjustable Crop Sliders -->
+              <div class="dq-photo-editor">
+                <div class="dq-photo-editor-head">
+                  <span>Live Crop &amp; Framing Preview &middot; <span id="dq-editor-dims" class="dq-tabular">600 &times; 600 px</span></span>
+                  <div class="dq-preview-controls">
+                    <button id="dq-toggle-guide-btn" class="dq-preview-btn" type="button">Hide Head Guide</button>
+                    <button id="dq-reset-crop-btn" class="dq-preview-btn" type="button">Reset Crop</button>
+                  </div>
+                </div>
+                <div class="dq-photo-stage">
+                  <div class="dq-photo-canvas-wrap">
+                    <canvas id="dq-photo-preview-canvas" width="320" height="320" aria-label="Live cropped visa photo preview"></canvas>
+                  </div>
+                </div>
+                <div class="dq-photo-sliders">
+                  <div class="dq-slider-field">
+                    <div class="dq-slider-top">
+                      <label for="dq-zoom-slider">Zoom</label>
+                      <span id="dq-zoom-val">1.0&times;</span>
+                    </div>
+                    <input id="dq-zoom-slider" type="range" min="1" max="2.5" step="0.05" value="1">
+                  </div>
+                  <div class="dq-slider-field">
+                    <div class="dq-slider-top">
+                      <label for="dq-x-slider">Left / Right</label>
+                      <span id="dq-x-val">0%</span>
+                    </div>
+                    <input id="dq-x-slider" type="range" min="-100" max="100" step="1" value="0">
+                  </div>
+                  <div class="dq-slider-field">
+                    <div class="dq-slider-top">
+                      <label for="dq-y-slider">Up / Down</label>
+                      <span id="dq-y-val">0%</span>
+                    </div>
+                    <input id="dq-y-slider" type="range" min="-100" max="100" step="1" value="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="dq-primary-action-row">
+                <button id="dq-compress-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button" disabled>Create Portal-Ready Photo</button>
+              </div>
+
+              <div id="dq-progress-box" class="dq-progress-box" aria-live="polite">
+                <div class="dq-progress-top">
+                  <span id="dq-progress-label">Preparing photo...</span>
+                  <span id="dq-progress-pct" class="dq-tabular">0%</span>
+                </div>
+                <div class="dq-progress-track"><div id="dq-progress-fill" class="dq-progress-fill"></div></div>
+              </div>
+
+              <!-- Progressive Disclosure: Advanced Controls & 5-Point Pre-Flight Check -->
+              <details class="dq-advanced">
+                <summary>Advanced Settings &amp; 5-Point Photo Pre-Flight Check</summary>
+                <div class="dq-advanced-body">
+                  <div class="dq-option-list">
+                    <div id="dq-ds160-size-row" class="dq-check-row" style="justify-content: space-between; align-items: center;">
+                      <div>
+                        <span class="dq-check-title">DS-160 Output Resolution</span>
+                        <span class="dq-check-desc">600&times;600 px is the State Department standard (also required for DV Lottery). 1200&times;1200 px is the maximum allowed.</span>
+                      </div>
+                      <select id="dq-opt-ds160-px" aria-label="Choose DS-160 output resolution" style="min-height: 38px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--dq-border-strong); font-weight: 600;">
+                        <option value="600" selected>600 &times; 600 px</option>
+                        <option value="900">900 &times; 900 px</option>
+                        <option value="1200">1200 &times; 1200 px</option>
+                      </select>
+                    </div>
+                    <label class="dq-check-row" for="dq-opt-clean-name">
+                      <input id="dq-opt-clean-name" type="checkbox" checked>
+                      <div>
+                        <span class="dq-check-title">Use Portal-Safe English Filename</span>
+                        <span class="dq-check-desc">Removes accents and special characters so DS-160, USCIS OPT, and IRCC portals accept the JPEG cleanly.</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div class="dq-preflight">
+                    <div class="dq-preflight-head">
+                      <p class="dq-preflight-title">5-Point Digital Photo Pre-Flight Check</p>
+                    </div>
+                    <ul id="dq-preflight-list" class="dq-preflight-list"></ul>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Result Panel + Before & After Image Compare -->
+              <div id="dq-result-panel" class="dq-result-panel">
+                <div class="dq-result-simple">
+                  <p id="dq-result-headline" class="dq-result-headline" role="status" aria-live="polite">600 &times; 600 px &bull; Ready!</p>
+                  <p id="dq-result-sub" class="dq-result-sub">Tap Download Photo to save your sRGB JPEG.</p>
+                  <div class="dq-download-row">
+                    <a id="dq-download-btn" class="dq-btn dq-btn-success dq-btn-lg" href="#" download="US_DS160_Photo.jpg">Download Portal-Ready Photo</a>
+                    <button id="dq-reset-btn" class="dq-link-reset" type="button">Prepare another photo</button>
+                  </div>
+                  <div class="dq-output-name-line">Saved as <code id="dq-output-filename">US_DS160_Photo.jpg</code></div>
+                </div>
+
+                <div id="dq-preview-box" class="dq-compare-box" hidden>
+                  <div class="dq-compare-bar">
+                    <span class="dq-preview-title">Before &amp; After Compare (Guide Lines Never Exported)</span>
+                  </div>
+                  <div class="dq-compare-grid">
+                    <div class="dq-compare-pane">
+                      <div class="dq-compare-pane-head">
+                        <span class="dq-compare-tag dq-tag-before">Before</span>
+                        <span id="dq-before-size" class="dq-compare-size dq-tabular">&mdash;</span>
+                      </div>
+                      <div class="dq-compare-viewport">
+                        <img id="dq-compare-before-img" class="dq-img-compare-preview" alt="Original uploaded portrait photo">
+                      </div>
+                    </div>
+                    <div class="dq-compare-pane">
+                      <div class="dq-compare-pane-head">
+                        <span class="dq-compare-tag dq-tag-after">After</span>
+                        <span id="dq-after-size" class="dq-compare-size dq-tabular">&mdash;</span>
+                      </div>
+                      <div class="dq-compare-viewport">
+                        <img id="dq-compare-after-img" class="dq-img-compare-preview" alt="Cropped and resized portal-ready JPEG photo">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dq-privacy-mini" style="margin-top: 14px;">
+              <span>0 bytes uploaded &bull; Works offline</span>
+              <span id="dq-proof-bytes-local" class="dq-tabular">0 B on your device</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-info-section">
+      <div class="dq-container">
+        <div class="dq-info-wrap">
+          <div class="dq-info-card">
+            <h2>Official US DS-160 vs. Canada Passport &amp; IRCC Photo Specs</h2>
+            <p>Both U.S. and Canadian portals enforce strict pixel dimensions, file size windows, and anti-alteration rules. Always start from an unedited portrait taken against a plain white background.</p>
+            <div class="dq-table-wrap">
+              <table class="dq-table">
+                <thead>
+                  <tr>
+                    <th>Portal / Document</th>
+                    <th>Pixel Dimensions</th>
+                    <th>File Size Window</th>
+                    <th>Format &amp; Rules</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Portal"><strong>US Visa DS-160 / DS-1648</strong></td>
+                    <td data-label="Pixels"><code>600&times;600</code> to <code>1200&times;1200 px</code> (1:1)</td>
+                    <td data-label="Size">&le; <strong>240 KB</strong> (&le; 20:1 ratio)</td>
+                    <td data-label="Rules">24-bit sRGB JPEG; no eyeglasses; head 50%&ndash;69%</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Portal"><strong>Canada Digital Passport</strong></td>
+                    <td data-label="Pixels">5:7 ratio (<code>1200&times;1680 px</code>)</td>
+                    <td data-label="Size"><strong>200 KB &ndash; 5 MB</strong></td>
+                    <td data-label="Rules">Commercial photographer JPEG; unaltered; studio details</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Portal"><strong>IRCC PR Card / PR Portal</strong></td>
+                    <td data-label="Pixels"><code>715&times;1000</code> to <code>2000&times;2800 px</code></td>
+                    <td data-label="Size">&le; <strong>4 MB</strong></td>
+                    <td data-label="Rules">JPEG/PNG; taken within 12 months; no filters</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/guides/ds-160-canadian-passport-digital-photo-rules/">
+              <strong>Guide: US DS-160 &amp; Canadian Digital Photo Rules &rarr;</strong>
+              <span>Fix &ldquo;Photo Failed Quality Standards,&rdquo; 20:1 compression errors, and iPhone HEIC files.</span>
+            </a>
+            <a class="dq-related-card" href="/compress-image-exact-kb/">
+              <strong>Tool: Exact-KB Image Compressor (20KB&ndash;240KB) &rarr;</strong>
+              <span>Hit exact 20 KB, 50 KB, 100 KB, or 200 KB targets for exam and visa portals.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="dq-sticky-bar" class="dq-sticky-bar" aria-live="polite">
+    <div class="dq-container dq-sticky-inner">
+      <div class="dq-sticky-meta">
+        <span id="dq-sticky-status" class="dq-sticky-status">US Visa (DS-160)</span>
+        <span id="dq-sticky-size" class="dq-sticky-size dq-tabular">Select Photo</span>
+      </div>
+      <button id="dq-sticky-action-btn" class="dq-btn dq-btn-primary" type="button" disabled>Create Photo</button>
+      <a id="dq-sticky-download-btn" class="dq-btn dq-btn-success" href="#" download="US_DS160_Photo.jpg" style="display: none;">Download Photo</a>
+    </div>
+  </div>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed strictly on your device.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js?v=6.6" defer></script>
+  <script src="/assets/js/photo-engine.js?v=6.6" defer></script>
+</body>
+</html>

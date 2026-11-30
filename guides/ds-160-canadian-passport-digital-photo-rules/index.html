@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS-160 &amp; Canadian Passport Digital Photo Rules | Docqly</title>
+  <meta name="description" content="Official US Visa DS-160 (600x600px, &lt;=240KB) &amp; Canadian Passport / IRCC digital photo rules, rejection error fixes, HEIC steps &amp; offline resizer.">
+  <link rel="canonical" href="https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="US Visa (DS-160) &amp; Canadian Passport Digital Photo Size Rules (KB, Pixels, DPI)">
+  <meta property="og:description" content="Compare US DS-160 (600x600–1200x1200 px, <=240 KB, <=20:1 ratio) vs Canada Digital Passport (200 KB–5 MB) & IRCC PR Portal (715x1000–2000x2800 px) with real Reddit fixes.">
+  <meta property="og:url" content="https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/">
+  <meta property="og:image" content="https://docqly.com/assets/images/ds160-canada-photo-specs-diagram.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/ds160-canada-photo-specs-diagram.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "DS-160 & Canadian Passport Digital Photo Rules", "item": "https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "US Visa (DS-160) & Canadian Passport Digital Photo Size Rules (KB, Pixels, DPI)",
+        "image": "https://docqly.com/assets/images/ds160-canada-photo-specs-diagram.webp",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@type": "Person",
+          "@id": "https://docqly.com/about/#founder",
+          "name": "Birendra Sunar",
+          "jobTitle": "Founder & Web Developer",
+          "url": "https://docqly.com/about/#founder",
+          "image": "https://docqly.com/assets/images/birendra-sunar.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the exact pixel and KB limits for a US Visa DS-160 digital photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "According to the U.S. Department of State (travel.state.gov), a DS-160 digital image must be a square 1:1 JPEG (.jpg) in 24-bit sRGB color, between 600x600 pixels (minimum) and 1200x1200 pixels (maximum), equal to or less than 240 KB, with a compression ratio no greater than 20:1 (roughly 55 KB or higher for a 600x600 px image)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does DS-160 say 'Image is overly compressed' even when my photo is under 240 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Department of State enforces a maximum 20:1 JPEG compression ratio. For a 600x600 pixel 24-bit RGB image (1,080,000 uncompressed bytes), 20:1 equals 54,000 bytes (~53 KB). Aggressive compressors that crush your portrait to 25 KB or 40 KB violate the 20:1 ratio and trigger instant rejection. Keeping a 600x600 px JPEG between 70 KB and 235 KB passes cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my Canadian Digital Passport photo get rejected for being too small in KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike the US DS-160 portal (which caps files at 240 KB), Canada.ca requires digital passport photos to fall strictly between 200 KB (minimum) and 5 MB (maximum). If you run a Canadian passport photo through an aggressive generic compressor and drop it to 120 KB, the portal rejects it for falling under the 200 KB floor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I take my own digital photo at home for a Canadian Passport or IRCC PR Card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Official Canada.ca specifications state that both Canadian Digital Passport photos (taken within 6 months) and IRCC PR Card / PR Confirmation Portal photos (taken within 12 months) must be taken in person by a commercial photographer or studio—not self-taken selfies or scanned paper prints—and you must supply the studio name, full address, and date taken."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my color photo appear black and white in the IRCC PR Confirmation Portal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canada.ca explicitly documents that the PR Confirmation Portal displays a black-and-white preview of your uploaded photo by design ('This is not a technical issue'). As long as your original file is a valid unaltered color commercial photo between 715x1000 and 2000x2800 px under 4 MB, do not re-upload or convert it to grayscale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does an 'X' on my DS-160 confirmation page mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per travel.state.gov, if your DS-160 confirmation page shows an 'X' instead of your portrait, the digital upload failed or did not pass CEAC validation. You do not need to redo the entire DS-160 form—simply bring one compliant printed 2x2 inch (51x51 mm) paper photo to your U.S. embassy or consulate interview."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do iPhone photos fail to upload on DS-160 and IRCC portals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Modern iPhones shoot in Apple's .HEIC (High Efficiency Image Container) format with Display P3 wide color gamut. Both CEAC (DS-160) and Canada.ca portals reject .HEIC files or misread P3 color profiles. Convert the file to a standard 24-bit sRGB .JPG before uploading, or set iPhone Camera Formats to 'Most Compatible'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it legal to use AI background removers or beauty filters on visa and passport photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both travel.state.gov and Canada.ca strictly prohibit digital alteration, background cut-outs, skin smoothing, red-eye software removal, or brightness/contrast retouching. Only technical framing (cropping to exact aspect ratio), proportional dimension scaling, and compliant sRGB JPEG file-size calibration are permitted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>DS-160 &amp; Canadian Passport Photo Rules</span>
+        </nav>
+        <h1>US Visa (DS-160) &amp; Canadian Passport Digital Photo Size Rules (KB, Pixels, DPI)</h1>
+        <p class="dq-guide-sub">Exact pixel dimensions, KB ceilings and minimums, 20:1 JPEG compression math, IRCC PR Portal specs, iPhone HEIC conversion, and real applicant forum fixes.</p>
+        <div class="dq-byline">
+          <img class="dq-byline-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar" width="28" height="28" decoding="async">
+          <span>Written &amp; tested by <a href="/about/#founder">Birendra Sunar</a>, Founder &amp; Web Developer &bull; Verified Nov 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p><strong>Direct Answer:</strong> A <strong>US Visa DS-160 / DS-260</strong> digital photo must be a square <code>1:1</code> sRGB JPEG between <code>600&times;600 px</code> and <code>1200&times;1200 px</code>, strictly <strong>&le; 240 KB</strong> (target &le; 235 KB), and compressed at no more than a <strong>20:1 ratio</strong> (keep above ~55 KB so CEAC never rejects it as overly compressed).</p>
+            <p>By contrast, a <strong>Canadian Digital Passport</strong> photo requires a <code>5:7</code> portrait ratio (<code>50&times;70 mm</code>) taken by a commercial photographer and sized strictly between <strong>200 KB and 5 MB</strong>, while the <strong>Canada IRCC PR Confirmation Portal</strong> requires <code>715&times;1000 px</code> to <code>2000&times;2800 px</code> and <strong>&le; 4 MB</strong>.</p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Photo Tool</span>
+              </div>
+              <p class="dq-launch-title">Resize &amp; Calibrate DS-160 or Canada Passport Photos Offline</p>
+              <p>Exact 600&times;600 px (&le; 235 KB + 20:1 guard), Canada 5:7 (200 KB&ndash;5 MB floor), and IRCC PR presets &mdash; zero server uploads.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/visa-passport-photo-maker/">Launch Visa Photo Resizer &rarr;</a>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#three-way-comparison">3-Way Spec Table: US DS-160 vs. Canada Digital Passport vs. IRCC PR Portal</a></li>
+              <li><a href="#us-ds160-rules">US Visa (DS-160 / DS-260 / DV Lottery) Technical Photo Rules &amp; 20:1 Math</a></li>
+              <li><a href="#canada-passport-ircc-rules">Canadian Digital Passport, IRCC PR Portal &amp; Online Permit Specs</a></li>
+              <li><a href="#rejection-errors">Why &ldquo;Photo Failed Quality Standards,&rdquo; &ldquo;Exceeds 240 KB,&rdquo; &amp; &ldquo;Overly Compressed&rdquo; Happen</a></li>
+              <li><a href="#forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</a></li>
+              <li><a href="#iphone-heic-conversion">Converting iPhone .HEIC &amp; Android Photos to Clean sRGB .JPG Offline</a></li>
+              <li><a href="#calibration-checklist">Zero-Upload Photo Calibration Checklist (Without Breaking Alteration Rules)</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: November 2026</span>
+            </div>
+            <p>
+              Every pixel bound, KB/MB ceiling, compression ratio, and studio requirement in this guide is cross-checked directly against <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">U.S. Department of State Digital Image Requirements</a>, <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/frequently-asked-questions.html" target="_blank" rel="noopener noreferrer">U.S. Visa Photo FAQs</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca Canadian Passport Photo Specifications</a> (updated Nov 25, 2026), <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card/photos.html" target="_blank" rel="noopener noreferrer">IRCC Permanent Resident Card Photo Specifications</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/pr-confirmation-portal.html" target="_blank" rel="noopener noreferrer">IRCC PR Confirmation Portal Help</a>, and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html" target="_blank" rel="noopener noreferrer">IRCC IEC Work Permit Photo Rules</a>.
+            </p>
+          </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/ds160-canada-photo-specs-diagram.webp" alt="Three-way comparison diagram of US Visa DS-160, Canada Digital Passport, and Canada IRCC PR Portal digital photo dimensions, KB limits, aspect ratios, and top rejection traps" width="1200" height="675" loading="eager" decoding="async">
+            <figcaption>Side-by-side technical limits for US DS-160 (square 1:1, &le; 240 KB, &le; 20:1 ratio), Canada Digital Passport (5:7, 200 KB&ndash;5 MB floor), and IRCC PR Portal (715&times;1000 to 2000&times;2800 px, &le; 4 MB).</figcaption>
+          </figure>
+
+          <h2 id="three-way-comparison">1. 3-Way Spec Table: US DS-160 vs. Canada Digital Passport vs. IRCC PR Portal</h2>
+          <p>The single biggest reason digital visa and passport photos fail automated portal checks is assuming that one &ldquo;passport photo file&rdquo; works across U.S. and Canadian portals. In reality, U.S. Department of State (CEAC) and Immigration, Refugees and Citizenship Canada (IRCC / Passport Program) enforce opposite aspect ratios and contradictory file-size boundaries: a 140 KB square JPEG that passes DS-160 instantly will be rejected by Canada&rsquo;s Digital Passport uploader for falling below 200 KB and failing the 5:7 ratio.</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Technical Specification</th>
+                  <th>US Visa (DS-160 / DS-260)</th>
+                  <th>Canada Digital Passport</th>
+                  <th>Canada IRCC PR Portal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Official Authority</strong></td>
+                  <td>U.S. Dept. of State (<code>travel.state.gov</code>)</td>
+                  <td>Passport Program (<code>canada.ca</code>)</td>
+                  <td>IRCC PR Portal (<code>canada.ca</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Aspect Ratio / Print Equiv.</strong></td>
+                  <td><strong>1 : 1 Square</strong> (2&times;2 in / 51&times;51 mm)</td>
+                  <td><strong>5 : 7 Portrait</strong> (50&times;70 mm)</td>
+                  <td><strong>5 : 7 Portrait</strong> (50&times;70 mm)</td>
+                </tr>
+                <tr>
+                  <td><strong>Pixel Dimensions</strong></td>
+                  <td><code>600&times;600 px</code> min to <code>1200&times;1200 px</code> max (DV Lottery: exactly <code>600&times;600 px</code>)</td>
+                  <td>High-resolution 5:7 studio JPEG (e.g., <code>1000&times;1400 px</code> &ndash; <code>1500&times;2100 px</code>)</td>
+                  <td><code>715&times;1000 px</code> min to <code>2000&times;2800 px</code> max</td>
+                </tr>
+                <tr>
+                  <td><strong>File Size Floor &amp; Ceiling</strong></td>
+                  <td><strong>&le; 240 KB</strong> max (safe: 70&ndash;235 KB; <strong>&le; 20:1</strong> ratio)</td>
+                  <td><strong>200 KB min &ndash; 5 MB max</strong> (strict 200 KB floor!)</td>
+                  <td><strong>&le; 4 MB</strong> max (safe: 200 KB&ndash;3.85 MB)</td>
+                </tr>
+                <tr>
+                  <td><strong>Accepted File Format</strong></td>
+                  <td>JPEG (<code>.jpg</code> / <code>.jpeg</code>), 24-bit <strong>sRGB</strong></td>
+                  <td>JPEG (<code>.jpg</code>) &mdash; original studio digital file</td>
+                  <td>JPEG or PNG (color; portal previews in B&amp;W)</td>
+                </tr>
+                <tr>
+                  <td><strong>Scan DPI (if scanning print)</strong></td>
+                  <td>300 DPI at 2&times;2 in (= 600&times;600 px)</td>
+                  <td><strong>Scans prohibited</strong> (must be direct studio digital file)</td>
+                  <td>Direct studio digital file required (no phone scan)</td>
+                </tr>
+                <tr>
+                  <td><strong>Recency &amp; Source Rule</strong></td>
+                  <td>Taken within <strong>6 months</strong>; commercial or compliant home photo</td>
+                  <td>Taken within <strong>6 months</strong> in person by a <strong>commercial studio</strong></td>
+                  <td>Taken within <strong>12 months</strong> by a <strong>commercial photographer</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Eyeglasses &amp; Retouching</strong></td>
+                  <td><strong>No eyeglasses</strong> (since Nov 2016); zero digital retouching</td>
+                  <td>No glare/tinted lenses; zero filters or third-party edits</td>
+                  <td>No glare/shadows; strictly unaltered (no brightness edits)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Note on IRCC Online Work Permits &amp; IEC (GCKey):</strong> If you are applying through the standard IRCC GCKey portal (such as International Experience Canada, Study Permit, or Visitor Visa rather than the PR Confirmation Portal), <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html" target="_blank" rel="noopener noreferrer">Canada.ca IEC instructions</a> specify a minimum frame of <code>420&times;540 px</code> (<code>35&times;45 mm</code> ratio), 24-bit RGB JPEG/JPEG2000, ideally <strong>240 KB</strong>, <strong>not less than 60 KB</strong>, and no larger than <strong>4 MB</strong>. Always verify which Canadian portal you are logged into before exporting.</p>
+
+          <h2 id="us-ds160-rules">2. US Visa (DS-160 / DS-260 / DV Lottery) Technical Photo Rules &amp; 20:1 Math</h2>
+          <p>The U.S. Department of State&rsquo;s Consular Electronic Application Center (CEAC) runs an automated biometric validator the moment you upload your DS-160 or DS-260 portrait. According to the official <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">Digital Image Requirements</a>, your file must satisfy five strict technical gates simultaneously:</p>
+
+          <ul>
+            <li><strong>Exact Square Geometry (1:1):</strong> Width and height must be identical in pixels, starting at <code>600&times;600 px</code> minimum and capping at <code>1200&times;1200 px</code> maximum. Even a 1-pixel mismatch (such as <code>600&times;601 px</code> from a sloppy manual crop) fails the aspect-ratio check.</li>
+            <li><strong>24-Bit Color in sRGB Color Space:</strong> Standard 8-bit-per-channel RGB JPEG is required. Black-and-white images, CMYK print exports, 16-bit TIFFs, PNGs, and Apple Display P3 <code>.HEIC</code> files fail validation.</li>
+            <li><strong>Hard 240 KB Ceiling (Safe Target &le; 235 KB):</strong> Files exceeding 240 KB (245,760 bytes) are blocked immediately. Targeting <strong>235 KB or below</strong> leaves safe margin for binary vs. decimal kilobyte rounding.</li>
+            <li><strong>The Hidden 20:1 Maximum Compression Ratio Rule:</strong> Most applicants miss this line in the official spec: <em>&ldquo;The image may need to be compressed in order for it to be under the maximum file size. The compression ratio should be less than or equal to 20:1.&rdquo;</em> Uncompressed 24-bit RGB uses 3 bytes per pixel. For a <code>600&times;600 px</code> photo, uncompressed image data is <code>600 &times; 600 &times; 3 = 1,080,000 bytes</code>. Divide by 20 and you get <strong>54,000 bytes (~53 KB)</strong>. If a web compressor crushes your <code>600&times;600 px</code> headshot to 38 KB, its compression ratio is <code>28.4:1</code>&mdash;and CEAC rejects it for excessive compression! For a <code>1200&times;1200 px</code> photo, 20:1 starts around <strong>211 KB</strong>, leaving an ultra-narrow 211&ndash;240 KB acceptance window. That is why exporting at <strong>600&times;600 px to 800&times;800 px</strong> (targeting 85&ndash;220 KB) is mathematically far more reliable than 1200&times;1200 px.</li>
+            <li><strong>Biometric Head Framing &amp; Zero Eyeglasses:</strong> Measured from the bottom of the chin to the top of the head (including hair), your head must occupy <strong>50% to 69%</strong> of the total image height, with eye height positioned between 56% and 69% from the bottom edge. Since November 1, 2016, eyeglasses are prohibited in U.S. visa photos unless accompanied by a signed physician statement for medical necessity.</li>
+          </ul>
+
+          <p><strong>Scanned 2&times;2 Print Rule (300 DPI):</strong> If you are scanning a physical 2&times;2 inch studio print, scan at exactly <strong>300 DPI</strong> (<code>2 inches &times; 300 DPI = 600&times;600 px</code>) with scanner sharpening and dust filters turned off, then save cleanly as an sRGB JPEG.</p>
+
+          <h2 id="canada-passport-ircc-rules">3. Canadian Digital Passport, IRCC PR Portal &amp; Online Permit Specs</h2>
+          <p>Canadian digital photo rules differ fundamentally from U.S. rules in both file-size policy and studio provenance. Reviewing <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca&rsquo;s Canadian Passport Photo Specifications</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card/photos.html" target="_blank" rel="noopener noreferrer">IRCC&rsquo;s PR Card Photo Guide</a> reveals three strict requirements:</p>
+
+          <ol>
+            <li><strong>Commercial Photographer Mandate (No Selfies, No Scanned Prints):</strong> For online Canadian passport renewals and PR Card / PR Confirmation Portal uploads, the digital JPEG must come directly from a commercial photographer or photo studio (taken within 6 months for passports; within 12 months for PR cards). You cannot photograph a paper print with your phone, and you must enter or upload the photographer&rsquo;s business name, complete street address, and date the photo was taken.</li>
+            <li><strong>The 200 KB Minimum Floor on Digital Passports:</strong> Canada&rsquo;s online passport portal enforces a strict <strong>200 KB to 5 MB</strong> window. Applicants who mistakenly run their studio JPEG through a &ldquo;make it as small as possible&rdquo; tool drop below 200 KB and get rejected. Our <a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo Resizer</a> includes an automatic <strong>&ge; 200 KB floor guard</strong> on the Canada Digital Passport preset so your export never falls below the minimum byte count.</li>
+            <li><strong>PR Confirmation Portal Dimension Ceiling (2000&times;2800 px) &amp; B&amp;W Preview:</strong> IRCC&rsquo;s PR Confirmation Portal accepts JPEG or PNG files up to <strong>4 MB</strong>, strictly between <code>715&times;1000 px</code> and <code>2000&times;2800 px</code>. Furthermore, Canada.ca explicitly warns applicants not to panic when the uploaded color photo displays in black and white inside the portal preview&mdash;<em>&ldquo;This is not a technical issue&rdquo;</em>&mdash;because IRCC renders PR card mockups in monochrome while storing your full-color file.</li>
+          </ol>
+
+          <h2 id="rejection-errors">4. Why &ldquo;Photo Failed Quality Standards,&rdquo; &ldquo;Exceeds 240 KB,&rdquo; &amp; &ldquo;Overly Compressed&rdquo; Happen</h2>
+          <p>When CEAC or IRCC rejects a portrait, the error banner rarely explains the exact byte or pixel defect. Use this diagnostic table to match the portal error to its real technical cause and offline fix:</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Exact Portal Rejection Message</th>
+                  <th>Portal</th>
+                  <th>Root Technical Cause</th>
+                  <th>Exact Offline Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>&ldquo;Photo failed quality standards&rdquo;</strong></td>
+                  <td>US DS-160 / CEAC</td>
+                  <td>Uneven background shadow, head outside 50%&ndash;69% zone, glare, eyeglasses, or non-sRGB color profile</td>
+                  <td>Re-shoot against evenly lit plain off-white wall (no flash shadow behind ears), frame head inside 50%&ndash;69% guide, export clean 24-bit sRGB JPEG</td>
+                </tr>
+                <tr>
+                  <td><strong>&ldquo;Image file size exceeds 240 KB&rdquo;</strong></td>
+                  <td>US DS-160 / CEAC</td>
+                  <td>Phone/studio JPEG is 1.5&ndash;6 MB or bloated with EXIF camera thumbnails &amp; ICC profiles</td>
+                  <td>Scale to <code>600&times;600 px</code> or <code>800&times;800 px</code> and calibrate cleanly to <strong>&le; 235 KB</strong> using <a href="/visa-passport-photo-maker/">Docqly Visa Photo Resizer</a></td>
+                </tr>
+                <tr>
+                  <td><strong>&ldquo;Image is overly compressed (&gt;20:1)&rdquo;</strong></td>
+                  <td>US DS-160 / CEAC</td>
+                  <td>Photo was compressed below ~54 KB at <code>600&times;600 px</code> (or below ~211 KB at <code>1200&times;1200 px</code>)</td>
+                  <td>Start from original high-res source, export at <code>600&times;600 px</code> with JPEG quality ~0.88&ndash;0.94 so file lands between 80 KB and 220 KB</td>
+                </tr>
+                <tr>
+                  <td><strong>&ldquo;File size must be between 200 KB and 5 MB&rdquo;</strong></td>
+                  <td>Canada Passport</td>
+                  <td>Studio file was shrunk below 200 KB by WhatsApp/messaging compression or generic compressor</td>
+                  <td>Request original email/USB file from studio (never transfer via WhatsApp/Messenger), keep 5:7 resolution &ge; <code>1000&times;1400 px</code> at high quality (&ge; 220 KB)</td>
+                </tr>
+                <tr>
+                  <td><strong>&ldquo;Measurements not between 715&times;1000 and 2000&times;2800 px&rdquo;</strong></td>
+                  <td>IRCC PR Portal</td>
+                  <td>Studio delivered a <code>2000&times;2999 px</code> or <code>3000&times;4200 px</code> camera export exceeding 2800 px height</td>
+                  <td>Proportionally scale down to <code>1400&times;1960 px</code> or <code>1000&times;1400 px</code> (5:7) without retouching face or background</td>
+                </tr>
+                <tr>
+                  <td><strong>&ldquo;Unsupported file format&rdquo; / silent upload freeze</strong></td>
+                  <td>DS-160 &amp; IRCC</td>
+                  <td>iPhone <code>.HEIC</code>, WebP, or malformed filename with spaces/symbols</td>
+                  <td>Convert to clean sRGB <code>.jpg</code> and use simple ASCII filename like <code>visa_photo_ds160.jpg</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="forum-edge-cases">5. Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</h2>
+          <p>Official specification pages list the ideal rules, but real-world upload failures often stem from undocumented portal quirks reported every week across <code>r/usvisascheduling</code>, <code>r/ImmigrationCanada</code>, and <code>r/travel</code>. Here are the six most frequent applicant edge cases and how to handle them safely:</p>
+
+          <ul>
+            <li><strong>Edge Case 1 &mdash; The Dreaded &ldquo;X&rdquo; on the DS-160 Confirmation Page (<code>r/usvisascheduling</code>):</strong> Applicants frequently complete the entire DS-160 only to see a blank box with an <strong>&ldquo;X&rdquo;</strong> where their photo should appear on the confirmation printout. Per <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/frequently-asked-questions.html" target="_blank" rel="noopener noreferrer">travel.state.gov Visa Photo FAQs</a>, an &ldquo;X&rdquo; simply means the digital image failed transmission or validation. You do <em>not</em> need to create a new DS-160&mdash;bring one compliant printed 2&times;2 inch photo to your embassy interview or VAC biometrics appointment.</li>
+            <li><strong>Edge Case 2 &mdash; Studio Sends <code>2000 &times; 2999 px</code> for IRCC PR Portal (<code>r/ImmigrationCanada</code>):</strong> Multiple applicants who paid major retail chains (Shoppers Drug Mart, Staples, London Drugs) received a high-resolution studio JPEG measuring <code>2000 &times; 2999 px</code> or <code>2400 &times; 3360 px</code>. Because the PR Confirmation Portal enforces a strict maximum height of <strong>2800 px</strong>, the portal rejects the studio file immediately. Proportionally scaling the exact same unmodified studio JPEG to <code>1000 &times; 1400 px</code> or <code>1500 &times; 2100 px</code> (keeping clean sRGB JPEG under 3.85 MB) solves the rejection without violating IRCC&rsquo;s no-retouching rule.</li>
+            <li><strong>Edge Case 3 &mdash; False-Positive &ldquo;Too Dark / Too Bright&rdquo; Warnings in the IRCC PR Portal (<code>r/ImmigrationCanada</code>):</strong> The PR Portal&rsquo;s automated lighting checker is notorious for flagging legitimately lit commercial studio photos as &ldquo;too dark&rdquo; or &ldquo;background not white&rdquo;&mdash;especially for applicants with darker skin tones or dark hair. Importantly, IRCC&rsquo;s warning banner on the PR Portal is often a <em>soft warning</em> rather than a hard block. Because Canada.ca strictly forbids running brightness/contrast filters on your photo, do <strong>not</strong> artificially bleach the background in Photoshop (which causes an officer rejection later); instead, verify your studio lighting meets the official sample chart, submit the unaltered studio file if it passes studio standards, or request a free re-shoot from the studio under brighter even lighting.</li>
+            <li><strong>Edge Case 4 &mdash; CEAC Photo Uploader HTTP 503 Outages &amp; &ldquo;Rejected for No Reason&rdquo; (<code>r/usvisascheduling</code>):</strong> Applicants report perfectly valid <code>600&times;600 px</code> 150 KB JPEGs throwing &ldquo;Photo failed quality standards&rdquo; or HTTP 503 service errors during peak hours. Common fixes confirmed by applicants: test in a clean Incognito/Private Chrome or Edge window (ad blockers and privacy extensions occasionally strip CEAC&rsquo;s photo session token), ensure the image is <code>600&times;600 px</code> (not <code>1200&times;1200 px</code> near the 20:1 threshold), and verify there is zero shadow behind the neck or ears.</li>
+            <li><strong>Edge Case 5 &mdash; WhatsApp / Messenger Destroying Studio Quality &amp; KB Floor:</strong> Sending your commercial studio photo to yourself over WhatsApp, Facebook Messenger, or SMS strips resolution and re-compresses the JPEG to 80&ndash;130 KB. That instantly breaks Canada Digital Passport&rsquo;s <strong>200 KB minimum</strong> and adds compression blocking artifacts that trigger DS-160 quality failures. Always transfer studio photos via email attachment (Full Size), USB drive, AirDrop, or Google Drive download.</li>
+            <li><strong>Edge Case 6 &mdash; &ldquo;Back of Digital Photo&rdquo; Confusion on IRCC PR Portal (<code>r/ImmigrationCanada</code>):</strong> Physical PR photos require a stamp on the back with the studio name, address, and date taken. For digital uploads in the PR Confirmation Portal, applicants wonder where to put the &ldquo;back.&rdquo; IRCC does not ask you to Photoshop text onto your face photo&mdash;instead, keep your studio receipt or digital invoice ready (some slots provide text fields for studio name/address/date, or an optional supporting document slot if requested).</li>
+          </ul>
+
+          <h2 id="iphone-heic-conversion">6. Converting iPhone .HEIC &amp; Android Photos to Clean sRGB .JPG Offline</h2>
+          <p>Modern iPhones capture images in <code>.HEIC</code> using Apple&rsquo;s wide-gamut Display P3 color profile, and newer Android phones often default to Ultra HDR or WebP exports. Neither CEAC nor Canada.ca accepts <code>.HEIC</code> uploads, and Display P3 profiles can shift skin tones slightly when read by legacy government validators. Follow these zero-upload device steps before resizing:</p>
+
+          <ul>
+            <li><strong>Prevent .HEIC on iPhone (Before Shooting):</strong> Open <strong>Settings &rarr; Camera &rarr; Formats</strong> and choose <strong>Most Compatible</strong>. Your iPhone will save standard <code>.JPG</code> files natively.</li>
+            <li><strong>Convert an Existing iPhone .HEIC Without Any App:</strong> Open the <strong>Photos</strong> app, tap your portrait, tap <strong>Share &rarr; Copy Photo</strong>, then open the Apple <strong>Files</strong> app, long-press inside any folder (such as <em>On My iPhone</em>), and tap <strong>Paste</strong>. iOS automatically pastes a standard sRGB <code>.jpeg</code> copy locally on your phone.</li>
+            <li><strong>Convert on macOS (Built-In Preview):</strong> Double-click the <code>.HEIC</code> file to open in <strong>Preview</strong>, click <strong>File &rarr; Export&hellip;</strong>, set Format to <strong>JPEG</strong>, set Quality around <strong>90%</strong>, and save.</li>
+            <li><strong>Convert on Windows 11 (Built-In Photos App):</strong> Open the photo in Windows Photos, click the three-dot menu (<code>&hellip;</code>) &rarr; <strong>Save as</strong> &rarr; choose <strong>JPEG (.jpg)</strong>.</li>
+            <li><strong>Avoid Public Cloud Converters:</strong> Never upload a high-resolution biometric portrait of your face to random cloud converter sites that retain files on third-party servers. Once you have a standard <code>.jpg</code> or <code>.png</code>, calibrate its dimensions and KB size strictly inside your browser using <a href="/visa-passport-photo-maker/">Docqly&rsquo;s Offline Visa Photo Resizer</a> or <a href="/compress-image-exact-kb/">Exact-KB Image Compressor</a> (0 bytes uploaded).</li>
+          </ul>
+
+          <h2 id="calibration-checklist">7. Zero-Upload Photo Calibration Checklist (Without Breaking Alteration Rules)</h2>
+          <p>Both <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a> and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca</a> strictly forbid digitally altering your appearance or cutting out your background. Technical cropping, proportional pixel scaling, and compliant JPEG file-size calibration, however, are standard file preparation steps. Run this 60-second checklist before clicking Submit:</p>
+
+          <ol>
+            <li><strong>Verify Lighting &amp; Expression First:</strong> Plain white or off-white background, neutral expression (mouth closed, eyes open and centered), no eyeglasses, no hat/head covering (except religious wear with full face visible), and zero flash shadows behind your head.</li>
+            <li><strong>Select the Exact Portal Preset Offline:</strong> Open <a href="/visa-passport-photo-maker/">Docqly&rsquo;s Visa &amp; Passport Photo Resizer</a> and choose <strong>US Visa (DS-160 / DS-260)</strong> for <code>600&times;600 px</code> (&le; 235 KB with 20:1 guard), <strong>Canada Digital Passport</strong> for <code>5:7</code> (<code>200 KB &ndash; 5 MB</code> with &ge; 200 KB floor guard), or <strong>IRCC PR Portal</strong> for <code>1000&times;1400 px</code> (&le; 3.85 MB).</li>
+            <li><strong>Align Framing Using the Non-Exported Guide Overlay:</strong> Use the live Zoom and Vertical Offset sliders so your head height sits comfortably inside the 50%&ndash;69% guide zone (the guide lines are visual only and never saved into your JPEG).</li>
+            <li><strong>Run the 5-Point Photo Pre-Flight Check:</strong> Confirm green checks for exact pixel bounds, aspect ratio, file format (sRGB JPEG), KB floor/ceiling, and compression ratio (&le; 20:1 for DS-160).</li>
+            <li><strong>Need Exact KB for Another Portal (20 KB / 50 KB / 100 KB)?</strong> If a university, exam, scholarship, or national ID portal demands an exact small image limit (such as 20 KB signature or 50 KB headshot), use our dedicated <a href="/compress-image-exact-kb/">Exact-KB Image Compressor</a>, which runs binary-search quality + smart dimension scaling completely offline.</li>
+            <li><strong>Preparing Supporting PDFs Next?</strong> Once your digital photo is ready, prepare your passport scan and bank statements under 4 MB with our <a href="/ircc-pdf-compressor-4mb/">IRCC 4 MB PDF Compressor</a> or clean USCIS filenames and 6 MB / 12 MB OPT packets with our <a href="/uscis-pdf-prep-tool/">USCIS PDF Prep Tool</a>.</li>
+          </ol>
+
+          <h2 id="faqs">8. 8 Technical FAQs</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item">
+              <summary>What are the exact pixel and KB limits for a US Visa DS-160 digital photo?</summary>
+              <div class="dq-faq-body"><p>Per <code>travel.state.gov</code>, a DS-160 photo must be a square 1:1 JPEG in 24-bit sRGB color between <code>600&times;600 px</code> and <code>1200&times;1200 px</code>, equal to or under <strong>240 KB</strong>, with a compression ratio no higher than <strong>20:1</strong> (keep above ~55 KB at 600&times;600 px).</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why does DS-160 say &ldquo;Image is overly compressed&rdquo; even when my photo is under 240 KB?</summary>
+              <div class="dq-faq-body"><p>Because <code>600&times;600 &times; 3 bytes = 1,080,000 bytes</code> uncompressed, dividing by the 20:1 maximum ratio sets a minimum safe file size around <strong>54 KB</strong>. Over-compressing your headshot to 30&ndash;45 KB violates the 20:1 ceiling. Aim for 80&ndash;220 KB at <code>600&times;600 px</code>.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why did my Canadian Digital Passport photo get rejected for being too small in KB?</summary>
+              <div class="dq-faq-body"><p>Canada.ca enforces a strict <strong>200 KB minimum</strong> (and 5 MB maximum) for digital passport photos. Sending a studio JPEG over WhatsApp or running a generic compressor often drops it below 200 KB. Keep the original unaltered studio file above 220 KB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I take my own digital photo at home for a Canadian Passport or IRCC PR Card?</summary>
+              <div class="dq-faq-body"><p>No. Both Canadian Digital Passport applications (within 6 months) and IRCC PR Card / PR Confirmation Portal uploads (within 12 months) explicitly require an in-person commercial photographer&rsquo;s digital file along with the studio name, full address, and date taken.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why does my color photo appear black and white in the IRCC PR Confirmation Portal?</summary>
+              <div class="dq-faq-body"><p>Canada.ca confirms that the PR Confirmation Portal intentionally displays uploaded photos in black and white during preview (&ldquo;This is not a technical issue&rdquo;). Do not convert your studio file to grayscale or re-upload it.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What does an &ldquo;X&rdquo; on my DS-160 confirmation page mean?</summary>
+              <div class="dq-faq-body"><p>An &ldquo;X&rdquo; means the digital photo failed to attach or pass validation on CEAC. Per travel.state.gov, you do not need to refill DS-160&mdash;simply bring one compliant printed 2&times;2 inch color photo to your embassy or consulate interview.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why do iPhone photos fail to upload on DS-160 and IRCC portals?</summary>
+              <div class="dq-faq-body"><p>iPhones default to Apple&rsquo;s <code>.HEIC</code> format and Display P3 color space, which immigration portals reject. Copy the photo in iOS Photos and paste it into the Files app to create a local <code>.jpeg</code>, or change Camera &rarr; Formats to <em>Most Compatible</em>.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Is it legal to use AI background removers or beauty filters on visa and passport photos?</summary>
+              <div class="dq-faq-body"><p>No. Both U.S. and Canadian immigration authorities prohibit AI background replacement, skin smoothing, red-eye software removal, and lighting/contrast filters. Only framing/cropping, proportional pixel resizing, and compliant sRGB JPEG file-size calibration are allowed.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Photo Tool</span>
+              </div>
+              <p class="dq-launch-title">Calibrate Your Visa or Passport Photo Privately in Seconds</p>
+              <p>Zero uploads &bull; US DS-160 (&le; 235 KB + 20:1 guard) &bull; Canada Passport (200 KB&ndash;5 MB) &bull; IRCC PR Portal.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/visa-passport-photo-maker/">Launch Visa Photo Resizer &rarr;</a>
+          </div>
+
+          <aside class="dq-author-box" aria-label="About the Author">
+            <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+            <div class="dq-author-content">
+              <div class="dq-author-title">About the Author: Birendra Sunar</div>
+              <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+              <p>
+                Hi, I&rsquo;m Birendra &mdash; I build 100% browser-based, zero-upload PDF and digital photo tools for Canada IRCC, NVC CEAC, USCIS, and U.S. Visa portals. I test every preset locally and verify all limits against official .gov and .ca documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a>
+              </p>
+            </div>
+          </aside>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/visa-passport-photo-maker/">
+              <strong>Tool T6: US Visa &amp; Canada Passport Photo Resizer &rarr;</strong>
+              <span>100% client-side DS-160 (600&times;600 px &le; 235 KB), Canada 5:7 (200 KB&ndash;5 MB) &amp; IRCC PR calibration.</span>
+            </a>
+            <a class="dq-related-card" href="/compress-image-exact-kb/">
+              <strong>Tool T7: Exact-KB Image Compressor (20KB&ndash;240KB) &rarr;</strong>
+              <span>Binary-search offline image compression for 20 KB, 50 KB, 100 KB, 200 KB, or custom KB limits.</span>
+            </a>
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool T1: IRCC 4 MB / 2 MB PDF Compressor &rarr;</strong>
+              <span>Shrink passport scans and bank statements under Canada IRCC&rsquo;s 4 MB cap privately offline.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool T3: USCIS 6 MB / 12 MB PDF Prep Tool &rarr;</strong>
+              <span>Clean blocked filename characters, verify encryption locks, and compress OPT packets locally.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF &amp; digital photo tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs and photos are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.6" defer></script>
+</body>
+</html>

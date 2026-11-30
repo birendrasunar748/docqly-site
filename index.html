@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.5">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.5">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.6">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,6 +77,7 @@
         <a href="/flatten-pdf-offline/">Flatten</a>
         <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
         <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
         <a href="/guides/">Guides</a>
       </nav>
 
@@ -97,6 +98,8 @@
       <a href="/flatten-pdf-offline/">Flatten</a>
       <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
         <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
       <a href="/guides/">Guides</a>
       <div class="dq-nav-divider"></div>
       <a href="/about/">About</a>
@@ -355,12 +358,12 @@
       </div>
     </section>
 
-    <!-- Organized Clickable 5-Tool Directory (2x2 + Balanced Full-Width Merge Bar) -->
+    <!-- Organized Clickable 8-Tool Directory (Balanced 2x4 Grid) -->
     <section class="dq-home-section dq-home-section-white">
       <div class="dq-container">
         <div class="dq-home-header">
           <div>
-            <h2>All Portal PDF Tools</h2>
+            <h2>All Portal PDF &amp; Photo Tools</h2>
             <p>Preset for exact government limits &mdash; always free and private.</p>
           </div>
         </div>
@@ -457,6 +460,38 @@
                   <span class="dq-dir-badge dq-dir-badge-ok">Privacy Clean</span>
                 </div>
                 <p>Inspect &amp; erase hidden author names, device tags, dates, and XMP data.</p>
+              </div>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="dq-dir-card" href="/visa-passport-photo-maker/">
+            <div class="dq-dir-left">
+              <div class="dq-dir-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M7 21v-1a5 5 0 0 1 10 0v1"></path></svg>
+              </div>
+              <div class="dq-dir-meta">
+                <div class="dq-dir-top">
+                  <h3>Visa &amp; Passport Photo</h3>
+                  <span class="dq-dir-badge dq-dir-badge-ok">DS-160 / CA</span>
+                </div>
+                <p>Crop &amp; calibrate US DS-160 (&le; 240 KB) &amp; Canada Passport (200 KB&ndash;5 MB) offline.</p>
+              </div>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="dq-dir-card" href="/compress-image-exact-kb/">
+            <div class="dq-dir-left">
+              <div class="dq-dir-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <div class="dq-dir-meta">
+                <div class="dq-dir-top">
+                  <h3>Exact-KB Image Compressor</h3>
+                  <span class="dq-dir-badge">20KB &ndash; 240KB</span>
+                </div>
+                <p>Shrink JPG, PNG &amp; WebP under 20 KB, 50 KB, 100 KB, 200 KB, or custom KB.</p>
               </div>
             </div>
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
@@ -572,6 +607,15 @@
             </div>
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
+
+          <a class="dq-guide-row" href="/guides/ds-160-canadian-passport-digital-photo-rules/">
+            <div class="dq-guide-row-body">
+              <span class="dq-guide-cat">Digital Photos</span>
+              <h3>US DS-160 &amp; Canadian Passport Photo Size Rules</h3>
+              <p>600&times;600 px (&le; 240 KB, 20:1), Canada 200 KB&ndash;5 MB floor &amp; HEIC steps.</p>
+            </div>
+            <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -610,6 +654,8 @@
               <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
               <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
               <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
             </ul>
           </div>
 
@@ -634,7 +680,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6.5" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=6.5" defer></script>
+  <script src="/assets/js/site.js?v=6.6" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=6.6" defer></script>
 </body>
 </html>
