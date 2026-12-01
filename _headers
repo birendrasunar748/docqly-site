@@ -14,3 +14,6 @@
 
 /robots.txt
   Cache-Control: public, max-age=3600
+
+/*.md
+  X-Robots-Tag: noindex, nofollow
