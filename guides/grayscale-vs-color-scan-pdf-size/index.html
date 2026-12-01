@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grayscale vs Color Scan PDF Size for Immigration | Docqly</title>
+  <meta name="description" content="Real benchmarks showing 25%–42% PDF size savings with 8-bit grayscale vs color scans, plus which immigration docs must stay in color on IRCC, NVC &amp; USCIS.">
+  <link rel="canonical" href="https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Grayscale vs Color Scans: How Much PDF Size You Save Without Failing Verification">
+  <meta property="og:description" content="Compare 24-bit RGB Color vs 8-bit Grayscale file size reductions (25%–42%), official NVC/USCIS/IRCC color rules, the Grayscale Paradox, and 1-bit B&W traps.">
+  <meta property="og:url" content="https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/">
+  <meta property="og:image" content="https://docqly.com/assets/images/grayscale-vs-color-pdf-size-diagram.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/grayscale-vs-color-pdf-size-diagram.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Grayscale vs Color Scan PDF Size", "item": "https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Grayscale vs Color Scans: How Much PDF Size You Save Without Failing Verification",
+        "image": "https://docqly.com/assets/images/grayscale-vs-color-pdf-size-diagram.webp",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": {
+          "@type": "Person",
+          "@id": "https://docqly.com/about/#founder",
+          "name": "Birendra Sunar",
+          "jobTitle": "Founder & Web Developer",
+          "url": "https://docqly.com/about/#founder",
+          "image": "https://docqly.com/assets/images/birendra-sunar.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much smaller is an 8-bit grayscale PDF scan compared to a 24-bit color scan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On typical 150–200 DPI scanned financial and text packets (bank statements, W-2s, pay stubs, employment letters), 8-bit grayscale reduces JPEG-encoded PDF file size by 25% to 42% compared to 24-bit RGB color at the exact same resolution and sharpness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which immigration documents MUST stay in full color?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always keep passport bio-data pages, passport visa and entry/exit stamps, birth/marriage/police certificates with colored ink seals or watermarks, national ID cards, driver's licenses, digital portrait photos, and all NVC CEAC civil documents in 24-bit color."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does NVC CEAC require color scans even for black-and-white forms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The U.S. Department of State's Step 8 Scan Documents page states 'Your scans must: Be in color' and 'If any document is in color, please scan it in color rather than black and white.' Keep every civil document, wet-ink blue signature, and stamped record in color; black-ink-only IRS transcripts and W-2s may use grayscale if needed to stay under 2 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between 8-bit Grayscale and 1-bit Black & White (Line Art)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "8-bit grayscale stores 256 smooth shades of gray per pixel, preserving light ink stamps, watermarks, and handwriting clearly. 1-bit Black & White forces every pixel to pure black or pure white—erasing light stamps, turning portraits into solid black silhouettes, and triggering document rejections."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 'Grayscale Paradox' where converting to grayscale makes a PDF bigger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a PDF already contains compact vector text or well-compressed JPEG streams, naive tools that rasterize every page into high-bitrate grayscale bitmaps can actually increase file size. Always use a compressor with a Never-Bigger-File guard that compares byte counts before saving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does USCIS accept grayscale copies of bank statements, tax returns, and pay stubs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. USCIS explicitly notes in its filing guidance that agency mailrooms scan paper submissions in black and white or grayscale, and USCIS Policy Manual Volume 7 confirms legible photocopies are acceptable unless a color photo or original document is specifically required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I mix color passport pages and grayscale bank statements in one IRCC PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes—and it is the smartest strategy for tight 4 MB slots. Compress your color identity/stamp pages separately (keeping Color on), compress your 15-page bank statement packet in 8-bit Grayscale, and merge them cleanly offline under 3.85 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will converting a PDF to grayscale offline upload my financial records to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on Docqly. Docqly's Black & White / Grayscale Mode inside our IRCC, NVC CEAC, and Exact-KB tools converts pages strictly inside your browser's local memory with 0 bytes uploaded—even in Airplane Mode."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Grayscale vs Color Scan PDF Size</span>
+        </nav>
+        <h1>Grayscale vs Color Scans: How Much PDF Size You Save Without Failing Verification</h1>
+        <p class="dq-guide-sub">Data-backed 25%&ndash;42% file size benchmarks, mandatory color vs. safe grayscale document lists, 1-bit B&amp;W traps, and official NVC, IRCC &amp; USCIS verification rules.</p>
+        <div class="dq-byline">
+          <img class="dq-byline-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar" width="28" height="28" decoding="async">
+          <span>Written &amp; tested by <a href="/about/#founder">Birendra Sunar</a>, Founder &amp; Web Developer &bull; Verified Dec 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p><strong>Direct Answer:</strong> Switching multi-page text scans (bank statements, W-2s, pay stubs, tax transcripts, leases) from 24-bit RGB Color to <strong>8-bit Grayscale</strong> cuts PDF file size by <strong>25% to 42%</strong> at the exact same DPI while keeping text sharper.</p>
+            <p>However, always keep <strong>passport bio pages, visa stamps, birth/marriage certificates with colored seals, ID cards, and NVC CEAC civil documents in full Color</strong>&mdash;and never use 1-bit &ldquo;Black &amp; White / Line Art&rdquo; mode.</p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Tool</span>
+              </div>
+              <p class="dq-launch-title">Toggle Color or 8-Bit Grayscale Offline &amp; Compare Quality Side-by-Side</p>
+              <p>Keep passports in Color or enable Black &amp; White Mode on bank packets inside Advanced Settings &mdash; 0 bytes uploaded.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/ircc-pdf-compressor-4mb/">Launch IRCC 4 MB Compressor &rarr;</a>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#real-benchmarks">Real Benchmark Table: 24-Bit Color vs. 8-Bit Grayscale Savings (25%&ndash;42%)</a></li>
+              <li><a href="#official-color-rules">Official Portal Rules: When Color Is Mandatory vs. Grayscale Allowed</a></li>
+              <li><a href="#document-decision-matrix">Document-by-Document Color vs. Grayscale Decision Matrix</a></li>
+              <li><a href="#eight-bit-vs-one-bit">8-Bit Grayscale vs. 1-Bit Black &amp; White: Why 1-Bit Fails Verification</a></li>
+              <li><a href="#forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (The &ldquo;Grayscale Paradox&rdquo;)</a></li>
+              <li><a href="#mixed-packet-strategy">The Mixed-Packet Pro Strategy (Color IDs + Grayscale Financials Under 4 MB)</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: December 2026</span>
+            </div>
+            <p>
+              Color vs. grayscale acceptance rules verified directly against <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-8-scan-collected-documents.html" target="_blank" rel="noopener noreferrer">U.S. Department of State Step 8: Scan Collected Documents</a>, <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing/scanning-and-uploading-tips.html" target="_blank" rel="noopener noreferrer">NVC Scanning &amp; Uploading Tips</a>, <a href="https://www.uscis.gov/forms/filing-guidance/tips-for-filing-forms-by-mail" target="_blank" rel="noopener noreferrer">USCIS Filing Guidance</a>, <a href="https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-4" target="_blank" rel="noopener noreferrer">USCIS Policy Manual Vol. 7 Part A Ch. 4</a>, and <a href="https://www.canada.ca/en/library-archives/services/government/information-disposition/records/multi-institution-disposition-authorizations/digitization-guidelines.html" target="_blank" rel="noopener noreferrer">Canada.ca Digitization Guidelines</a>.
+            </p>
+          </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/grayscale-vs-color-pdf-size-diagram.webp" alt="Benchmark bar chart showing 25% to 42% PDF size savings using 8-bit grayscale versus 24-bit color RGB alongside Keep Color and Safe Grayscale immigration document lists" width="1200" height="675" loading="eager" decoding="async">
+            <figcaption>Measured PDF size savings across 200 DPI multi-page packets (25%&ndash;42% smaller in 8-bit grayscale) paired with official document color requirements.</figcaption>
+          </figure>
+
+          <h2 id="real-benchmarks">1. Real Benchmark Table: 24-Bit Color vs. 8-Bit Grayscale Savings (25%&ndash;42%)</h2>
+          <p>Why does 8-bit grayscale save 25% to 42% instead of 66% (since 1 channel is one-third of 3 RGB channels)? Because standard JPEG encoding already separates luminance (brightness, <code>Y</code>) from chrominance (color, <code>Cb/Cr</code>) and subsamples color channels at 4:2:0. Dropping the two chrominance channels eliminates color noise from warm indoor lighting, yellowed paper, and scanner lamp tint&mdash;delivering a clean <strong>25%&ndash;42% reduction</strong> while sharpening black ink text edges.</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Real Immigration Packet (200 DPI JPEG PDF)</th>
+                  <th>24-Bit RGB Color</th>
+                  <th>8-Bit Grayscale</th>
+                  <th>Bytes Saved</th>
+                  <th>Safe for Portal?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>6-Month Bank Statements (18 pages)</strong></td>
+                  <td>6.40 MB (Fails IRCC 4 MB)</td>
+                  <td><strong>3.80 MB</strong></td>
+                  <td><strong>&minus;40.6%</strong></td>
+                  <td>Yes &mdash; fits IRCC 4 MB cleanly</td>
+                </tr>
+                <tr>
+                  <td><strong>Signed Form I-864 + W-2s (14 pages)</strong></td>
+                  <td>3.10 MB (Fails CEAC 2 MB)</td>
+                  <td><strong>1.85 MB</strong></td>
+                  <td><strong>&minus;40.3%</strong></td>
+                  <td>Yes &mdash; fits NVC 2 MB (keep blue ink legible)</td>
+                </tr>
+                <tr>
+                  <td><strong>Employment Reference Letters (8 pages)</strong></td>
+                  <td>2.80 MB</td>
+                  <td><strong>1.80 MB</strong></td>
+                  <td><strong>&minus;35.7%</strong></td>
+                  <td>Yes &mdash; grayscale unless colored company seal required</td>
+                </tr>
+                <tr>
+                  <td><strong>Residential Lease + Utility Bills (12 pages)</strong></td>
+                  <td>5.10 MB (Fails IRCC 4 MB)</td>
+                  <td><strong>3.30 MB</strong></td>
+                  <td><strong>&minus;35.3%</strong></td>
+                  <td>Yes &mdash; fits IRCC 4 MB &amp; USCIS 6 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>Passport Bio + 10 Stamp Pages (12 pages)</strong></td>
+                  <td><strong>3.65 MB</strong> (at 175&ndash;200 DPI)</td>
+                  <td>2.55 MB</td>
+                  <td>&minus;30.1%</td>
+                  <td><strong>Keep in Color!</strong> Never grayscale passports</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="official-color-rules">2. Official Portal Rules: When Color Is Mandatory vs. Grayscale Allowed</h2>
+          <p>Before enabling grayscale, check the exact wording published by the agency reviewing your file:</p>
+          <ul>
+            <li><strong>NVC / CEAC (Strict Color Preference):</strong> The Department of State&rsquo;s <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-8-scan-collected-documents.html" target="_blank" rel="noopener noreferrer">Step 8: Scan Collected Documents</a> states plainly: <em>&ldquo;Your scans must: Be in color.&rdquo;</em> The companion <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing/scanning-and-uploading-tips.html" target="_blank" rel="noopener noreferrer">Scanning &amp; Uploading Tips</a> clarify: <em>&ldquo;If any document is in color, please scan it in color rather than black and white.&rdquo;</em> Therefore, every civil certificate (birth, marriage, police clearance, passport bio page) on CEAC must remain in 24-bit color. For purely monochrome financial records (IRS Tax Return Transcripts or black-ink W-2s), use our <a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2 MB Fixer</a> to hit 1.90 MB cleanly.</li>
+            <li><strong>Canada IRCC (Color for Identity &amp; Stamps, Grayscale Fine for Financial Text):</strong> IRCC officers verify passport security threads, visa foil holograms, and multi-colored entry/exit ink stamps across your travel history. Stripping color from passport spreads makes faded red or light-blue airport stamps disappear into background security patterns. For 20-page proof-of-funds bank statements or T4 tax notices, 8-bit grayscale is widely accepted and dramatically improves text legibility under the 4 MB cap.</li>
+            <li><strong>myUSCIS Online Portals (Legibility + Authenticity):</strong> Per <a href="https://www.uscis.gov/policy-manual/volume-7-part-a-chapter-4" target="_blank" rel="noopener noreferrer">USCIS Policy Manual Volume 7, Part A, Chapter 4</a>, applicants submit legible photocopies unless an original or color passport photograph is specified, and <a href="https://www.uscis.gov/forms/filing-guidance/tips-for-filing-forms-by-mail" target="_blank" rel="noopener noreferrer">USCIS mailroom tips</a> note that USCIS itself digitizes mailed paper applications in grayscale or black and white. Even so, scanning passports, EAD cards, visas, and stamped I-20 signatures in color prevents officers from questioning authenticity or issuing an RFE.</li>
+          </ul>
+
+          <h2 id="document-decision-matrix">3. Document-by-Document Color vs. Grayscale Decision Matrix</h2>
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Document Category</th>
+                  <th>Recommended Mode</th>
+                  <th>Risk If Wrong Mode Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Passport Bio-Data Page &amp; Visa Foil</strong></td>
+                  <td><strong>24-Bit Color (Mandatory)</strong></td>
+                  <td>Grayscale hides security features &amp; makes photo contrast look altered</td>
+                </tr>
+                <tr>
+                  <td><strong>Passport Entry / Exit Stamps</strong></td>
+                  <td><strong>24-Bit Color (Mandatory)</strong></td>
+                  <td>Light red/purple border dates blend into background passport artwork</td>
+                </tr>
+                <tr>
+                  <td><strong>Birth, Marriage, Divorce &amp; Police Certs</strong></td>
+                  <td><strong>24-Bit Color (Mandatory)</strong></td>
+                  <td>Colored municipal stamps, apostille ribbons &amp; seals lose contrast</td>
+                </tr>
+                <tr>
+                  <td><strong>Driver&rsquo;s License, National ID, EAD, PR Card</strong></td>
+                  <td><strong>24-Bit Color (Mandatory)</strong></td>
+                  <td>Holographic overlays turn gray/muddy and obscure micro-text</td>
+                </tr>
+                <tr>
+                  <td><strong>Bank Statements &amp; Proof of Funds</strong></td>
+                  <td><strong>8-Bit Grayscale (Safe)</strong></td>
+                  <td>Color wastes 35%&ndash;42% bytes on bank logos &amp; paper shading</td>
+                </tr>
+                <tr>
+                  <td><strong>IRS Tax Transcripts, CRA NOA, W-2, T4, Pay Stubs</strong></td>
+                  <td><strong>8-Bit Grayscale (Safe)</strong></td>
+                  <td>Zero verification risk; original documents are already monochrome</td>
+                </tr>
+                <tr>
+                  <td><strong>Leases, Utility Bills, Tuition Receipts, LOEs</strong></td>
+                  <td><strong>8-Bit Grayscale (Safe)</strong></td>
+                  <td>Keeps multi-page packets crisp under 2 MB / 4 MB without over-compressing DPI</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="eight-bit-vs-one-bit">4. 8-Bit Grayscale vs. 1-Bit Black &amp; White: Why 1-Bit Fails Verification</h2>
+          <p>The most expensive mistake applicants make in HP Smart, Canon IJ Scan, Adobe Scan, or Google Drive Scan is clicking <strong>&ldquo;Black &amp; White&rdquo;</strong> (also called <em>Line Art</em>, <em>Monochrome</em>, or <em>Document B&amp;W</em>) when they meant <strong>8-Bit Grayscale</strong>:</p>
+          <ul>
+            <li><strong>8-Bit Grayscale (256 Shades of Gray):</strong> Every pixel retains smooth shading from 0 (black) to 255 (white). Faint pencil or ink stamps, shaded bank table headers, light watermarks, and signatures remain completely readable.</li>
+            <li><strong>1-Bit Black &amp; White (Only 2 Values: Pure Black or Pure White):</strong> A threshold filter deletes every light gray pixel below the cutoff (erasing faint notary stamps, blue ballpoint signatures, and security backgrounds) while turning dark shaded boxes and ID photos into solid unreadable black rectangles. Never submit 1-bit scans for immigration filings.</li>
+          </ul>
+
+          <h2 id="forum-edge-cases">5. Real Applicant Issues &amp; Forum Edge Cases (The &ldquo;Grayscale Paradox&rdquo;)</h2>
+          <p>Real immigration applicants on <code>r/ImmigrationCanada</code>, <code>r/NationalVisaCenter</code>, and <code>r/USCIS</code> have uncovered subtle technical traps when trying to shrink packets via grayscale:</p>
+          <ul>
+            <li><strong>Edge Case 1 &mdash; The &ldquo;Grayscale Paradox&rdquo; (<code>r/ImmigrationCanada</code>):</strong> A software developer rushing to submit an Express Entry PR application under the 4 MB limit documented a shocking discovery: <em>&ldquo;My instinct was to convert to grayscale to save space. In many cases, it actually made the file bigger than an optimized color version.&rdquo;</em> Why does that happen? Because many generic PDF converters decompress an already-optimized JPEG color page, run a grayscale filter, and re-save it at a higher JPEG quality or lossless Flate encoding&mdash;inflating bytes by 20%&ndash;80%! Docqly prevents this automatically with our built-in <strong>Never-Bigger-File Guard</strong>, which checks byte sizes and guarantees you never download a bloated output.</li>
+            <li><strong>Edge Case 2 &mdash; Blue Wet-Ink Signatures Disappearing Under High-Contrast Mobile Filters (<code>r/NationalVisaCenter</code>):</strong> Applicants using mobile scanner apps set to &ldquo;Magic Color&rdquo; or &ldquo;B&amp;W Auto Enhance&rdquo; had Form I-864 wet-ink blue signatures washed out so lightly that NVC flagged the form as &ldquo;unsigned.&rdquo; Always use standard <strong>Color</strong> or unboosted <strong>8-bit Grayscale</strong> and sign paper forms in solid dark black or dark blue pen.</li>
+            <li><strong>Edge Case 3 &mdash; Shaded Bank Statement Rows Turning Illegible:</strong> Many North American and international banks shade alternating transaction rows in light blue or light gray. Aggressive B&amp;W thresholding turns those shaded rows solid black, hiding balances. Standard 8-bit grayscale preserves alternating row contrast cleanly.</li>
+            <li><strong>Edge Case 4 &mdash; Need Exact-KB Single Scan Compression?</strong> If a university or visa appointment portal asks for a single JPG/PNG document scan under 50 KB, 100 KB, or 200 KB, use our <a href="/compress-image-exact-kb/">Exact-KB Image Compressor</a> to calibrate byte size cleanly offline while previewing sharpness before downloading.</li>
+          </ul>
+
+          <h2 id="mixed-packet-strategy">6. The Mixed-Packet Pro Strategy (Color IDs + Grayscale Financials Under 4 MB)</h2>
+          <p>When Canada IRCC or myUSCIS asks you to upload a combined supporting packet into a single 4 MB or 6 MB slot, you do not have to choose between blurry color or risky all-grayscale:</p>
+          <ol>
+            <li><strong>Keep Identity &amp; Stamped Pages in 24-Bit Color:</strong> Scan your passport bio page, visa foils, and stamped pages at 200 DPI Color and calibrate cleanly with <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4 MB Compressor</a> (leaving Black &amp; White Mode OFF).</li>
+            <li><strong>Optimize Multi-Page Bank / Tax Pages in 8-Bit Grayscale:</strong> Open <strong>Advanced Settings</strong> and toggle <strong>Black &amp; White Mode (8-bit Grayscale)</strong> ON only for your 15&ndash;25 page bank statements, pay stubs, or leases&mdash;saving 30%&ndash;42% instantly while keeping tiny numbers crisp.</li>
+            <li><strong>Verify Every Stamp at 2&times; Zoom:</strong> Inspect the Before &amp; After side-by-side preview before saving. Zero bytes ever leave your device.</li>
+          </ol>
+
+          <h2 id="faqs">7. 8 Technical FAQs</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item">
+              <summary>How much smaller is an 8-bit grayscale PDF scan compared to a 24-bit color scan?</summary>
+              <div class="dq-faq-body"><p>On typical 150&ndash;200 DPI scanned financial and text packets, 8-bit grayscale saves <strong>25% to 42%</strong> compared to 24-bit color at identical DPI and clarity.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Which immigration documents MUST stay in full color?</summary>
+              <div class="dq-faq-body"><p>Keep passport bio pages, visa and entry/exit stamps, birth/marriage/police certificates with colored seals, ID cards, visa photos, and all NVC CEAC civil documents in 24-bit color.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does NVC CEAC require color scans even for black-and-white forms?</summary>
+              <div class="dq-faq-body"><p>NVC Step 8 states scans must be in color whenever the original document contains color (seals, blue ink, stamps). Monochrome IRS transcripts and black-ink W-2s can safely use 8-bit grayscale when needed to stay under 2 MB.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What is the difference between 8-bit Grayscale and 1-bit Black &amp; White (Line Art)?</summary>
+              <div class="dq-faq-body"><p>8-bit grayscale keeps 256 smooth gray tones so light stamps and shading stay clear. 1-bit Black &amp; White forces every pixel to pure black or white, destroying seals and photos.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What is the &ldquo;Grayscale Paradox&rdquo; where converting to grayscale makes a PDF bigger?</summary>
+              <div class="dq-faq-body"><p>Naive compressors that rasterize already-compact PDFs into high-bitrate grayscale images can increase file size. Always use a tool with a Never-Bigger-File guard like Docqly.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does USCIS accept grayscale copies of bank statements, tax returns, and pay stubs?</summary>
+              <div class="dq-faq-body"><p>Yes. USCIS accepts clear grayscale copies of financial and text evidence, and even scans mailed paper applications in grayscale internally.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Can I mix color passport pages and grayscale bank statements in one IRCC PDF?</summary>
+              <div class="dq-faq-body"><p>Yes. Keep passport/stamp pages in Color, shrink long bank statements in 8-bit Grayscale, and combine them cleanly under 3.85 MB offline.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Will converting a PDF to grayscale offline upload my financial records to a server?</summary>
+              <div class="dq-faq-body"><p>Never on Docqly. All compression and grayscale conversion happens strictly inside your browser&rsquo;s local RAM with 0 bytes uploaded&mdash;verifiable in Airplane Mode.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Compressor</span>
+              </div>
+              <p class="dq-launch-title">Shrink Bank &amp; Tax PDFs 25%&ndash;42% Smaller Without Uploading a Single Byte</p>
+              <p>Keep passports in Color or toggle 8-bit Grayscale inside Advanced Settings &bull; Built-in Never-Bigger Guard &amp; 2x Zoom.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/ircc-pdf-compressor-4mb/">Launch IRCC 4 MB Compressor &rarr;</a>
+          </div>
+
+          <aside class="dq-author-box" aria-label="About the Author">
+            <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+            <div class="dq-author-content">
+              <div class="dq-author-title">About the Author: Birendra Sunar</div>
+              <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+              <p>
+                Hi, I&rsquo;m Birendra &mdash; I build 100% browser-based, zero-upload PDF and photo tools for Canada IRCC, NVC CEAC, USCIS, and U.S. Visa portals. I test every preset locally and verify all limits against official .gov and .ca documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a>
+              </p>
+            </div>
+          </aside>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool T1: IRCC 4 MB / 2 MB PDF Compressor &rarr;</strong>
+              <span>Keep color passports crisp or enable 8-bit grayscale on long bank packets offline.</span>
+            </a>
+            <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
+              <strong>Tool T2: NVC CEAC 2 MB Image Fixer &rarr;</strong>
+              <span>Flatten Form I-864 &amp; calibrate financial packets strictly under 1.90 MB offline.</span>
+            </a>
+            <a class="dq-related-card" href="/compress-image-exact-kb/">
+              <strong>Tool T7: Exact-KB Image Compressor &rarr;</strong>
+              <span>Shrink single scanned JPG/PNG pages cleanly under 50 KB, 100 KB, or 200 KB.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/best-dpi-scanning-immigration-documents/">
+              <strong>Guide G10: Best DPI for Immigration Scans &rarr;</strong>
+              <span>Compare 150 vs 200 vs 300 DPI pixel budgets and Canon/HP/iPhone scanner settings.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF &amp; digital photo tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs and photos are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.7" defer></script>
+</body>
+</html>

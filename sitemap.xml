@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://docqly.com/guides/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -111,6 +111,24 @@
   <url>
     <loc>https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/</loc>
     <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://docqly.com/guides/best-dpi-scanning-immigration-documents/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

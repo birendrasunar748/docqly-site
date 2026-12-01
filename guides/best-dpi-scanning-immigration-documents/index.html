@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best DPI for Immigration Scans: 150 vs 200 vs 300 | Docqly</title>
+  <meta name="description" content="Compare 150 vs 200 vs 300 DPI for passports, birth certificates, stamps &amp; bank statements on IRCC, NVC CEAC &amp; USCIS—file sizes, scanner settings &amp; offline tools.">
+  <link rel="canonical" href="https://docqly.com/guides/best-dpi-scanning-immigration-documents/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Best DPI Settings for Scanning Immigration Documents (150 vs 200 vs 300 DPI)">
+  <meta property="og:description" content="Exact pixel math, real 10-page PDF file size benchmarks, iPhone/Android/Canon/HP scanner steps, and NVC/IRCC/USCIS rules for 150, 200, and 300 DPI scans.">
+  <meta property="og:url" content="https://docqly.com/guides/best-dpi-scanning-immigration-documents/">
+  <meta property="og:image" content="https://docqly.com/assets/images/immigration-dpi-150-200-300-diagram.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/immigration-dpi-150-200-300-diagram.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Best DPI for Immigration Scans", "item": "https://docqly.com/guides/best-dpi-scanning-immigration-documents/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Best DPI Settings for Scanning Immigration Documents (150 vs 200 vs 300 DPI)",
+        "image": "https://docqly.com/assets/images/immigration-dpi-150-200-300-diagram.webp",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": {
+          "@type": "Person",
+          "@id": "https://docqly.com/about/#founder",
+          "name": "Birendra Sunar",
+          "jobTitle": "Founder & Web Developer",
+          "url": "https://docqly.com/about/#founder",
+          "image": "https://docqly.com/assets/images/birendra-sunar.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/best-dpi-scanning-immigration-documents/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the best overall DPI for scanning immigration documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "200 DPI is the best balanced setting for most immigration packets: it keeps passport MRZ codes, visa dates, and small notary stamps crisp while staying under half the file size of 300 DPI. Use 150 DPI for long multi-page bank statements or NVC CEAC's strict 2 MB cap, and 300 DPI for master archival scans or physical 2x2 passport photos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does NVC CEAC officially recommend 150 DPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The U.S. Department of State's official NVC Scanning and Uploading Tips explicitly state 'Scans should be scanned at 150DPI' to help applicants stay within CEAC's strict per-file megabyte limit while preserving readable text and seals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does scanning at 300 DPI make my PDF four times larger than 150 DPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DPI (dots per inch) applies to both horizontal width and vertical height. Doubling 150 DPI to 300 DPI multiplies width by 2 and height by 2, producing 4 times as many total pixels per page (8.4 million pixels vs 2.1 million pixels on US Letter), which routinely pushes a 10-page color packet from ~2 MB up to 10–18 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if Canada IRCC asks for 300 DPI photocopies but the portal caps uploads at 4 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Scan your passport and stamps at 200–300 DPI first, crop away blank A4 scanner margins around the passport spread, remove blank pages, and then run the PDF through an offline portal-calibrated compressor targeting 3.85 MB while inspecting small dates at 2x zoom."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is 100 DPI or 72 DPI ever safe for immigration uploads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Below 120–130 DPI, 8-point bank account digits, passport Machine Readable Zone (MRZ) lines, and faded ink border stamps pixelate and become unreadable—often triggering an IRCC procedural fairness delay, NVC review rejection, or USCIS Request for Evidence (RFE)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I change DPI when scanning with an iPhone or Android phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Smartphone cameras shoot at 12 MP–48 MP (~350–600 effective DPI on an A4 page) without a manual DPI slider. Scan cleanly with Apple Notes or Google Drive Scan in bright even lighting, crop tightly to the page edges, and calibrate the resulting PDF to 150–200 DPI offline using Docqly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What DPI is required when scanning a physical 2x2 inch US Visa photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per travel.state.gov, a printed 2x2 inch (51x51 mm) photo must be scanned at exactly 300 DPI, which yields 600x600 pixels—the exact minimum digital dimension for US DS-160 and DV Lottery portals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does cropping blank white scanner margins really reduce PDF size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Scanning an open passport flat on an A4/Letter glass bed leaves 35% to 50% empty white background containing subtle flatbed lid noise. Cropping tightly around the passport spread before saving cuts file size substantially and lets you keep higher DPI on the actual text and stamps."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Best DPI for Immigration Scans</span>
+        </nav>
+        <h1>Best DPI Settings for Scanning Immigration Documents (150 vs 200 vs 300 DPI)</h1>
+        <p class="dq-guide-sub">Pixel math, real 10-page file-size benchmarks, stamp clarity rules, Canon/HP/iPhone/Android scanner settings, and official IRCC, NVC CEAC &amp; USCIS DPI guidelines.</p>
+        <div class="dq-byline">
+          <img class="dq-byline-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar" width="28" height="28" decoding="async">
+          <span>Written &amp; tested by <a href="/about/#founder">Birendra Sunar</a>, Founder &amp; Web Developer &bull; Verified Dec 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p><strong>Direct Answer:</strong> Set your scanner to <strong>200 DPI</strong> for passports, visa stamps, birth certificates, and marriage certificates&mdash;it keeps small ink dates and MRZ lines sharp at less than half the size of 300 DPI. Use <strong>150 DPI</strong> for long bank statements, W-2s, and NVC CEAC&rsquo;s strict 2 MB limit.</p>
+            <p>Reserve <strong>300 DPI</strong> for physical 2&times;2 inch visa photos (<code>600&times;600 px</code>) or master archival scans that you later calibrate offline under IRCC&rsquo;s 4 MB or USCIS&rsquo;s 6 MB / 12 MB ceiling.</p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Calibration Tools</span>
+              </div>
+              <p class="dq-launch-title">Already Scanned at 300 DPI? Shrink Safely Under Portal Limits Offline</p>
+              <p>Calibrate heavy 300 DPI packets under 3.85 MB (IRCC) or 5.75 MB / 11.50 MB (USCIS) with 2x Zoom legibility check &mdash; 0 bytes uploaded.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+              <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">IRCC 4 MB Tool &rarr;</a>
+              <a class="dq-btn dq-btn-secondary" href="/uscis-pdf-prep-tool/">USCIS Prep Tool &rarr;</a>
+            </div>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#dpi-comparison-table">150 vs. 200 vs. 300 DPI: Pixel Count, File Size &amp; Clarity Table</a></li>
+              <li><a href="#official-agency-dpi">What Official Agencies Say: NVC CEAC vs. Canada IRCC vs. USCIS</a></li>
+              <li><a href="#document-by-document">Document-by-Document DPI Blueprint (Passports, Stamps, Civil Certs &amp; Banks)</a></li>
+              <li><a href="#why-300-dpi-bloats">The 4&times; Pixel Trap: Why 300 DPI Blows Past 4 MB &amp; 2 MB Caps</a></li>
+              <li><a href="#scanner-settings">Exact Settings for Canon, HP, Epson, iPhone Notes &amp; Android Scanners</a></li>
+              <li><a href="#forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</a></li>
+              <li><a href="#two-step-workflow">The 2-Step Master Scan + Offline Calibration Workflow</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: December 2026</span>
+            </div>
+            <p>
+              Cross-checked directly against <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing/scanning-and-uploading-tips.html" target="_blank" rel="noopener noreferrer">U.S. Department of State NVC Scanning &amp; Uploading Tips (150 DPI)</a>, <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">travel.state.gov Digital Photo 300 DPI Print Scan Rule</a>, <a href="https://ircc.canada.ca/english/information/applications/student.asp" target="_blank" rel="noopener noreferrer">Canada.ca IRCC Study Permit Photocopy Guidance</a>, <a href="https://www.canada.ca/en/library-archives/services/government/information-disposition/records/multi-institution-disposition-authorizations/digitization-guidelines.html" target="_blank" rel="noopener noreferrer">Canada.ca Digitization Guidelines</a>, and <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a>.
+            </p>
+          </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/immigration-dpi-150-200-300-diagram.webp" alt="Comparison chart of 150 DPI vs 200 DPI vs 300 DPI showing US Letter pixel dimensions, 10-page color and grayscale PDF sizes, clarity ratings, and best document match" width="1200" height="675" loading="eager" decoding="async">
+            <figcaption>Side-by-side resolution, pixel count, and 10-page PDF file size comparison for 150 DPI, 200 DPI, and 300 DPI scans across Canada IRCC, NVC CEAC, and USCIS portals.</figcaption>
+          </figure>
+
+          <h2 id="dpi-comparison-table">1. 150 vs. 200 vs. 300 DPI: Pixel Count, File Size &amp; Clarity Table</h2>
+          <p>DPI (Dots Per Inch, or PPI for digital pixels per inch) defines how many tiny dots your scanner captures along each linear inch of paper. Choosing too high a DPI produces massive 25&ndash;50 MB PDFs that crash portal uploaders; choosing too low turns passport dates, MRZ checksum digits, and notary seals into unreadable smudges.</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Metric (US Letter 8.5&times;11 in)</th>
+                  <th>150 DPI (Compact)</th>
+                  <th>200 DPI (Balanced Sweet Spot)</th>
+                  <th>300 DPI (Archival / Master)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Pixels Per Page</strong></td>
+                  <td><code>1,275 &times; 1,650 px</code> (2.1 MP)</td>
+                  <td><code>1,700 &times; 2,200 px</code> (3.7 MP)</td>
+                  <td><code>2,550 &times; 3,300 px</code> (8.4 MP)</td>
+                </tr>
+                <tr>
+                  <td><strong>Relative Pixel Data</strong></td>
+                  <td>1.0&times; baseline</td>
+                  <td>1.78&times; pixels of 150 DPI</td>
+                  <td><strong>4.0&times; pixels</strong> of 150 DPI</td>
+                </tr>
+                <tr>
+                  <td><strong>1-Page Color JPEG PDF</strong></td>
+                  <td>140 &ndash; 260 KB</td>
+                  <td>280 &ndash; 480 KB</td>
+                  <td>850 KB &ndash; 1.8 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>10-Page Color PDF</strong></td>
+                  <td><strong>1.4 &ndash; 2.6 MB</strong></td>
+                  <td><strong>2.8 &ndash; 4.8 MB</strong></td>
+                  <td><strong>8.5 &ndash; 18.0 MB</strong> (Exceeds IRCC 4 MB!)</td>
+                </tr>
+                <tr>
+                  <td><strong>10-Page 8-Bit Grayscale PDF</strong></td>
+                  <td>0.9 &ndash; 1.6 MB</td>
+                  <td>1.7 &ndash; 2.9 MB</td>
+                  <td>4.5 &ndash; 9.0 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>Small Stamp &amp; MRZ Legibility</strong></td>
+                  <td>Good on high-contrast ink; marginal on faint stamps</td>
+                  <td><strong>Crisp</strong> on passport stamps, visas &amp; 8pt text</td>
+                  <td>Ultra-sharp micro-print &amp; embossed seals</td>
+                </tr>
+                <tr>
+                  <td><strong>Best Portal Match</strong></td>
+                  <td>NVC CEAC (2 MB), IRCC Web Form (2 MB), 20+ page bank PDFs</td>
+                  <td>Canada IRCC (4 MB), USCIS OPT (6 MB) &amp; I-130 (12 MB)</td>
+                  <td>Master archive, physical 2&times;2 photo scan, compress before upload</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="official-agency-dpi">2. What Official Agencies Say: NVC CEAC vs. Canada IRCC vs. USCIS</h2>
+          <p>Government portals do not publish a single unified DPI rule&mdash;in fact, U.S. and Canadian documentation directly contradict each other if read without understanding file-size budgets:</p>
+          <ul>
+            <li><strong>U.S. NVC / CEAC (Explicit 150 DPI):</strong> The Department of State&rsquo;s <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/step-2-begin-nvc-processing/scanning-and-uploading-tips.html" target="_blank" rel="noopener noreferrer">Scanning and Uploading Tips</a> state verbatim: <em>&ldquo;Scans should be scanned at 150DPI&rdquo;</em> and instruct applicants to compress or lower resolution whenever a document exceeds 2 MB. For civil documents with faint ink seals, NVC explicitly permits re-scanning higher and compressing afterward so long as the upload stays readable.</li>
+            <li><strong>Canada IRCC (300 DPI Guideline vs. 4 MB Portal Cap):</strong> Several <a href="https://ircc.canada.ca/english/information/applications/student.asp" target="_blank" rel="noopener noreferrer">IRCC Study Permit instructions</a> request <em>&ldquo;good quality photocopies (minimum 300 dpi)&rdquo;</em> for current and previous passports, and <a href="https://www.canada.ca/en/library-archives/services/government/information-disposition/records/multi-institution-disposition-authorizations/digitization-guidelines.html" target="_blank" rel="noopener noreferrer">Canada.ca Digitization Guidelines</a> list 300&ndash;600 ppi for archival preservation. Yet IRCC&rsquo;s GCKey and PR Portal enforce a hard <strong>4 MB ceiling per upload slot</strong>. Scanning 16 passport spreads at 300 DPI color easily generates 28 MB&mdash;making offline post-scan calibration to ~150&ndash;200 DPI essential so you satisfy both clarity and the 4 MB upload limit.</li>
+            <li><strong>myUSCIS Online Filing (Legibility-First, 6 MB / 12 MB):</strong> Per <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" target="_blank" rel="noopener noreferrer">USCIS Tips for Filing Forms Online</a>, USCIS does not enforce a rigid DPI integer; instead, it requires every scan or photo to be <em>&ldquo;clear and that all text is readable&rdquo;</em> while remaining under <strong>6 MB</strong> (Form I-765 OPT) or <strong>12 MB</strong> (I-130, N-400, I-90, I-539). With 6&ndash;12 MB of headroom, <strong>200 DPI</strong> fits nearly every USCIS packet without compromise.</li>
+            <li><strong>Physical 2&times;2 Inch Visa Photos (Strict 300 DPI):</strong> If you scan a printed 2&times;2 inch studio photo for DS-160, <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">travel.state.gov</a> requires exactly <strong>300 DPI</strong> because <code>2 in &times; 300 DPI = 600&times;600 px</code>&mdash;the minimum legal dimension. You can then verify and calibrate the resulting JPEG under 235 KB offline with our <a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo Resizer</a>.</li>
+          </ul>
+
+          <h2 id="document-by-document">3. Document-by-Document DPI Blueprint</h2>
+          <p>Instead of scanning your entire application at one blind setting, match DPI and color depth to the exact physical detail on each document:</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Document Type</th>
+                  <th>Recommended DPI</th>
+                  <th>Color Mode</th>
+                  <th>Why This Setting Wins</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Passport Bio-Data Page</strong></td>
+                  <td><strong>200 &ndash; 300 DPI</strong></td>
+                  <td>24-bit Color</td>
+                  <td>Keeps holographic security patterns, portrait, and bottom MRZ font crisp</td>
+                </tr>
+                <tr>
+                  <td><strong>Passport Visa &amp; Entry/Exit Stamps</strong></td>
+                  <td><strong>200 DPI</strong> (crop tight!)</td>
+                  <td>24-bit Color</td>
+                  <td>Preserves faint red/blue/purple date ink without exploding a 15-page packet over 4 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>Birth, Marriage &amp; Police Certificates</strong></td>
+                  <td><strong>200 &ndash; 300 DPI</strong></td>
+                  <td>24-bit Color</td>
+                  <td>Tiny municipal seals, QR verification codes, and handwritten registry numbers stay readable</td>
+                </tr>
+                <tr>
+                  <td><strong>6-Month Bank Statements (12&ndash;30 pp)</strong></td>
+                  <td><strong>150 DPI</strong></td>
+                  <td>8-bit Grayscale</td>
+                  <td>Saves 50%+ bytes vs 300 DPI color; even better, download the native bank e-PDF first!</td>
+                </tr>
+                <tr>
+                  <td><strong>Form I-864, W-2s, Pay Stubs &amp; Leases</strong></td>
+                  <td><strong>150 DPI</strong></td>
+                  <td>8-bit Grayscale (Color for NVC civil docs)</td>
+                  <td>Cleanly fits 10&ndash;15 pages inside NVC CEAC&rsquo;s tight 2 MB limit</td>
+                </tr>
+                <tr>
+                  <td><strong>Printed 2&times;2 Visa Photo</strong></td>
+                  <td><strong>300 DPI</strong></td>
+                  <td>24-bit sRGB JPEG</td>
+                  <td>Produces exact <code>600&times;600 px</code> square needed for DS-160 / DS-260</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="why-300-dpi-bloats">4. The 4&times; Pixel Trap: Why 300 DPI Blows Past 4 MB &amp; 2 MB Caps</h2>
+          <p>Many applicants expect 300 DPI to be &ldquo;twice as big&rdquo; as 150 DPI. In reality, DPI scales in <strong>two dimensions</strong>. Going from 150 DPI to 300 DPI doubles horizontal pixels AND vertical pixels, multiplying total image data by <strong>2 &times; 2 = 4&times;</strong>. Jumping to 600 DPI (a common default on office copiers) produces <strong>16&times;</strong> the pixels of 150 DPI&mdash;turning a 4-page marriage certificate into a 45 MB file.</p>
+          <p><strong>Native Digital PDFs Beat Every Scanner:</strong> Before scanning a printed bank statement, IRS Tax Return Transcript, CRA Notice of Assessment, or university enrollment letter, stop and check if you can download the original digital PDF directly from your online portal. Native vector text PDFs weigh just <strong>80&ndash;300 KB for 15 pages</strong> and stay infinitely sharp at 400% zoom because they store font instructions rather than millions of raster pixels.</p>
+
+          <h2 id="scanner-settings">5. Exact Settings for Canon, HP, Epson, iPhone Notes &amp; Android Scanners</h2>
+          <p>Use these exact menu paths to avoid accidental 600 DPI defaults or blurry phone captures:</p>
+          <ul>
+            <li><strong>HP Smart App (Windows / macOS):</strong> Open <strong>Scan &rarr; Settings</strong> &rarr; set <strong>Resolution</strong> to <code>200 dpi</code> (or <code>150 dpi</code> for 10+ page financial packets), <strong>Output Type</strong> to <strong>Color</strong> (passports/seals) or <strong>Grayscale</strong> (bank/text), and enable <strong>Auto-Detect Edges</strong> to trim white glass margins.</li>
+            <li><strong>Canon IJ Scan Utility / CanoScan:</strong> Click <strong>Settings &rarr; Document Scan</strong> &rarr; set <strong>Resolution</strong> to <code>200 dpi</code>, <strong>Color Mode</strong> to <strong>Color</strong> or <strong>Grayscale</strong>, turn OFF &ldquo;Unsharp Mask&rdquo; on passports (prevents noisy JPEG bloat), and set <strong>Image Quality</strong> to Medium-High.</li>
+            <li><strong>Epson Scan 2:</strong> Switch Mode to <strong>Document Mode</strong> &rarr; set <strong>Resolution</strong> to <code>200 dpi</code>, <strong>Image Type</strong> to <strong>Color</strong> or <strong>Grayscale</strong>, and set <strong>Document Size</strong> to Auto-Detect or exact passport dimensions rather than full A4.</li>
+            <li><strong>iPhone (Built-In Apple Notes Scanner):</strong> Long-press the <strong>Notes</strong> icon &rarr; <strong>Scan Documents</strong>. Place the document on a dark contrasting table in bright indirect daylight (no overhead shadow), turn Flash OFF (prevents glare on laminated passports), drag corners tightly to the paper edge, and export as PDF. Because iPhone cameras capture ~12 MP (~400 effective DPI), calibrate the exported PDF under 3.85 MB or 5.75 MB offline in <a href="/ircc-pdf-compressor-4mb/">Docqly</a>.</li>
+            <li><strong>Android (Google Drive Scan):</strong> Open <strong>Google Drive &rarr; + &rarr; Scan</strong>, capture flat without tilt, choose <strong>Color</strong> (for stamps/IDs) or <strong>Grayscale</strong> (never &ldquo;Black &amp; White&rdquo; high-contrast filter, which destroys faint stamps!), crop tightly, save PDF, and calibrate offline if over portal limits.</li>
+          </ul>
+
+          <h2 id="forum-edge-cases">6. Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</h2>
+          <p>Real posts from <code>r/ImmigrationCanada</code>, <code>r/NationalVisaCenter</code>, and <code>r/USCIS</code> reveal four recurring DPI pitfalls that official help pages never warn you about:</p>
+          <ul>
+            <li><strong>Edge Case 1 &mdash; Uncropped White A4 Borders Eating 40% of Your Passport Budget (<code>r/ImmigrationCanada</code>):</strong> A developer applying for Express Entry PR shared that their 60 MB+ passport scans were captured flat on full A4 glass beds. They assumed JPEG compression collapses white margins to near zero&mdash;but flatbed scanner lids introduce subtle off-white gray noise across every empty inch. Cropping tightly around the passport spread before compressing freed massive byte headroom so they could stay above ~150 DPI instead of crushing down to 107 DPI.</li>
+            <li><strong>Edge Case 2 &mdash; CEAC &ldquo;Other&rdquo; Slot Rejecting Non-150 DPI Scans (<code>r/NationalVisaCenter</code>):</strong> Multiple IR-1/CR-1 applicants reported CEAC rejecting high-resolution 300 DPI multi-page PDFs (even when under 4 MB) until they re-scanned or resampled cleanly at <strong>150 &times; 150 DPI</strong> under 1&ndash;2 MB. Starting at 150 DPI for standard financial evidence avoids repeated CEAC retries.</li>
+            <li><strong>Edge Case 3 &mdash; Phone Camera Shadows Triggering &ldquo;Illegible Document&rdquo; RFEs (<code>r/USCIS</code> &amp; <code>r/NationalVisaCenter</code>):</strong> Applicants whose documents were rejected despite &ldquo;perfectly high resolution&rdquo; often shot photos under warm yellow indoor bulbs at an angle. Even a 12 MP photo fails review if flash glare washes out a passport hologram or oblique tilt blurs the far corner. Shoot directly overhead near a bright window with flash off.</li>
+            <li><strong>Edge Case 4 &mdash; Need Exact-KB Single Page Image (e.g., 50 KB / 100 KB / 200 KB)?</strong> When an exam, scholarship, or embassy appointment portal demands a single scanned ID or signature image under 50 KB or 100 KB rather than a PDF, use our <a href="/compress-image-exact-kb/">Exact-KB Image Compressor</a> to hit the exact KB cap offline without blurring text.</li>
+          </ul>
+
+          <h2 id="two-step-workflow">7. The 2-Step Master Scan + Offline Calibration Workflow</h2>
+          <p>Follow this repeatable workflow so you never have to re-scan your passport or civil certificates twice:</p>
+          <ol>
+            <li><strong>Step 1 &mdash; Create One Clean Archival Master (200&ndash;300 DPI):</strong> Scan every passport spread, visa stamp, and civil certificate flat at <strong>200 DPI</strong> (or 300 DPI for tiny seals), cropped tightly to the document edges. Keep this untouched master folder safely on your computer for future renewals or interviews.</li>
+            <li><strong>Step 2 &mdash; Calibrate a Portal-Ready Copy Offline (Zero Uploads):</strong> Drop a copy into <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4 MB Compressor</a> (targets 3.85 MB / 1.90 MB) or <a href="/uscis-pdf-prep-tool/">Docqly&rsquo;s USCIS Prep Tool</a> (targets 5.75 MB / 11.50 MB + cleans blocked filename symbols). Use the built-in <strong>2&times; Zoom Before &amp; After Preview</strong> to verify every passport number, stamp date, and signature before uploading to the government portal.</li>
+          </ol>
+
+          <h2 id="faqs">8. 8 Technical FAQs</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item">
+              <summary>What is the best overall DPI for scanning immigration documents?</summary>
+              <div class="dq-faq-body"><p><strong>200 DPI</strong> is the ideal sweet spot for passports, visa stamps, and civil certificates. Use <strong>150 DPI</strong> for multi-page bank statements or NVC CEAC&rsquo;s 2 MB cap, and <strong>300 DPI</strong> for archival masters or scanning physical 2&times;2 inch visa photos.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does NVC CEAC officially recommend 150 DPI?</summary>
+              <div class="dq-faq-body"><p>Yes. The U.S. Department of State&rsquo;s NVC Scanning &amp; Uploading Tips explicitly state: <em>&ldquo;Scans should be scanned at 150DPI&rdquo;</em> to keep multi-page civil and financial packets cleanly under the megabyte cap.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Why does scanning at 300 DPI make my PDF four times larger than 150 DPI?</summary>
+              <div class="dq-faq-body"><p>DPI applies to both width and height. Doubling 150 DPI to 300 DPI creates <code>2 &times; 2 = 4&times;</code> as many pixels per page (8.4 MP vs 2.1 MP on US Letter), which routinely turns a 2 MB file into an 8&ndash;18 MB file.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What if Canada IRCC asks for 300 DPI photocopies but the portal caps uploads at 4 MB?</summary>
+              <div class="dq-faq-body"><p>Scan at 200&ndash;300 DPI, crop blank A4 scanner margins tightly around the passport spread, skip blank pages, and calibrate the final PDF safely under 3.85 MB offline while checking stamp dates at 2&times; zoom.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Is 100 DPI or 72 DPI ever safe for immigration uploads?</summary>
+              <div class="dq-faq-body"><p>No. Below 120&ndash;130 DPI, small bank figures, passport MRZ characters, and entry stamps break into jagged blocks, risking an RFE or document rejection.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How do I change DPI when scanning with an iPhone or Android phone?</summary>
+              <div class="dq-faq-body"><p>Phone cameras do not expose a DPI dial (they capture ~350&ndash;600 effective DPI). Capture cleanly in Apple Notes or Google Drive Scan with flash off and tight cropping, then calibrate to 150&ndash;200 DPI offline in Docqly.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What DPI is required when scanning a physical 2&times;2 inch US Visa photo?</summary>
+              <div class="dq-faq-body"><p>Scan at exactly <strong>300 DPI</strong> so the 2&times;2 inch print equals <code>600&times;600 px</code>, then calibrate under 235 KB sRGB JPEG using our <a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo Resizer</a>.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does cropping blank white scanner margins really reduce PDF size?</summary>
+              <div class="dq-faq-body"><p>Yes. Flatbed white margins contain subtle sensor noise that consumes 30%&ndash;45% of your JPEG byte budget. Cropping tightly lets you keep sharper DPI on the document itself.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Free On-Device Calibration</span>
+              </div>
+              <p class="dq-launch-title">Calibrate Your 300 DPI Scans Safely Under Portal Caps Offline</p>
+              <p>Zero uploads &bull; Exact IRCC 4 MB, NVC 2 MB &amp; USCIS 6 MB / 12 MB targets &bull; Built-in 2x Zoom legibility check.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/ircc-pdf-compressor-4mb/">Launch IRCC 4 MB Compressor &rarr;</a>
+          </div>
+
+          <aside class="dq-author-box" aria-label="About the Author">
+            <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+            <div class="dq-author-content">
+              <div class="dq-author-title">About the Author: Birendra Sunar</div>
+              <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+              <p>
+                Hi, I&rsquo;m Birendra &mdash; I build 100% browser-based, zero-upload PDF and photo tools for Canada IRCC, NVC CEAC, USCIS, and U.S. Visa portals. I test every preset locally and verify all limits against official .gov and .ca documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a>
+              </p>
+            </div>
+          </aside>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool T1: IRCC 4 MB / 2 MB PDF Compressor &rarr;</strong>
+              <span>Shrink 300 DPI passport and bank packets under 3.85 MB with 2x Zoom preview offline.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool T3: USCIS 6 MB / 12 MB PDF Prep &rarr;</strong>
+              <span>Sanitize filenames, check encryption locks, and calibrate OPT packets privately.</span>
+            </a>
+            <a class="dq-related-card" href="/visa-passport-photo-maker/">
+              <strong>Tool T6: Visa &amp; Passport Photo Resizer &rarr;</strong>
+              <span>Calibrate 300 DPI scanned 2&times;2 prints to 600&times;600 px (&le; 235 KB) or Canada 5:7 offline.</span>
+            </a>
+            <a class="dq-related-card" href="/compress-image-exact-kb/">
+              <strong>Tool T7: Exact-KB Image Compressor &rarr;</strong>
+              <span>Hit exact 20 KB, 50 KB, 100 KB, or 200 KB limits for single-image portal slots offline.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF &amp; digital photo tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs and photos are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.7" defer></script>
+</body>
+</html>

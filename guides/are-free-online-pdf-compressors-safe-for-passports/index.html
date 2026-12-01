@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Are Free Online PDF Compressors Safe for Passports? | Docqly</title>
+  <meta name="description" content="Cloud PDF compressors vs 100% browser client-side privacy for passports, SSNs &amp; tax returns—FBI warnings, Smallpdf/iLovePDF audit &amp; Airplane Mode test.">
+  <link rel="canonical" href="https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Docqly">
+  <meta property="og:title" content="Are Free Online PDF Compressors Safe for Passports? Cloud vs Client-Side Privacy">
+  <meta property="og:description" content="Understand FBI fake-converter warnings, Smallpdf & iLovePDF server retention policies, and how to verify true 0-byte client-side privacy via Airplane Mode & DevTools.">
+  <meta property="og:url" content="https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/">
+  <meta property="og:image" content="https://docqly.com/assets/images/cloud-vs-client-side-pdf-privacy-diagram.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docqly.com/assets/images/cloud-vs-client-side-pdf-privacy-diagram.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://docqly.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://docqly.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Are Online PDF Compressors Safe for Passports?", "item": "https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Are Free Online PDF Compressors Safe for Passports? Cloud vs Client-Side Privacy",
+        "image": "https://docqly.com/assets/images/cloud-vs-client-side-pdf-privacy-diagram.webp",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": {
+          "@type": "Person",
+          "@id": "https://docqly.com/about/#founder",
+          "name": "Birendra Sunar",
+          "jobTitle": "Founder & Web Developer",
+          "url": "https://docqly.com/about/#founder",
+          "image": "https://docqly.com/assets/images/birendra-sunar.webp"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Docqly",
+          "url": "https://docqly.com/",
+          "logo": { "@type": "ImageObject", "url": "https://docqly.com/assets/icon-192.png" }
+        },
+        "mainEntityOfPage": "https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is it safe to upload my passport or tax return to a free online PDF compressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Uploading passports, Social Security Numbers (SSNs), bank statements, or tax returns to remote cloud PDF servers creates unnecessary identity-theft and breach exposure—even with reputable cloud tools that retain files for 1 to 2 hours. Moreover, the FBI issued a March 2025 warning about malicious free online converter sites stealing PII and installing malware. A 100% browser client-side tool that processes files locally in your device's RAM eliminates server upload risk completely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What did the FBI warn about free online document converters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In March 2025, the FBI Denver Field Office warned that cybercriminals operate fake 'free online document converter' websites that actually convert your PDF as advertised while silently harvesting sensitive PII (SSNs, banking details, passwords) and embedding malware or ransomware in downloaded files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long do cloud tools like Smallpdf and iLovePDF keep uploaded PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "According to their 2026 published privacy policies, Smallpdf deletes processed files from its European cloud servers after 1 hour (while saved account storage stays until manually deleted) and iLovePDF deletes processed files from EEA servers within 2 hours (retaining e-signed documents for 2 to 5 years). While both are established companies, you must still transmit your raw passport across the internet and trust server-side deletion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I verify for myself that a PDF tool truly never uploads my passport?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run two 15-second tests: (1) The Airplane Mode Test—load the tool webpage, disconnect Wi-Fi and mobile data, drop your PDF, and click Compress; a true client-side tool finishes completely offline. (2) The DevTools Network Test—press F12, open the Network tab, filter by Fetch/XHR, and verify 0 outgoing POST requests containing your file bytes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a padlock HTTPS icon mean an online PDF compressor is private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HTTPS (TLS encryption) only encrypts your file while traveling from your browser to the website's server—preventing café Wi-Fi eavesdropping. Once your passport arrives at the cloud server, the server decrypts it to process it. Only client-side zero-upload architecture keeps the file off remote servers altogether."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "If I already uploaded my passport to a sketchy PDF site, what should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Following FBI Denver Field Office guidance: immediately run an updated antivirus/anti-malware scan on your device, change passwords on banking and email accounts from a clean device, enable credit freezes/fraud alerts if SSN or financial statements were uploaded, and report any suspicious malware activity via IC3.gov."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do PDFs leak hidden personal information even if I compress them locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Scanners, Microsoft Word, and macOS Preview embed hidden metadata—such as your full computer username, local file path, software version, and XMP edit history—inside PDF headers. Before submitting documents to portals or third parties, run Docqly's offline PDF Metadata Scrubber to inspect and erase hidden tags."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Docqly compress 40 MB PDFs without any backend server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Docqly runs modern JavaScript and WebAssembly PDF rendering directly inside your browser tab's local memory. Your file never touches Cloudflare or any backend server, works in Airplane Mode, and is discarded from RAM the moment you close or refresh the tab."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link dq-skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="dq-header">
+    <div class="dq-container dq-header-inner">
+      <a class="dq-brand" href="/" aria-label="Docqly Home">
+        <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Docqly</span>
+      </a>
+      <nav class="dq-nav" aria-label="Primary Navigation">
+        <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+        <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+        <a href="/uscis-pdf-prep-tool/">USCIS</a>
+        <a href="/flatten-pdf-offline/">Flatten</a>
+        <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+        <a href="/remove-pdf-metadata-offline/">Metadata</a>
+        <a href="/visa-passport-photo-maker/">Visa Photo</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+      </nav>
+      <button id="dq-menu-btn" class="dq-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="dq-mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav id="dq-mobile-nav" class="dq-mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/ircc-pdf-compressor-4mb/">IRCC 4MB</a>
+      <a href="/nvc-ceac-pdf-fixer-2mb/">NVC 2MB</a>
+      <a href="/uscis-pdf-prep-tool/">USCIS</a>
+      <a href="/flatten-pdf-offline/">Flatten</a>
+      <a href="/merge-pdf-under-4mb/">Merge 4MB</a>
+      <a href="/remove-pdf-metadata-offline/">Metadata</a>
+      <a href="/visa-passport-photo-maker/">Visa Photo</a>
+      <a href="/compress-image-exact-kb/">Exact-KB Image</a>
+      <a href="/guides/" aria-current="page">Guides</a>
+      <div class="dq-nav-divider"></div>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="dq-page-hero">
+      <div class="dq-container">
+        <nav class="dq-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides/">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span>Are Online PDF Compressors Safe for Passports?</span>
+        </nav>
+        <h1>Are Free Online PDF Compressors Safe for Passports? Cloud vs Client-Side Privacy</h1>
+        <p class="dq-guide-sub">FBI online converter malware warnings, honest Smallpdf &amp; iLovePDF server retention comparison, and how to prove zero uploads yourself in 15 seconds.</p>
+        <div class="dq-byline">
+          <img class="dq-byline-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar" width="28" height="28" decoding="async">
+          <span>Written &amp; tested by <a href="/about/#founder">Birendra Sunar</a>, Founder &amp; Web Developer &bull; Verified Dec 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dq-prose-wrap">
+      <div class="dq-container">
+        <article class="dq-prose">
+          <div class="dq-direct-answer">
+            <p><strong>Direct Answer:</strong> Traditional cloud PDF compressors require uploading your unencrypted passport, Social Security Number (SSN), bank statements, and tax transcripts to remote third-party servers (typically retained 1&ndash;2 hours)&mdash;and the <strong>FBI officially warned in 2025</strong> that malicious free converter sites steal PII and deliver malware.</p>
+            <p>For sensitive immigration documents, only <strong>100% browser client-side (zero-upload) tools</strong> that work offline in Airplane Mode guarantee your identity never leaves your device.</p>
+          </div>
+
+          <div class="dq-launch-card">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>Verifiable Zero-Upload Tools</span>
+              </div>
+              <p class="dq-launch-title">Compress Passports &amp; Scrub Hidden PDF Metadata Offline (0 Bytes Uploaded)</p>
+              <p>Test it yourself: load the page, switch on Airplane Mode, and compress or scrub your PDF right inside local browser memory.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+              <a class="dq-btn dq-btn-primary" href="/ircc-pdf-compressor-4mb/">IRCC 4 MB Compressor &rarr;</a>
+              <a class="dq-btn dq-btn-secondary" href="/remove-pdf-metadata-offline/">Metadata Scrubber &rarr;</a>
+            </div>
+          </div>
+
+          <nav class="dq-toc" aria-label="Table of Contents">
+            <div class="dq-toc-title">Jump to Section</div>
+            <ol>
+              <li><a href="#why-passports-high-value">Why Immigration PDFs Are High-Value Identity Theft Targets</a></li>
+              <li><a href="#fbi-warning">The Official FBI Warning on Free Online Document Converters</a></li>
+              <li><a href="#fair-comparison">Fair Comparison: Smallpdf vs. iLovePDF vs. Random Free Sites vs. Client-Side (Docqly)</a></li>
+              <li><a href="#verify-yourself">How to Audit Any PDF Website Yourself in 15 Seconds (Airplane Mode &amp; DevTools)</a></li>
+              <li><a href="#forum-edge-cases">Real Applicant Stories &amp; Forum Edge Cases (Reddit Privacy Lessons)</a></li>
+              <li><a href="#hidden-metadata-layer">The Second Privacy Layer: Scrubbing Hidden PDF Metadata Before Portal Upload</a></li>
+              <li><a href="#already-uploaded">What to Do If You Already Uploaded a Passport to an Untrusted Site</a></li>
+              <li><a href="#faqs">8 Technical FAQs</a></li>
+            </ol>
+          </nav>
+
+          <div class="dq-editorial-box">
+            <div class="dq-editorial-head">
+              <span>&#10003; Verified against FBI.gov &amp; published 2026 vendor privacy policies &mdash; Last Updated: December 2026</span>
+            </div>
+            <p>
+              Security advisories and vendor retention terms verified directly against <a href="https://www.fbi.gov/contact-us/field-offices/denver/news/fbi-denver-warns-of-online-file-converter-scam" target="_blank" rel="noopener noreferrer">FBI Denver Field Office Online File Converter Scam Alert</a>, <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-8-scan-collected-documents.html" target="_blank" rel="noopener noreferrer">U.S. Dept. of State Public-Computer Document Deletion Warning</a>, <a href="https://www.ilovepdf.com/help/privacy" target="_blank" rel="noopener noreferrer">iLovePDF Privacy Policy (revised Feb 2026)</a>, and <a href="https://smallpdf.com/blog/is-smallpdf-safe" target="_blank" rel="noopener noreferrer">Smallpdf Security &amp; Retention Notice (Jul 2026)</a>.
+            </p>
+          </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/cloud-vs-client-side-pdf-privacy-diagram.webp" alt="Side-by-side architecture diagram comparing traditional cloud server PDF compressors against 100% browser client-side zero-upload processing with Airplane Mode and DevTools verification steps" width="1200" height="675" loading="eager" decoding="async">
+            <figcaption>How traditional cloud PDF servers handle uploaded passports compared to 100% browser client-side RAM processing (zero network transmission, verifiable in Airplane Mode).</figcaption>
+          </figure>
+
+          <h2 id="why-passports-high-value">1. Why Immigration PDFs Are High-Value Identity Theft Targets</h2>
+          <p>Compressing a public restaurant menu or college syllabus on a cloud server carries almost zero risk. An immigration packet is the exact opposite: a single Canada IRCC, NVC CEAC, or USCIS upload bundle routinely combines your <strong>full passport bio page, date &amp; place of birth, home address, Social Security or SIN number, 6 months of bank account numbers, IRS/CRA tax returns, employer letters, and spouse/child birth certificates</strong>&mdash;every single credential required to open fraudulent credit lines, file fake tax returns, or pass KYC identity checks.</p>
+          <p>Even the <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-8-scan-collected-documents.html" target="_blank" rel="noopener noreferrer">U.S. Department of State</a> explicitly reminds applicants scanning documents on shared computers to permanently delete every copy immediately after submission. Uploading those exact same files to an unknown cloud server on the open internet defeats the entire point of protecting your identity.</p>
+
+          <h2 id="fbi-warning">2. The Official FBI Warning on Free Online Document Converters</h2>
+          <p>On March 7, 2025, the <a href="https://www.fbi.gov/contact-us/field-offices/denver/news/fbi-denver-warns-of-online-file-converter-scam" target="_blank" rel="noopener noreferrer">FBI Denver Field Office issued a public security alert</a> warning consumers and businesses about a rapidly spreading scam involving <strong>&ldquo;free online document converter tools.&rdquo;</strong> What makes this threat uniquely dangerous is that the bogus sites <em>actually work</em>: you upload your PDF or image, the site hands back a converted or compressed file so you suspect nothing, while silently:</p>
+          <ul>
+            <li><strong>Harvesting Raw PII From Your Upload:</strong> Automated parsers scrape Social Security Numbers, passport numbers, dates of birth, bank routing numbers, and email addresses straight from uploaded PDFs.</li>
+            <li><strong>Embedding Malware or Infostealers:</strong> Security researchers documented lookalike PDF converter domains delivering credential-stealing malware and ransomware payloads that hijack banking sessions and MFA tokens.</li>
+            <li><strong>Misleading &ldquo;HTTPS Padlock&rdquo; Confidence:</strong> Scammers easily obtain free SSL/HTTPS certificates. Seeing a padlock in your browser bar only means your passport is encrypted <em>on the wire to the scammer&rsquo;s server</em>&mdash;it provides zero guarantee about what the server does once it receives your file.</li>
+          </ul>
+
+          <h2 id="fair-comparison">3. Fair Comparison: Smallpdf vs. iLovePDF vs. Random Free Sites vs. Client-Side (Docqly)</h2>
+          <p>To be completely fair and accurate: established European brands like <strong>Smallpdf</strong> (Zurich) and <strong>iLovePDF</strong> (Barcelona) are legitimate ISO 27001-certified businesses&mdash;they are <em>not</em> FBI malware scams. However, their core web tools still rely on <strong>cloud server uploads</strong>, meaning you must transmit your unencrypted passport across the internet and trust their server security, sub-processors, and timed deletion windows:</p>
+
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Security Dimension</th>
+                  <th>Smallpdf (Cloud)</th>
+                  <th>iLovePDF (Cloud)</th>
+                  <th>Unverified Free Sites</th>
+                  <th>Docqly (100% Client-Side)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Where Your Passport Is Processed</strong></td>
+                  <td>Remote European cloud servers</td>
+                  <td>Remote EEA cloud servers</td>
+                  <td>Unknown third-party servers</td>
+                  <td><strong>Strictly your device&rsquo;s browser RAM</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Stated File Deletion Window</strong></td>
+                  <td>1 hour (free/signed-in); account storage kept until deleted</td>
+                  <td>Up to 2 hours (2&ndash;5 yrs if e-signed)</td>
+                  <td>Often undisclosed or zero guarantee</td>
+                  <td><strong>0 seconds (never uploaded!)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Third-Party AI / Sub-Processors</strong></td>
+                  <td>Cloud infrastructure &amp; AI features</td>
+                  <td>Cloud infra; OpenAI named for AI tools</td>
+                  <td>Unknown scraping / resale risk</td>
+                  <td><strong>None &mdash; 0 backend servers</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Works in Airplane Mode?</strong></td>
+                  <td>No (fails offline)</td>
+                  <td>No (fails offline)</td>
+                  <td>No (fails offline)</td>
+                  <td><strong>Yes &mdash; 100% offline capable</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>User Can Prove Zero Upload?</strong></td>
+                  <td>No (must trust policy)</td>
+                  <td>No (must trust policy)</td>
+                  <td>No</td>
+                  <td><strong>Yes (DevTools shows 0 POST bytes)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="verify-yourself">4. How to Audit Any PDF Website Yourself in 15 Seconds (Airplane Mode &amp; DevTools)</h2>
+          <p>Never trust a &ldquo;100% Private&rdquo; badge on any website&mdash;including ours&mdash;without testing it yourself. Any user can verify whether a PDF compressor is truly client-side in 15 seconds using two foolproof checks:</p>
+          <ol>
+            <li><strong>Test 1 &mdash; The Airplane Mode Test (Works on Phone &amp; Laptop):</strong>
+              Open <a href="/ircc-pdf-compressor-4mb/">Docqly&rsquo;s IRCC 4 MB Compressor</a> or <a href="/uscis-pdf-prep-tool/">USCIS Prep Tool</a> in your browser. Once the page loads, turn <strong>Airplane Mode ON</strong> (disconnect Wi-Fi and cellular data completely). Now select your passport PDF and click <strong>Compress PDF Now</strong>. Because Docqly processes pages strictly inside your browser&rsquo;s local memory, the compression completes and downloads normally with zero internet connection. Any cloud uploader will immediately hang or throw a network error.</li>
+            <li><strong>Test 2 &mdash; The Chrome / Edge / Firefox DevTools Network Audit:</strong>
+              Press <code>F12</code> (or <code>Cmd + Option + I</code> on Mac) &rarr; click the <strong>Network</strong> tab &rarr; click the <strong>Fetch/XHR</strong> filter &rarr; click the Clear icon (<code>&#8856;</code>). Now drop a PDF into the tool and click Compress. Watch the request list: on a true client-side tool, you will see <strong>zero outgoing <code>POST</code> requests</strong> and <strong>0 bytes</strong> of your document transmitted anywhere on the internet.</li>
+          </ol>
+
+          <h2 id="forum-edge-cases">5. Real Applicant Stories &amp; Forum Edge Cases (Reddit Privacy Lessons)</h2>
+          <p>Immigration and tech communities across <code>r/ImmigrationCanada</code>, <code>r/USCIS</code>, and <code>r/pdf</code> highlight how deadline panic pushes careful people into avoidable privacy mistakes:</p>
+          <ul>
+            <li><strong>Edge Case 1 &mdash; Midnight IELTS Expiry Panic (<code>r/ImmigrationCanada</code>):</strong> One PR applicant rushing to beat a 23:59 deadline under IRCC&rsquo;s 4 MB cap admitted: <em>&ldquo;Out of desperation, I used a few online compressors Google suggested. I&rsquo;m still shaming myself for uploading our passports to those no-name sites. That moment of trusting our entire identity to a random company really highlights the stress.&rdquo;</em> Bookmarking a verified offline browser tool before submission night removes that panic completely.</li>
+            <li><strong>Edge Case 2 &mdash; Corporate Confidentiality Breaches on Free Cloud Tools (<code>r/pdf</code>):</strong> Users uploading confidential employment letters, legal contracts, or HR records to free cloud compressors were reminded by security engineers that even a 2-hour retention policy violates most corporate NDAs and privacy frameworks because the file leaves controlled hardware.</li>
+            <li><strong>Edge Case 3 &mdash; Fake &ldquo;Sponsored&rdquo; Google Ad Clones (<code>r/cybersecurity</code>):</strong> Following the FBI alert, cybersecurity analysts noted attackers running search ads mimicking popular PDF tool names to intercept users searching &ldquo;compress PDF under 4MB free.&rdquo; Running the 15-second Airplane Mode test on any new tool immediately exposes fake cloud uploaders before you ever select a real passport.</li>
+          </ul>
+
+          <h2 id="hidden-metadata-layer">6. The Second Privacy Layer: Scrubbing Hidden PDF Metadata Before Portal Upload</h2>
+          <p>Keeping your PDF off third-party servers solves <em>transit and server privacy</em>, but there is a second privacy leak hidden inside the PDF file itself: <strong>embedded Info Dictionary and XMP XML metadata</strong>. Every time you export a document from Word, Adobe Acrobat, macOS Preview, or a home scanner, the file silently records your Windows/Mac login username, local folder paths, software versions, and exact modification timestamps.</p>
+          <p>Before emailing a supporting PDF to a lawyer, employer, landlord, or portal, drop it into our 100% offline <a href="/remove-pdf-metadata-offline/">PDF Metadata &amp; Hidden Data Scrubber</a> to inspect every hidden tag in a clean table and erase all Info + XMP fields losslessly without touching page clarity or uploading a single byte.</p>
+
+          <h2 id="already-uploaded">7. What to Do If You Already Uploaded a Passport to an Untrusted Site</h2>
+          <p>If you panicked before a deadline and uploaded a passport or tax return to a random free site, do not panic&mdash;take four calm protective steps based on <a href="https://www.fbi.gov/contact-us/field-offices/denver/news/fbi-denver-warns-of-online-file-converter-scam" target="_blank" rel="noopener noreferrer">FBI Denver Field Office guidance</a>:</p>
+          <ol>
+            <li><strong>Scan Your Device Immediately:</strong> Run a full system scan with updated Windows Defender, macOS XProtect/Malwarebytes, or trusted antivirus software to ensure the downloaded file did not drop malware.</li>
+            <li><strong>Place a Free Credit Freeze (If SSN / Bank Info Was Uploaded):</strong> In the U.S., freeze your credit files for free at Equifax, Experian, and TransUnion; in Canada, place a fraud alert with Equifax Canada and TransUnion Canada.</li>
+            <li><strong>Rotate Banking &amp; Email Passwords:</strong> If you noticed any suspicious popup or browser prompt on that converter site, change banking and primary email passwords from a separate trusted device and enable app-based 2FA.</li>
+            <li><strong>Report Malicious Converter Scams:</strong> If a site delivered suspicious executables or compromised accounts, file a brief report at <code>IC3.gov</code> (FBI Internet Crime Complaint Center).</li>
+          </ol>
+
+          <h2 id="faqs">8. 8 Technical FAQs</h2>
+          <div class="dq-faq-list">
+            <details class="dq-faq-item">
+              <summary>Is it safe to upload my passport or tax return to a free online PDF compressor?</summary>
+              <div class="dq-faq-body"><p>Uploading passports, SSNs, or tax returns to remote cloud servers creates avoidable breach and PII exposure&mdash;especially given the FBI&rsquo;s 2025 warning about fake free converters. Always prefer a 100% browser client-side tool that works in Airplane Mode.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>What did the FBI warn about free online document converters?</summary>
+              <div class="dq-faq-body"><p>In March 2025, the FBI Denver Field Office warned that scam free online converter sites silently scrape sensitive PII (SSNs, banking data, passwords) from uploaded files and plant malware or ransomware inside downloaded outputs.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How long do cloud tools like Smallpdf and iLovePDF keep uploaded PDFs?</summary>
+              <div class="dq-faq-body"><p>Per their 2026 privacy notices, Smallpdf deletes processed files after 1 hour (account storage stays until deleted) and iLovePDF deletes processed files within 2 hours (e-signed files retained 2&ndash;5 years). Both still require uploading your raw document to remote servers.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How can I verify for myself that a PDF tool truly never uploads my passport?</summary>
+              <div class="dq-faq-body"><p>Turn on <strong>Airplane Mode</strong> after loading the page and run a compression, or open Chrome/Edge DevTools (<code>F12 &rarr; Network &rarr; Fetch/XHR</code>) and verify 0 outgoing <code>POST</code> requests containing your file.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Does a padlock HTTPS icon mean an online PDF compressor is private?</summary>
+              <div class="dq-faq-body"><p>No. HTTPS only encrypts traffic between your browser and the website&rsquo;s server. Once your file reaches a cloud server, that server decrypts and reads your full passport.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>If I already uploaded my passport to a sketchy PDF site, what should I do?</summary>
+              <div class="dq-faq-body"><p>Run an updated antivirus scan, freeze your credit if SSN or bank details were included, update banking passwords from a clean device, and report malicious sites to <code>IC3.gov</code>.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>Do PDFs leak hidden personal information even if I compress them locally?</summary>
+              <div class="dq-faq-body"><p>Yes. PDFs often contain hidden Author usernames, OS tags, and XMP edit histories. Run our offline <a href="/remove-pdf-metadata-offline/">PDF Metadata Scrubber</a> to inspect and wipe all hidden metadata before sharing.</p></div>
+            </details>
+            <details class="dq-faq-item">
+              <summary>How does Docqly compress 40 MB PDFs without any backend server?</summary>
+              <div class="dq-faq-body"><p>Docqly runs PDF rendering and image optimization strictly inside your browser tab&rsquo;s local RAM. Zero bytes ever leave your device, and all memory clears automatically when you close the tab.</p></div>
+            </details>
+          </div>
+
+          <div class="dq-launch-card dq-launch-card-bottom">
+            <div class="dq-launch-copy">
+              <div class="dq-launch-kicker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span>100% On-Device Privacy</span>
+              </div>
+              <p class="dq-launch-title">Prepare Your Passports &amp; Immigration PDFs With Zero Server Uploads</p>
+              <p>Try it in Airplane Mode right now &bull; IRCC 4 MB, USCIS 6 MB / 12 MB &amp; Lossless Metadata Scrubber.</p>
+            </div>
+            <a class="dq-btn dq-btn-primary dq-btn-lg" href="/remove-pdf-metadata-offline/">Launch Metadata Scrubber &rarr;</a>
+          </div>
+
+          <aside class="dq-author-box" aria-label="About the Author">
+            <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+            <div class="dq-author-content">
+              <div class="dq-author-title">About the Author: Birendra Sunar</div>
+              <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+              <p>
+                Hi, I&rsquo;m Birendra &mdash; I built Docqly so immigration applicants never have to upload their passports, bank statements, or tax returns to remote cloud servers. Every tool runs 100% locally inside your browser. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a>
+              </p>
+            </div>
+          </aside>
+
+          <h2>Related Portal Tools &amp; Guides</h2>
+          <div class="dq-related-grid">
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool T1: IRCC 4 MB / 2 MB PDF Compressor &rarr;</strong>
+              <span>Compress 40 MB passport scans under 3.85 MB offline&mdash;verifiable in Airplane Mode.</span>
+            </a>
+            <a class="dq-related-card" href="/uscis-pdf-prep-tool/">
+              <strong>Tool T3: USCIS 6 MB / 12 MB PDF Prep &rarr;</strong>
+              <span>Check encryption locks, fix blocked filenames, and shrink OPT packets locally.</span>
+            </a>
+            <a class="dq-related-card" href="/remove-pdf-metadata-offline/">
+              <strong>Tool T8: PDF Metadata &amp; Hidden Data Scrubber &rarr;</strong>
+              <span>Inspect and erase hidden Author, device tags, dates, and XMP XML streams offline.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/flatten-pdf-vs-print-to-pdf/">
+              <strong>Guide G8: Flatten PDF vs Print to PDF &rarr;</strong>
+              <span>Learn how virtual printers leak OS metadata and why offline flattening is safer.</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dq-footer">
+    <div class="dq-container">
+      <div class="dq-footer-top">
+        <div>
+          <a class="dq-brand" href="/">
+            <img class="dq-brand-mark" src="/assets/favicon.svg" alt="" width="28" height="28">
+            <span>Docqly</span>
+          </a>
+          <p class="dq-footer-desc">Private, on-device PDF &amp; digital photo tools for immigration portals. Files never leave your device.</p>
+        </div>
+        <div class="dq-footer-cols">
+          <div>
+            <p class="dq-footer-heading">Portal Tools</p>
+            <ul class="dq-footer-links">
+              <li><a href="/ircc-pdf-compressor-4mb/">IRCC 4MB Compressor</a></li>
+              <li><a href="/nvc-ceac-pdf-fixer-2mb/">NVC CEAC 2MB Fixer</a></li>
+              <li><a href="/uscis-pdf-prep-tool/">USCIS PDF Prep</a></li>
+              <li><a href="/flatten-pdf-offline/">Offline PDF Flattener</a></li>
+              <li><a href="/merge-pdf-under-4mb/">Merge PDF Under 4MB</a></li>
+              <li><a href="/remove-pdf-metadata-offline/">Remove PDF Metadata</a></li>
+              <li><a href="/visa-passport-photo-maker/">Visa &amp; Passport Photo</a></li>
+              <li><a href="/compress-image-exact-kb/">Compress Image Exact KB</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="dq-footer-heading">Guides &amp; Legal</p>
+            <ul class="dq-footer-links">
+              <li><a href="/guides/">All Portal Guides</a></li>
+              <li><a href="/about/">About Docqly</a></li>
+              <li><a href="/contact/">Contact Support</a></li>
+              <li><a href="/privacy-policy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms of Use</a></li>
+              <li><a href="/disclaimer/">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="dq-footer-bottom">
+        <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
+        <p>&copy; 2026 Docqly.com. All PDFs and photos are processed strictly inside your browser&rsquo;s local memory.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js?v=6.7" defer></script>
+</body>
+</html>
