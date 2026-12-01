@@ -417,6 +417,55 @@
           </div>
 
           <div class="dq-info-card">
+            <h2>Why CEAC Says &ldquo;Invalid Image Detected&rdquo; When Your PDF Looks Perfect</h2>
+            <p>The National Visa Center&rsquo;s CEAC portal validates every upload before it accepts it. A file can open perfectly on your computer and still fail, because CEAC does not read the file the way Adobe Reader does: it rejects encrypted PDFs, files with active form layers, images with unusual colour profiles, and scans whose embedded fonts or transparency data confuse its renderer. The error is about the file&rsquo;s internal structure, not how the page looks on screen.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> Rebuild the document as a clean, flattened PDF under <strong>2 MB</strong> per file, with no password, no active form fields, and a simple ASCII filename. Keep typed answers and wet-ink signatures visible, but remove the interactive layer CEAC&rsquo;s checker cannot parse.</p>
+            </div>
+
+            <h3>Step-by-Step: Upload a Civil Document That CEAC Accepts</h3>
+            <ol>
+              <li><strong>Open the original file</strong> &mdash; not a screenshot and not a photo of a printout. Photos of paper documents are the single most common cause of both the size and the image errors.</li>
+              <li><strong>Confirm it is not password-protected.</strong> If it asks for a password to open, print it to a new PDF first so the encryption is removed.</li>
+              <li><strong>Flatten interactive forms</strong> such as I-864 or I-864EZ so the visible answers are burned into each page, then compress to the 2 MB CEAC target.</li>
+              <li><strong>Check the page count.</strong> Multi-page tax transcripts and I-864 packages often run 10&ndash;40 pages; two megabytes is not much room, so verify every page is still legible at 2&times; zoom.</li>
+              <li><strong>Rename the file</strong> to something simple such as <code>i864.pdf</code> or <code>tax_transcript_2025.pdf</code>, then upload and confirm CEAC shows a green check rather than a red error.</li>
+            </ol>
+
+            <h3>Which NVC Documents Usually Fail</h3>
+            <p>Form I-864 and its variants top the list because of their form layers. IRS tax return transcripts downloaded from the IRS website are already clean and usually upload without complaint, but a scanned copy of the same transcript is large and grainy. Birth certificates, marriage certificates, police certificates, and court records arrive as scans from a phone camera, which produces both oversized files and colour noise that CEAC&rsquo;s checker dislikes. Passport biographic pages are usually fine once the encryption from a photo-app export is removed.</p>
+
+            <h3>Common Mistakes That Cause a Second Rejection</h3>
+            <ul>
+              <li><strong>Compressing a file that is already under 2 MB.</strong> Re-encoding can add artefacts; submit the original if it already passes.</li>
+              <li><strong>Flattening the wrong layer.</strong> If typed answers disappear after flattening, the form was rebuilt badly &mdash; redo it from the original saved form.</li>
+              <li><strong>Cropping away page edges</strong> to save space, which can remove a seal or a page number NVC needs.</li>
+              <li><strong>Uploading the same document twice</strong> in different slots. Duplicates delay review.</li>
+              <li><strong>Sending a photo instead of a scan.</strong> Glare, shadows, and desk backgrounds are frequent rejection reasons.</li>
+              <li><strong>Filenames with spaces, apostrophes, or non-English characters.</strong> Use plain lowercase letters and underscores.</li>
+            </ul>
+
+            <h3>Does a Flattened PDF Still Count as a Signed Document?</h3>
+            <p>Yes. Flattening changes how the page is stored, not what it contains. A wet-ink signature that was scanned or photographed remains visible on the flattened page, and a typed answer stays where it was typed. NVC asks for legible documents that reflect what you actually filed; it does not require an editable form. The exception is a form that must remain machine-readable &mdash; only flatten forms whose instructions say a scanned or printed copy is acceptable.</p>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Verified against official NVC and travel.state.gov guidance &mdash; Last Updated: December 2026</span>
+              </div>
+              <p>Cross-checked against the NVC CEAC document upload instructions, the 2 MB per-file limit, the accepted file types, and the published guidance on scanned civil documents and Form I-864 packages.</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar &mdash; Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals, and test every workflow on real immigration documents before publishing. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="dq-info-card">
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item">
@@ -446,6 +495,14 @@
             <a class="dq-related-card" href="/flatten-pdf-offline/">
               <strong>Tool: Offline Fillable PDF Flattener &rarr;</strong>
               <span>Lock editable form answers at 150 or 200 DPI without shrinking.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/why-government-portals-reject-fillable-pdfs/">
+              <strong>Guide: Why Portals Reject Fillable PDFs &rarr;</strong>
+              <span>Understand form layers, XFA barcodes, and when flattening fixes an upload.</span>
+            </a>
+            <a class="dq-related-card" href="/merge-pdf-under-4mb/">
+              <strong>Tool: Merge PDFs &amp; Scans Under 4 MB &rarr;</strong>
+              <span>Combine a multi-page I-864 package into one clean PDF before shrinking it.</span>
             </a>
           </div>
         </div>

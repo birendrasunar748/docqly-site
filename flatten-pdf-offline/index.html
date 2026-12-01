@@ -433,6 +433,95 @@
             </div>
           </div>
 
+          <div class="dq-info-card">
+            <h2>What Flattening a PDF Actually Does (and When Not To)</h2>
+            <p><strong>Flattening</strong> converts a PDF with interactive layers (AcroForm fields, XFA widgets, annotations, digital signatures, JavaScript) into a single static page image that looks identical but cannot be edited. It is the single most reliable fix for the NVC CEAC "Invalid Image Detected" error and for IRCC/USCIS rejections caused by active form fields — but it is <strong>not always the right move</strong>.</p>
+            <div class="dq-direct-answer" style="margin: 1rem 0;">
+              <p><strong>Direct Answer:</strong> Flatten a PDF when a portal rejects it for "Invalid Image," active form fields, or encryption — but <strong>never flatten official IRCC IMM forms (IMM 5257, IMM 1295, IMM 0008)</strong> that carry a Validate button and 2D barcodes; those must be uploaded as the original saved file.</p>
+            </div>
+
+            <h3>When You Should Flatten</h3>
+            <ul>
+              <li><strong>NVC CEAC "Invalid Image Detected"</strong> on Form I-864, I-864A, or civil documents.</li>
+              <li><strong>IRS Tax Return Transcripts</strong> with owner-password encryption flags.</li>
+              <li><strong>Bank statements or scans</strong> with CMYK profiles, JBIG2/JPEG2000 streams, or scanner metadata.</li>
+              <li><strong>Fillable PDFs</strong> that a portal refuses to accept as interactive (USCIS, IRCC, many embassy portals).</li>
+              <li><strong>Mac Preview / annotated signatures</strong> that break cross-reference tables.</li>
+            </ul>
+
+            <h3>When You Should NOT Flatten</h3>
+            <ul>
+              <li><strong>Official IRCC IMM forms with a Validate button</strong> (IMM 5257, IMM 1295, IMM 0008, IMM 5645) — flattening destroys the 2D barcode that IRCC reads; upload the original saved file.</li>
+              <li><strong>Documents you still need to edit later</strong> — flattening is one-way; keep the original.</li>
+              <li><strong>Already-static scans</strong> — flattening only adds file size; compress instead.</li>
+            </ul>
+
+            <h3>How Docqly Flattens (Zero Upload)</h3>
+            <ol>
+              <li><strong>Drop your PDF</strong> — nothing is uploaded; everything runs in your browser, even offline.</li>
+              <li><strong>Choose output DPI</strong> (150 DPI for text documents, 200 DPI for fine print and stamps) and color mode (Color / Grayscale).</li>
+              <li><strong>Docqly renders each page</strong> to a clean sRGB canvas, strips AcroForm/XFA, CMYK, JBIG2, and encryption, and writes a brand-new PDF container.</li>
+              <li><strong>Inspect at 2× Zoom</strong> to confirm signatures, stamps, and barcodes stay crisp.</li>
+              <li><strong>Download the flattened PDF</strong> and re-open to verify it opens in any reader without errors.</li>
+            </ol>
+
+            <h3>Flatten vs. Print to PDF vs. Adobe Acrobat</h3>
+            <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
+              <table class="dq-table dq-table-responsive">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Strips Forms/Encryption?</th>
+                    <th>Size Control</th>
+                    <th>Privacy / Cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Method"><strong>Docqly Offline Flattener</strong></td>
+                    <td data-label="Strips">Yes (sRGB canvas rebuild)</td>
+                    <td data-label="Size">DPI + color presets</td>
+                    <td data-label="Privacy / Cost">Free · 0 bytes uploaded</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Method"><strong>Windows Print to PDF</strong></td>
+                    <td data-label="Strips">Yes (unlocks + flattens)</td>
+                    <td data-label="Size">No (often 4–9 MB)</td>
+                    <td data-label="Privacy / Cost">Free · built-in</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Method"><strong>macOS Preview Export</strong></td>
+                    <td data-label="Strips">Partial (Quartz blur)</td>
+                    <td data-label="Size">Unpredictable</td>
+                    <td data-label="Privacy / Cost">Free · built-in</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Method"><strong>Adobe Acrobat Pro</strong></td>
+                    <td data-label="Strips">Yes (Preflight)</td>
+                    <td data-label="Size">Manual trial-and-error</td>
+                    <td data-label="Privacy / Cost">Paid subscription</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Verified against official portal documentation &mdash; Last Updated: November 2026</span>
+              </div>
+              <p>Verified against U.S. Department of State NVC scanning &amp; upload rules (ceac.state.gov), IRCC Secure Account / PR Portal requirements, and USCIS myUSCIS upload specifications for interactive PDFs, AcroForm fields, and encryption.</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>Hi, I&rsquo;m Birendra — I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals. I test every guide on real files and verify all limits against official portal documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
           <div class="dq-related-grid">
             <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
               <strong>Tool: NVC CEAC 2 MB Image Fixer &rarr;</strong>

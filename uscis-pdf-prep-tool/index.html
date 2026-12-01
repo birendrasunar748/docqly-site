@@ -416,6 +416,56 @@
           </div>
 
           <div class="dq-info-card">
+            <h2>Why myUSCIS Rejects an Upload Before It Even Starts</h2>
+            <p>USCIS online filing does not fail silently: when an evidence file is too large or in the wrong format, the upload button simply refuses to progress. In practice the cause is one of five things &mdash; a scan over the per-file limit, a HEIC photo straight from an iPhone, a password-protected PDF, a filename with punctuation, or a document uploaded to a slot that only accepts one specific evidence type.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> Keep each evidence file at or under <strong>6 MB</strong> (some evidence bundles allow up to 12 MB &mdash; check the form&rsquo;s own instructions), save it as PDF, JPG, JPEG, PNG, TIF, or TIFF, remove any password, and use a short filename made only of letters, numbers, and underscores.</p>
+            </div>
+
+            <h3>Step-by-Step: Prepare a Clean USCIS Evidence File</h3>
+            <ol>
+              <li><strong>Start from the original.</strong> A scan or a direct download from the issuing office is far more reliable than a photo of a printout.</li>
+              <li><strong>Convert to PDF.</strong> Multi-page evidence should be one PDF per document, not a folder of images.</li>
+              <li><strong>Compress to the right target</strong> &mdash; 5.8 MB for a 6 MB slot, 11.6 MB for a 12 MB slot. Leave headroom; USCIS measures megabytes as 1,048,576 bytes.</li>
+              <li><strong>Keep colour</strong> for identity documents, seals, and photographs, and use Black &amp; White only for plain text such as tax transcripts or letters.</li>
+              <li><strong>Rename the file</strong> to something descriptive and ASCII-only, for example <code>i485_birth_certificate.pdf</code>.</li>
+              <li><strong>Open the exported file once</strong> and confirm every page is present and legible at 100% zoom before uploading.</li>
+            </ol>
+
+            <h3>Evidence That Commonly Breaks the Limit</h3>
+            <p>Tax return transcripts, full bank statements, and multi-year employment letters are the usual offenders because each can run dozens of pages. Photographs and identity documents are small but often arrive as HEIC from a phone, which the upload widget rejects outright. Medical examination results and court dispositions tend to be scanned in colour at 600 DPI, producing files several times larger than the limit. Compressing the scan, not cropping it, is almost always enough.</p>
+
+            <h3>Common Mistakes That Cause a Failed Submission</h3>
+            <ul>
+              <li><strong>Uploading HEIC or HEIF.</strong> Convert to JPG first; the USCIS upload widget does not accept Apple&rsquo;s default photo format.</li>
+              <li><strong>Assuming every slot allows 12 MB.</strong> Many forms cap evidence at 6 MB per file regardless of what another form allows.</li>
+              <li><strong>Password-protected PDFs.</strong> Remove the encryption by printing to a new PDF before uploading.</li>
+              <li><strong>Filenames with spaces, brackets, or apostrophes.</strong> These fail silently on some browsers.</li>
+              <li><strong>One oversized PDF for unrelated evidence.</strong> Split it so each document sits in its own slot.</li>
+              <li><strong>Uploading a photo of a signature page</strong> with the desk visible in the background.</li>
+            </ul>
+
+            <h3>Will Compressing Evidence Affect My Case?</h3>
+            <p>No, as long as the content stays readable. USCIS reviewers need to read names, dates, amounts, and seals; they do not need a 600 DPI master file. What does affect a case is removing information &mdash; cropping out a page, blacking out a line without a proper redaction, or combining two documents so one appears to be part of the other. Compress the file size, keep the page intact, and when in doubt upload the colour original.</p>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Verified against official USCIS filing guidance &mdash; Last Updated: December 2026</span>
+              </div>
+              <p>Cross-checked against myUSCIS online filing instructions, the accepted evidence file types, the per-file size limits, and USCIS guidance on scanned documents and legible copies.</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar &mdash; Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals, and test every workflow on real immigration documents before publishing. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="dq-info-card">
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item">
@@ -441,6 +491,14 @@
             <a class="dq-related-card" href="/nvc-ceac-pdf-fixer-2mb/">
               <strong>Tool: NVC CEAC 2 MB Image Fixer &rarr;</strong>
               <span>Preparing consular Form I-864 or civil docs under 2 MB?</span>
+            </a>
+            <a class="dq-related-card" href="/guides/uscis-unsupported-characters-in-file-name-fix/">
+              <strong>Guide: Fix &ldquo;Unsupported Characters in File Name&rdquo; &rarr;</strong>
+              <span>Rename evidence files so the USCIS upload widget accepts them first time.</span>
+            </a>
+            <a class="dq-related-card" href="/merge-pdf-under-4mb/">
+              <strong>Tool: Merge PDFs &amp; Scans Under 4 MB &rarr;</strong>
+              <span>Combine multi-page evidence into one clean file before uploading.</span>
             </a>
           </div>
         </div>

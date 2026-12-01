@@ -420,6 +420,56 @@
           </div>
 
           <div class="dq-info-card">
+            <h2>Why IRCC Rejects a PDF That Looks Under 4 MB</h2>
+            <p>Almost every &ldquo;file too large&rdquo; or &ldquo;invalid file&rdquo; rejection on the IRCC Secure Account comes from one of four causes: a scan that is far bigger than the upload slot, a password-protected PDF, an official IMM form whose barcode was flattened, or a filename the portal refuses to read. The text inside the document is rarely the problem &mdash; the container is.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> Compress the scan to <strong>3.85 MB</strong> for a 4 MB slot, <strong>1.90 MB</strong> for the IRCC Web Form, or <strong>4.80 MB</strong> for the IRCC Portal. Keep the file as an unlocked PDF, and never flatten an official IMM form that contains a Validate button.</p>
+            </div>
+
+            <h3>Step-by-Step: Shrink a 20&ndash;40 MB Scan Under 4 MB</h3>
+            <ol>
+              <li><strong>Choose the preset for your portal</strong> &mdash; Safe under 4 MB for GCKey and the PR Portal, Safe under 2 MB for the Web Form, Safe under 5 MB for the IRCC Portal.</li>
+              <li><strong>Drop the PDF into the tool.</strong> Nothing is uploaded; the whole job runs in your browser and keeps working in Airplane Mode.</li>
+              <li><strong>Turn on Black &amp; White Mode</strong> for text-only documents such as bank statements, employment letters, and IELTS or CELPIP results. Colour removal typically saves 25&ndash;40%.</li>
+              <li><strong>Keep colour</strong> for passport bio pages, stamps, and photographs, because case officers need to see seals and ink colours.</li>
+              <li><strong>Use 2&times; Preview</strong> to confirm dates, amounts, and stamps are still sharp before you upload.</li>
+              <li><strong>Download and re-check the size</strong> in File Explorer or Finder. The tool never returns a file larger than your original.</li>
+            </ol>
+
+            <h3>Which IRCC Documents Usually Blow Past 4 MB</h3>
+            <p>Full-colour passport scans are the most common offender: a 300 DPI scan of a 36-page passport with stamps can reach 30&ndash;60 MB. Bank statements printed to PDF from online banking are usually small, but photographed statements are enormous. Police certificates, ECA reports, and signed employment letters sit in the middle. If a document has more than five pages, assume it needs compressing before the portal will accept it.</p>
+
+            <h3>Common Mistakes That Trigger an IRCC Upload Error</h3>
+            <ul>
+              <li><strong>Targeting exactly 4.00 MB.</strong> Portals count 1 MB as 1,048,576 bytes, so a file Windows shows as &ldquo;4.0 MB&rdquo; can still be over the limit. Stay at 3.85 MB.</li>
+              <li><strong>Compressing IMM 5257, IMM 1295, IMM 5645 or IMM 5707.</strong> These are interactive XFA forms; compressing or flattening destroys the 2D barcode. Upload the original saved form instead.</li>
+              <li><strong>Uploading a password-locked PDF.</strong> IRCC cannot open encrypted files. Chrome&rsquo;s Print &rarr; Save as PDF creates an unlocked copy.</li>
+              <li><strong>Blank pages in optional slots.</strong> Write &ldquo;Not applicable&rdquo; in the optional-document box instead of uploading an empty page.</li>
+              <li><strong>Non-ASCII filenames.</strong> Use <code>passport.pdf</code>, not a filename with accents or Devanagari characters.</li>
+              <li><strong>Merging everything into one giant PDF</strong> when the portal asks for separate per-document uploads.</li>
+            </ul>
+
+            <h3>Does Compressing a File Look Like I Edited It?</h3>
+            <p>No. Re-encoding a scan to a smaller file size does not change what the document says, and IRCC&rsquo;s fraud rules target altered content &mdash; cropped pages, white-out boxes, replaced numbers, or digitally rebuilt statements. Compression only reduces image resolution and colour data. That said, do not crop a passport page to remove stamps, and never composite two pages into one to squeeze under a limit; the case officer can tell, and it counts as misrepresentation. If a document genuinely needs more than 4 MB to stay readable, keep the colour original and let the tool optimise the scan rather than the content.</p>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Verified against official IRCC documentation &mdash; Last Updated: December 2026</span>
+              </div>
+              <p>Cross-checked against the IRCC instruction guides for the Permanent Residence Portal, the IRCC Secure Account (GCKey), the IRCC Portal, and the IRCC Web Form, including the published per-file limits of 4 MB, 5 MB, and 2 MB, and the guidance on interactive IMM forms.</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar &mdash; Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals, and test every workflow on real immigration documents before publishing. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="dq-info-card">
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item">
@@ -449,6 +499,14 @@
             <a class="dq-related-card" href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">
               <strong>Guide: IRCC 2 MB vs 4 MB vs 5 MB Rules &rarr;</strong>
               <span>See exact limits for every Canada IRCC portal and Web Form.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/combine-passport-stamps-bank-statements-under-4mb/">
+              <strong>Guide: Combine Passport Stamps &amp; Bank Statements Under 4 MB &rarr;</strong>
+              <span>How to merge and shrink multi-page supporting documents without losing stamps.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/why-government-portals-reject-fillable-pdfs/">
+              <strong>Guide: Why Portals Reject Fillable PDFs &rarr;</strong>
+              <span>The XFA barcode problem, and when flattening helps or breaks a form.</span>
             </a>
           </div>
         </div>

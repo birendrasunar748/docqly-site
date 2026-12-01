@@ -347,6 +347,49 @@
             </div>
           </div>
 
+          <div class="dq-info-card">
+            <h2>Why Exact-KB Image Compression Matters for Government Portals</h2>
+            <p>Government portals (USCIS, DS-160, IRCC, embassy, university, and exam forms) enforce <strong>hard file-size caps</strong> — not "around" a size. A 51 KB signature scan uploaded to a 50 KB field is rejected outright, and a 241 KB photo fails a 240 KB DS-160 upload. Generic "compress to 80% quality" tools cannot guarantee a specific byte count, which is why Docqly runs a local binary search over JPEG/WebP quality first at full resolution, and only scales dimensions down gradually if needed.</p>
+            <div class="dq-direct-answer" style="margin: 1rem 0;">
+              <p><strong>Direct Answer:</strong> To hit an exact KB target (20, 50, 100, 200, 240, or custom), Docqly calibrates the output to ~4% below your cap (e.g. 19.2 KB for a 20 KB target) using binary-search quality, preserving faces, signatures, and ID text as sharp as physically possible.</p>
+            </div>
+
+            <h3>Step-by-Step: Compress an Image to an Exact KB</h3>
+            <ol>
+              <li><strong>Pick the target preset</strong> (20 / 50 / 100 / 200 / 240 KB) or enter a custom KB value (5–5000 KB).</li>
+              <li><strong>Drop your image</strong> (JPG, PNG, or WebP). Nothing is uploaded — everything runs in your browser, even offline.</li>
+              <li><strong>Let Docqly calibrate</strong> — it tries quality levels at full resolution first, then scales dimensions only if needed to reach the cap.</li>
+              <li><strong>Compare Before &amp; After</strong> in the live preview to confirm text and faces stay sharp.</li>
+              <li><strong>Download the calibrated JPEG</strong> (or WebP in Advanced Settings) and verify the file size on disk.</li>
+            </ol>
+
+            <h3>Common Mistakes That Break Exact-KB Uploads</h3>
+            <ul>
+              <li><strong>Using "compress to 70%" tools</strong> — they cannot guarantee a byte count; portals reject anything over the cap.</li>
+              <li><strong>Forgetting the 4% safety margin</strong> — portals measure in bytes; Docqly calibrates ~4% below to avoid rounding rejections.</li>
+              <li><strong>Uploading PNG/WebP to portals that only accept JPEG</strong> — use the JPEG output (default) for USCIS, DS-160, and IRCC.</li>
+              <li><strong>Special characters in the filename</strong> — enable "Clean Filename" so ASCII-only names pass portal validators.</li>
+              <li><strong>Compressing a 4K photo to 20 KB</strong> — extreme ratios blur text; use a higher target or crop first.</li>
+              <li><strong>Re-compressing an already-compressed JPEG</strong> — quality degrades; always start from the original.</li>
+            </ul>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Verified against official portal documentation &mdash; Last Updated: November 2026</span>
+              </div>
+              <p>Verified against official upload rules for US Visa DS-160/DS-1648 (≤ 240 KB, 600×600–1200×1200 px), USCIS myUSCIS (≤ 6 MB per file), Canada IRCC (≤ 4 MB), and common government exam portals (20 KB / 50 KB / 100 KB signature and ID caps).</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar — Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>Hi, I&rsquo;m Birendra — I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals. I test every guide on real files and verify all limits against official portal documentation. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
           <div class="dq-related-grid">
             <a class="dq-related-card" href="/visa-passport-photo-maker/">
               <strong>Tool: US Visa (DS-160) &amp; Canada Passport Photo Resizer &rarr;</strong>

@@ -351,6 +351,59 @@
           </div>
 
           <div class="dq-info-card">
+            <h2>What PDF Metadata Actually Reveals About You</h2>
+            <p>Every PDF written by Word, Chrome, a scanner, or a phone app stores a hidden record of how it was made: the author name from your computer account, the software and version used, the original file path, creation and modification timestamps, and often XMP data that can include the device model. None of it is visible on the page, but all of it travels with the file when you email it to an employer, an immigration consultant, or a portal.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> Removing metadata strips the document properties and XMP record &mdash; author, producer, file paths, and dates &mdash; while leaving every visible word, signature, and image untouched. It is a privacy step, not a redaction step.</p>
+            </div>
+
+            <h3>Step-by-Step: Clean a PDF Before Sharing</h3>
+            <ol>
+              <li><strong>Save a copy first</strong> so you keep an untouched original for your own records.</li>
+              <li><strong>Load the PDF into the scrubber.</strong> Processing happens in your browser; the file is never transmitted.</li>
+              <li><strong>Let the visible-page preview load</strong> and confirm it is the document you meant to clean.</li>
+              <li><strong>Run the clean-up,</strong> then download the result and open it once to verify nothing on the page changed.</li>
+              <li><strong>Check the file properties</strong> in your PDF viewer: the author and producer fields should now be empty or generic.</li>
+              <li><strong>Rename the file</strong> to something neutral if the original name contained a case number or a person&rsquo;s full name.</li>
+            </ol>
+
+            <h3>Metadata Removal Is Not Redaction</h3>
+            <p>This is the most important distinction on this page. Drawing a black box over a bank balance or a date of birth in a PDF editor does <em>not</em> delete the text underneath &mdash; it only covers it. Anyone can select the text, copy it, or search the file and recover what was hidden. True redaction requires removing the underlying text and re-rendering the page as an image, and even then you should verify the result by running a text search. Docqly&rsquo;s metadata tool removes hidden document properties; it does not remove visible content, and it will not make a covered name disappear from the text layer.</p>
+
+            <h3>What Gets Removed &mdash; and What Stays</h3>
+            <ul>
+              <li><strong>Removed:</strong> author, title, subject, keywords, creator, producer, creation and modification dates, XMP packets, and embedded file-path references.</li>
+              <li><strong>Removed where present:</strong> comments, annotations, and markup left by a reviewer.</li>
+              <li><strong>Kept:</strong> every page, every visible word, images, signatures, form answers that are already flattened, and the page order.</li>
+              <li><strong>Not touched:</strong> text you covered with a black shape, and any content that is genuinely part of the page.</li>
+            </ul>
+
+            <h3>Common Misunderstandings</h3>
+            <ul>
+              <li><strong>&ldquo;Printing to PDF removes everything.&rdquo;</strong> It replaces some metadata but the new file records the printer driver and a fresh timestamp.</li>
+              <li><strong>&ldquo;Metadata affects SEO.&rdquo;</strong> It does not. This is a privacy and professionalism step for documents, not a ranking factor for web pages.</li>
+              <li><strong>&ldquo;Removing metadata breaks the signature.&rdquo;</strong> A visible wet-ink signature is page content and survives; a cryptographic digital signature may not, so keep a signed copy if the recipient requires one.</li>
+              <li><strong>&ldquo;Metadata cleaning shrinks the file.&rdquo;</strong> It can shave a little size, but it is not a compressor &mdash; use the IRCC or NVC tools when you need a specific file-size limit.</li>
+            </ul>
+
+            <div class="dq-editorial-box">
+              <div class="dq-editorial-head">
+                <span>&#10003; Reviewed against the PDF specification and common portal guidance &mdash; Last Updated: December 2026</span>
+              </div>
+              <p>Reviewed against the ISO 32000 document properties model (Info dictionary and XMP metadata streams) and the privacy guidance published by document-handling and government-submission services.</p>
+            </div>
+
+            <aside class="dq-author-box" aria-label="About the Author">
+              <img class="dq-author-avatar" src="/assets/images/birendra-sunar.webp" alt="Birendra Sunar &mdash; Founder and Web Developer of Docqly" width="56" height="56" loading="lazy" decoding="async">
+              <div class="dq-author-content">
+                <div class="dq-author-title">About the Author: Birendra Sunar</div>
+                <div class="dq-author-role">Founder &amp; Web Developer, Docqly</div>
+                <p>I build 100% browser-based, zero-upload tools for Canada IRCC, NVC CEAC, USCIS, and US/Canada visa portals, and test every workflow on real immigration documents before publishing. <a href="/about/#founder">Read my full bio &amp; testing standards &rarr;</a></p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="dq-info-card">
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item" open>
@@ -380,6 +433,14 @@
             <a class="dq-related-card" href="/guides/flatten-pdf-vs-print-to-pdf/">
               <strong>Guide: Flatten PDF vs Print to PDF &rarr;</strong>
               <span>Learn which method preserves searchability, stops metadata leaks, and passes court &amp; USCIS checks.</span>
+            </a>
+            <a class="dq-related-card" href="/guides/why-government-portals-reject-fillable-pdfs/">
+              <strong>Guide: Why Portals Reject Fillable PDFs &rarr;</strong>
+              <span>Form layers, XFA barcodes, and the safest way to submit a filled form.</span>
+            </a>
+            <a class="dq-related-card" href="/ircc-pdf-compressor-4mb/">
+              <strong>Tool: IRCC 4 MB PDF Compressor &rarr;</strong>
+              <span>Need a size limit instead of privacy? Shrink safely under 4 MB or 2 MB.</span>
             </a>
           </div>
         </div>
