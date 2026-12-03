@@ -403,6 +403,38 @@
         </div>
       </div>
     </section>
+    <section class="dq-info-section">
+      <div class="dq-container">
+        <div class="dq-info-wrap">
+          <div class="dq-info-card">
+            <h2>How Exact-KB Targeting Works</h2>
+            <p>Docqly reads the image inside your browser, then searches JPEG quality levels from the highest setting downward. Every pass is measured in bytes, so the tool stops at the largest quality level that still fits your cap. If the target is very small, the dimensions are reduced in small steps and measured again after each pass instead of shrinking the whole picture in one jump.</p>
+            <p>Each preset sits slightly below the stated cap, because upload forms often count 1,000 bytes as 1 KB while your desktop may display 1,024. That margin is what stops a file that shows 50 KB locally from being rejected as &ldquo;over 50 KB&rdquo; by a portal.</p>
+          </div>
+          <div class="dq-info-card">
+            <h2>Frequently Asked Questions</h2>
+            <div class="dq-faq-list">
+              <details class="dq-faq-item">
+                <summary>How does Docqly compress an image to an exact KB like 20 KB or 50 KB without ruining sharpness?</summary>
+                <div class="dq-faq-body"><p>Docqly runs a local binary search over JPEG/WebP quality levels first at full resolution, and only scales dimensions down gradually if needed, keeping faces, signatures, and ID text as sharp as physically possible under your exact KB cap.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Which preset should I pick for US Visa DS-160 or government job portals?</summary>
+                <div class="dq-faq-body"><p>Pick 240 KB for US Visa DS-160 / DV Lottery uploads (or use our Visa Photo Resizer for 600&times;600 square cropping). Pick 20 KB or 50 KB for signature scans and strict government exam or application forms.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Can I convert a PNG or WebP screenshot into a small JPEG under 100 KB?</summary>
+                <div class="dq-faq-body"><p>Yes. Drop any PNG, WebP, or JPG image and Docqly outputs a clean portal-safe JPEG (or optional WebP in Advanced Settings) calibrated strictly under 100 KB.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Are my ID photos or signatures uploaded to Docqly servers?</summary>
+                <div class="dq-faq-body"><p>No. Every compression pass runs strictly in your browser memory with 0 bytes uploaded, even when disconnected from the internet.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="dq-sticky-bar" class="dq-sticky-bar" aria-live="polite">
