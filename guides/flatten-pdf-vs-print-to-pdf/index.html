@@ -263,6 +263,10 @@
           </figure>
 
           <h2 id="core-difference">True PDF Flattening vs. Print to PDF: What Changes Under the Hood</h2>
+          <figure class="dq-figure">
+            <img src="/assets/images/guide-flatten-matrix.svg" alt="Matrix comparing offline flattening and Print to PDF across form answers, 2D barcodes, text search and file size" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Both remove live fields, but only flattening preserves barcodes reliably.</figcaption>
+          </figure>
           <p>When people say &ldquo;flatten your PDF,&rdquo; they are often mixing up two very different operations. Both eliminate interactive blue input boxes so a reviewer cannot edit or lose your typed answers, but the resulting PDF files behave differently inside government and court portals:</p>
           <ul>
             <li><strong>True AcroForm Flattening (Object-Level or Controlled Page Bake):</strong> Takes every form field&rsquo;s appearance stream, checkbox, and signature mark and merges it permanently into the static page layer while removing interactive widget dictionaries and embedded JavaScript. File size remains controlled and calibrated to exact portal limits (1.90 MB for CEAC, 3.85 MB for IRCC, 5.75 MB for USCIS OPT).</li>

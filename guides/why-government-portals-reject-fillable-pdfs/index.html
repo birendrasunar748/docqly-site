@@ -256,6 +256,10 @@
           </div>
 
           <h2 id="technical-cause">Why Interactive Fillable PDFs Fail Portal Uploads or Show Blank Fields</h2>
+          <figure class="dq-figure">
+            <img src="/assets/images/guide-annotation-layers.svg" alt="Diagram of PDF layers: annotation layer with typed answers floating above the page content stream, and a flattened result" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>A dropped annotation layer is why a completed form reaches the reviewer blank.</figcaption>
+          </figure>
           <p>When you open a fillable PDF form in a browser or desktop editor and type your name, your text is not written onto the actual page background. Instead, the PDF stores your characters inside an interactive widget overlay called an AcroForm field or an XML Forms Architecture (XFA) container.</p>
           <p>To keep government servers safe from malicious embedded scripts, immigration and court portals run strict pre-flight scanners on every upload. Those scanners look for interactive scripts, hidden annotation dictionaries, and non-standard color profiles.</p>
           <p>Even when an upload succeeds, agency case-management viewers frequently ignore floating widget layers that lack regenerated appearance streams. The result is an officer opening your uploaded Form I-864, signed employment verification, or financial declaration only to see completely empty form boxes—leading to a Request for Evidence (RFE) or a rejection notice.</p>

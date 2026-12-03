@@ -262,6 +262,10 @@
           </figure>
 
           <h2 id="real-benchmarks">1. Real Benchmark Table: 24-Bit Color vs. 8-Bit Grayscale Savings (25%&ndash;42%)</h2>
+          <figure class="dq-figure">
+            <img src="/assets/images/guide-grayscale-savings.svg" alt="Table of typical PDF size savings from converting colour RGB scans to 8-bit grayscale across 10, 20 and 50 pages" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Grayscale saves 37 to 41 percent on text pages, not on passports and coloured seals.</figcaption>
+          </figure>
           <p>Why does 8-bit grayscale save 25% to 42% instead of 66% (since 1 channel is one-third of 3 RGB channels)? Because standard JPEG encoding already separates luminance (brightness, <code>Y</code>) from chrominance (color, <code>Cb/Cr</code>) and subsamples color channels at 4:2:0. Dropping the two chrominance channels eliminates color noise from warm indoor lighting, yellowed paper, and scanner lamp tint&mdash;delivering a clean <strong>25%&ndash;42% reduction</strong> while sharpening black ink text edges.</p>
 
           <div class="dq-table-wrap">
