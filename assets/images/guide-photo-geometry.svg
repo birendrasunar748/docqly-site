@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Photo geometry: what 50%–69% means</title>
+  <desc id="dsc">Head height is measured against the frame, so the same face crops differently in each system.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="1168" height="643" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="44" width="34" height="34" rx="9" fill="#1D4ED8"/>
+  <rect x="57" y="52" width="16" height="20" rx="3" fill="#FFFFFF"/>
+  <rect x="61" y="57" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <rect x="61" y="62" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <text x="94" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Docqly</text>
+  <rect x="924" y="42" width="228" height="34" rx="17" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="946" cy="59" r="4" fill="#047857"/>
+  <text x="960" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#047857">0 bytes uploaded &#183; works offline</text>
+  <text x="48" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#0F172A">Photo geometry: what 50%–69% means</text>
+  <text x="48" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">Head height is measured against the frame, so the same face crops differently in each system.</text>
+  <line x1="48" y1="174" x2="1152" y2="174" stroke="#E2E8F0"/>
+  <line x1="48" y1="604" x2="1152" y2="604" stroke="#E2E8F0"/>
+  <text x="48" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">docqly.com &#183; verified against official portal documentation</text>
+  <text x="1152" y="634" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Updated 3 December 2026</text><rect x="180" y="222" width="210" height="210" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><rect x="224" y="264" width="122" height="126" rx="58" fill="none" stroke="#1D4ED8" stroke-dasharray="7 6"/><text x="285.0" y="206" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#1D4ED8">US DS-160 &#183; 1:1</text><text x="285.0" y="460" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" fill="#475569">600&#8211;1200 px &#183; &#8804; 240 KB</text><text x="285.0" y="484" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#64748B">head 50%&#8211;69% of height</text><rect x="700" y="186" width="210" height="294" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2"/><rect x="746" y="234" width="118" height="168" rx="48" fill="none" stroke="#047857" stroke-dasharray="7 6"/><text x="805.0" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#047857">Canada passport &#183; 5:7</text><text x="805.0" y="508" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" fill="#475569">50 &#215; 70 mm &#183; 200 KB&#8211;5 MB</text><text x="805.0" y="532" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#64748B">commercial photographer required</text><rect x="48" y="548" width="1104" height="44" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/><rect x="48" y="548" width="5" height="44" rx="2.5" fill="#047857"/><text x="72" y="578" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#047857">US: no eyeglasses since 2016 · neutral expression · plain white background · no AI background replacement.</text>
+</svg>

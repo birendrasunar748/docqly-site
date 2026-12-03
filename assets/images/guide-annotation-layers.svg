@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Where your answers actually live</title>
+  <desc id="dsc">A fillable PDF keeps typed answers in a layer that floats above the page.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="1168" height="643" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="44" width="34" height="34" rx="9" fill="#1D4ED8"/>
+  <rect x="57" y="52" width="16" height="20" rx="3" fill="#FFFFFF"/>
+  <rect x="61" y="57" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <rect x="61" y="62" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <text x="94" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Docqly</text>
+  <rect x="924" y="42" width="228" height="34" rx="17" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="946" cy="59" r="4" fill="#047857"/>
+  <text x="960" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#047857">0 bytes uploaded &#183; works offline</text>
+  <text x="48" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#0F172A">Where your answers actually live</text>
+  <text x="48" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">A fillable PDF keeps typed answers in a layer that floats above the page.</text>
+  <line x1="48" y1="174" x2="1152" y2="174" stroke="#E2E8F0"/>
+  <line x1="48" y1="604" x2="1152" y2="604" stroke="#E2E8F0"/>
+  <text x="48" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">docqly.com &#183; verified against official portal documentation</text>
+  <text x="1152" y="634" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Updated 3 December 2026</text><rect x="96" y="200" width="560" height="64" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/><rect x="96" y="200" width="5" height="64" rx="2.5" fill="#1D4ED8"/><text x="120" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1D4ED8">Annotation layer</text><text x="120" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Typed answers, checkboxes, signatures</text><line x1="672" y1="232.0" x2="708" y2="232.0" stroke="#BFDBFE" stroke-width="2"/><text x="720" y="237.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">floats above</text><rect x="96" y="278" width="560" height="64" rx="12" fill="#FFFBEB" stroke="#FDE68A"/><rect x="96" y="278" width="5" height="64" rx="2.5" fill="#B45309"/><text x="120" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#B45309">Page content stream</text><text x="120" y="327" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">The scanned or printed page underneath</text><line x1="672" y1="310.0" x2="708" y2="310.0" stroke="#FDE68A" stroke-width="2"/><text x="720" y="315.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">page layer</text><rect x="96" y="356" width="560" height="64" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/><rect x="96" y="356" width="5" height="64" rx="2.5" fill="#047857"/><text x="120" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#047857">Flattened result</text><text x="120" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#475569">Answers baked into one static page</text><line x1="672" y1="388.0" x2="708" y2="388.0" stroke="#A7F3D0" stroke-width="2"/><text x="720" y="393.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">final upload</text><rect x="48" y="436" width="1104" height="48" rx="12" fill="#FFFBEB" stroke="#FDE68A"/><rect x="48" y="436" width="5" height="48" rx="2.5" fill="#B45309"/><text x="72" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#B45309">When an agency pipeline drops the annotation layer, reviewers see an empty form even though your screen looked complete.</text>
+</svg>
