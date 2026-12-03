@@ -37,6 +37,7 @@
     "@graph": [
       {
         "@type": "Organization",
+        "@id": "https://docqly.com/#organization",
         "name": "Docqly",
         "url": "https://docqly.com/",
         "logo": "https://docqly.com/assets/icon-192.png",
@@ -57,6 +58,7 @@
       },
       {
         "@type": "WebSite",
+        "@id": "https://docqly.com/#website",
         "name": "Docqly",
         "url": "https://docqly.com/"
       },
@@ -69,6 +71,68 @@
         "image": "https://docqly.com/assets/images/birendra-sunar.webp",
         "sameAs": [
           "https://github.com/birendrasunar748"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://docqly.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Docqly really free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All eight portal tools - IRCC 4 MB, NVC CEAC 2 MB, USCIS 6 MB / 12 MB, flatten, merge, metadata scrubber, and photo resizer - are free, with no account, no watermark, and no daily task limit. Every file is processed on your own device, so there is no server bill to pass on to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my PDFs or passport photos uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every file is processed inside your browser's own memory, and zero bytes are uploaded. You can verify this yourself: load any tool, switch on Airplane Mode, then compress or convert a file - it still finishes and downloads normally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which immigration portals and size limits are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canada IRCC (4 MB, 2 MB, and 5 MB presets plus the 2 MB web form), NVC CEAC (2 MB per document), USCIS online (6 MB for I-765 OPT and 12 MB for I-130, N-400, I-90, and I-539), the U.S. DS-160 photo (240 KB or less, 600x600 px), and the Canadian digital passport photo (200 KB to 5 MB). Each preset is set slightly below the hard ceiling to absorb MB-vs-MiB rounding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a portal reject my PDF even when it is under the size limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The usual causes are an encrypted or password-protected file, a fillable XFA form that loses its barcode when flattened, a filename containing blocked characters such as accents or apostrophes, or a file measured in binary MiB rather than decimal MB. Docqly checks for each of these before compressing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does compression make my passport scan blurry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No visible loss when you use the built-in 2x zoom comparison. The compressor keeps text sharp and reduces image resolution only on pages that are mostly photograph. Always check Before and After at 2x zoom before you upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Docqly work on iPhone, Android, Mac, and Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs in any modern browser - Safari, Chrome, Edge, or Firefox - on phones, tablets, and desktops. Once the page has loaded, the tools keep working even with no internet connection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Docqly affiliated with IRCC, USCIS, or the U.S. Department of State?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Docqly is an independent document preparation utility. It is not affiliated with, endorsed by, or connected to any government agency, and it does not provide immigration or legal advice."
+            }
+          }
         ]
       }
     ]
@@ -658,6 +722,49 @@
             </div>
             <span class="dq-dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (visible + FAQPage JSON-LD) -->
+    <section class="dq-home-section" aria-labelledby="dq-home-faq">
+      <div class="dq-container">
+        <div class="dq-home-header">
+          <div>
+            <h2 id="dq-home-faq">Frequently Asked Questions</h2>
+            <p>Privacy, portal limits, and device support &mdash; answered in one place.</p>
+          </div>
+        </div>
+
+        <div class="dq-faq-list">
+          <details class="dq-faq-item">
+            <summary>Is Docqly really free to use?</summary>
+            <div class="dq-faq-body"><p>Yes. All eight portal tools &mdash; IRCC 4 MB, NVC CEAC 2 MB, USCIS 6 MB / 12 MB, flatten, merge, metadata scrubber, and photo resizer &mdash; are free, with no account, no watermark, and no daily task limit. Every file is processed on your own device, so there is no server bill to pass on to you.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Are my PDFs or passport photos uploaded anywhere?</summary>
+            <div class="dq-faq-body"><p>No. Every file is processed inside your browser&rsquo;s own memory, and zero bytes are uploaded. You can verify this yourself: load any tool, switch on Airplane Mode, then compress or convert a file &mdash; it still finishes and downloads normally.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Which immigration portals and size limits are supported?</summary>
+            <div class="dq-faq-body"><p>Canada IRCC (4 MB, 2 MB, and 5 MB presets plus the 2 MB web form), NVC CEAC (2 MB per document), USCIS online (6 MB for I-765 OPT and 12 MB for I-130, N-400, I-90, and I-539), the U.S. DS-160 photo (&le; 240 KB, 600&times;600 px), and the Canadian digital passport photo (200 KB&ndash;5 MB). Each preset is set slightly below the hard ceiling to absorb MB-vs-MiB rounding.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Why does a portal reject my PDF even when it is under the size limit?</summary>
+            <div class="dq-faq-body"><p>The usual causes are an encrypted or password-protected file, a fillable XFA form that loses its barcode when flattened, a filename containing blocked characters such as accents or apostrophes, or a file measured in binary MiB rather than decimal MB. Docqly checks for each of these before compressing.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Does compression make my passport scan blurry?</summary>
+            <div class="dq-faq-body"><p>No visible loss when you use the built-in 2x zoom comparison. The compressor keeps text sharp and reduces image resolution only on pages that are mostly photograph. Always check Before and After at 2x zoom before you upload.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Does Docqly work on iPhone, Android, Mac, and Windows?</summary>
+            <div class="dq-faq-body"><p>Yes. It runs in any modern browser &mdash; Safari, Chrome, Edge, or Firefox &mdash; on phones, tablets, and desktops. Once the page has loaded, the tools keep working even with no internet connection.</p></div>
+          </details>
+          <details class="dq-faq-item">
+            <summary>Is Docqly affiliated with IRCC, USCIS, or the U.S. Department of State?</summary>
+            <div class="dq-faq-body"><p>No. Docqly is an independent document preparation utility. It is not affiliated with, endorsed by, or connected to any government agency, and it does not provide immigration or legal advice.</p></div>
+          </details>
         </div>
       </div>
     </section>
