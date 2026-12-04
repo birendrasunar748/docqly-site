@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Remove PDF Metadata Offline — Privacy Cleaner | Docqly</title>
-  <meta name="description" content="Inspect and remove hidden PDF metadata (Author, Creator, Dates, XMP stream) in one click right on your device. 100% lossless, zero upload, works offline.">
+  <title>Remove PDF Metadata Free &mdash; Delete Author &amp; Hidden Data</title>
+  <meta name="description" content="Delete PDF metadata in your browser: author name, creator, dates, and XMP. Free, lossless, no upload, works offline.">
   <link rel="canonical" href="https://docqly.com/remove-pdf-metadata-offline/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1D4ED8">
@@ -15,8 +15,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="PDF Metadata &amp; Hidden Data Scrubber (Offline Privacy Cleaner)">
-  <meta property="og:description" content="Inspect and erase hidden Author, Creator, Dates, and XMP XML streams from sensitive PDFs right on your device — 0 bytes uploaded.">
+  <meta property="og:title" content="Remove PDF Metadata Free — Delete Author &amp; Hidden Data">
+  <meta property="og:description" content="Delete hidden Author, Creator, Dates, and XMP XML streams from sensitive PDFs in your browser — 0 bytes uploaded.">
   <meta property="og:url" content="https://docqly.com/remove-pdf-metadata-offline/">
   <meta property="og:image" content="https://docqly.com/assets/images/docqly-zero-upload-architecture.webp">
   <meta property="og:image:type" content="image/png">
@@ -42,7 +42,7 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Docqly PDF Metadata & Hidden Data Scrubber (Offline Privacy Cleaner)",
+        "name": "Docqly PDF Metadata Remover & Author Name Cleaner (Offline)",
         "url": "https://docqly.com/remove-pdf-metadata-offline/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (Web Browser)",
@@ -50,6 +50,7 @@
         "featureList": [
           "Instant Local Inspection of PDF Title, Author, Subject, Keywords, Creator, Producer, Dates & XMP Stream",
           "One-Click 100% Lossless Metadata & XMP XML Stream Scrubbing",
+          "Delete Author Name and Personal Properties Before Uploading",
           "Before vs After Local Verification Proof Table",
           "100% On-Device Client-Side Privacy (Zero Server Upload — Works Offline)"
         ]
@@ -103,6 +104,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No — metadata scrubbing is lossless and keeps page content untouched. If you also need to permanently lock fillable form boxes and checkboxes, use Docqly's Offline PDF Flattener."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove the author name from a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open this page, select the PDF, and the Author field appears in the inspection table with the exact name stored in the file. Click Remove All Metadata Now and the Author, Creator, Producer, and date properties are deleted from the downloaded copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does deleting PDF metadata remove visible text or signatures?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only hidden document properties and the XMP stream are removed. Every visible word, image, and wet-ink signature stays exactly where it was, and the pages are not re-encoded."
             }
           }
         ]
@@ -159,8 +176,8 @@
   <main id="main-content">
     <section class="dq-tool-header">
       <div class="dq-container">
-        <h1>PDF Metadata &amp; Hidden Data Scrubber</h1>
-        <p class="dq-tool-lead">Inspect hidden author names, device tags, edit dates, and XMP streams &mdash; then erase them in one click without changing page quality.</p>
+        <h1>Remove PDF Metadata &amp; Author Name</h1>
+        <p class="dq-tool-lead">Delete hidden author names, device tags, edit dates, and XMP streams in one click &mdash; without changing page quality.</p>
       </div>
     </section>
 
@@ -308,6 +325,21 @@
       <div class="dq-container">
         <div class="dq-info-wrap">
           <div class="dq-info-card">
+            <h2>Remove Author Name and Personal Information from a PDF</h2>
+            <p>Every PDF can carry an Author property that most people never see. If the file came from Word, the author is usually your Microsoft account name. If it came from a scanner app, it may be your phone name or a generic default such as &ldquo;Scanner&rdquo;. Open the file and check File &rarr; Properties on Windows, or Tools &rarr; Show Inspector on a Mac &mdash; the name is often still there even after you renamed the document.</p>
+            <p>This page deletes it. Docqly reads the Author, Creator, Producer, Title, Subject, Keywords, and both date fields, shows you the exact stored values, then strips them from the downloaded copy. The same action removes the XMP metadata stream that some editors attach, which can carry device identifiers and edit history.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> To remove the author name from a PDF, open the file in a metadata remover, confirm the Author value in the inspection table, and save the cleaned copy. Docqly does this locally in your browser, so the document is never uploaded.</p>
+            </div>
+
+            <h3>Delete, erase, scrub, clean, or strip &mdash; the same job</h3>
+            <p>People search with five different verbs for one action. Delete PDF metadata, erase PDF metadata, scrub metadata from a PDF, clean PDF metadata, and strip PDF metadata all mean the same thing: remove the hidden document properties without touching the page. This tool handles all of them in one pass, including the embedded XMP packet.</p>
+
+            <h3>What removing the author name does not do</h3>
+            <p>It does not hide your name if it is typed into the document itself &mdash; a signature line, a cover letter, or a form field you filled in by hand. Metadata is the file&rsquo;s label, not its content. If the name is visible on the page, you need true redaction that deletes the underlying text, not a black box drawn on top of it.</p>
+          </div>
+
+          <div class="dq-info-card">
             <h2>What Hidden Data Gets Removed?</h2>
             <figure class="dq-figure">
               <img src="/assets/images/tool-metadata-scrubber.svg" alt="Stack of PDF metadata layers removed locally: author and creator fields, GPS and device data, XMP history, embedded thumbnails" width="1200" height="675" loading="lazy" decoding="async">
@@ -392,7 +424,7 @@
 
             <div class="dq-editorial-box">
               <div class="dq-editorial-head">
-                <span>&#10003; Reviewed against the PDF specification and common portal guidance &mdash; Last Updated: December 2026</span>
+                <span>&#10003; Reviewed against the PDF specification and common portal guidance &mdash; Last Updated: 4 December 2026</span>
               </div>
               <p>Reviewed against the ISO 32000 document properties model (Info dictionary and XMP metadata streams) and the privacy guidance published by document-handling and government-submission services.</p>
             </div>
@@ -411,20 +443,36 @@
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item" open>
-                <summary>Does removing PDF metadata make text blurry or remove searchable text?</summary>
-                <div class="dq-faq-body"><p>No. Scrubbing deletes only invisible file properties and XML metadata streams. Your pages are never rasterized, so fonts, vector text, OCR searchability, and scanned image clarity remain 100% identical.</p></div>
+                <summary>What hidden metadata is stored inside a normal PDF file?</summary>
+                <div class="dq-faq-body"><p>Most PDFs silently store your computer username (Author), document title, editing app or scanner name (Creator and Producer), exact creation and modification timestamps, keywords, and an embedded XMP XML packet containing edit history and unique tracking IDs.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>Does my PDF ever leave my computer or phone?</summary>
-                <div class="dq-faq-body"><p>Never. Both the metadata scan and the cleaning process run strictly inside your browser memory with zero network uploads. You can even enable Airplane Mode after opening this page.</p></div>
+                <summary>Does removing PDF metadata reduce text sharpness or break searchable OCR text?</summary>
+                <div class="dq-faq-body"><p>No. Docqly removes only hidden document properties, XMP XML packets, and private app data without re-encoding or rasterizing your pages. All fonts, vector text, images, and searchable text stay 100% identical.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>Should I scrub official Canada IRCC barcode forms (IMM 5257 / IMM 1294)?</summary>
-                <div class="dq-faq-body"><p>No. Validated IRCC dynamic XFA forms must be uploaded unmodified so their 2D validation barcodes remain intact. Docqly checks for XFA forms automatically and alerts you first.</p></div>
+                <summary>Why should I scrub PDF metadata before immigration, court, or job portal uploads?</summary>
+                <div class="dq-faq-body"><p>Hidden metadata can reveal personal device names, employer computer usernames, third-party PDF converter tags, or mismatched draft edit timestamps. Scrubbing removes unnecessary personal traces and clears malformed XMP streams that some portals flag.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>What if I also need to lock fillable form answers or shrink file size?</summary>
-                <div class="dq-faq-body"><p>Metadata scrubbing is lossless and does not flatten interactive form fields. To lock fillable answers or fit under 2 MB / 4 MB / 6 MB caps, use our <a href="/flatten-pdf-offline/">Offline PDF Flattener</a> or <a href="/uscis-pdf-prep-tool/">USCIS PDF Prep Tool</a>.</p></div>
+                <summary>Should I scrub an official Canada IRCC barcode form like IMM 5257 or IMM 1294?</summary>
+                <div class="dq-faq-body"><p>No. Official IRCC dynamic XFA forms rely on embedded XML structures to preserve 2D validation barcodes. Docqly automatically checks for XFA forms and warns you before touching them.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Does Docqly upload my passport, tax return, or court PDF to clean metadata?</summary>
+                <div class="dq-faq-body"><p>Never. Inspection and scrubbing execute strictly inside your browser's local memory with zero bytes uploaded. Once the page loads, you can switch on Airplane Mode and clean files completely offline.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Does removing metadata also flatten fillable form fields?</summary>
+                <div class="dq-faq-body"><p>No &mdash; metadata scrubbing is lossless and keeps page content untouched. If you also need to permanently lock fillable form boxes and checkboxes, use Docqly's Offline PDF Flattener.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How do I remove the author name from a PDF?</summary>
+                <div class="dq-faq-body"><p>Open this page, select the PDF, and the Author field appears in the inspection table with the exact name stored in the file. Click Remove All Metadata Now and the Author, Creator, Producer, and date properties are deleted from the downloaded copy.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Does deleting PDF metadata remove visible text or signatures?</summary>
+                <div class="dq-faq-body"><p>No. Only hidden document properties and the XMP stream are removed. Every visible word, image, and wet-ink signature stays exactly where it was, and the pages are not re-encoded.</p></div>
               </details>
             </div>
           </div>
