@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compress Image to Exact KB (20KB, 50KB, 100KB) | Docqly</title>
+  <title>Compress Image to Exact KB (20KB to 240KB) | Docqly</title>
   <meta name="description" content="Shrink JPG, PNG, or WebP images to exact 20KB, 50KB, 100KB, 200KB, 240KB, or custom KB right on your device. Zero server upload, works offline.">
   <link rel="canonical" href="https://docqly.com/compress-image-exact-kb/">
   <link rel="manifest" href="/manifest.json">
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Docqly">
-  <meta property="og:title" content="Exact-KB Image Compressor (20KB, 50KB, 100KB, 200KB — No Upload)">
+  <meta property="og:title" content="Exact-KB Image Compressor (20KB to 240KB — No Upload)">
   <meta property="og:description" content="Hit exact 20 KB, 50 KB, 100 KB, 200 KB, 240 KB, or custom KB image limits locally inside your browser with zero uploads.">
   <meta property="og:url" content="https://docqly.com/compress-image-exact-kb/">
   <meta property="og:image" content="https://docqly.com/assets/og-image.png">
@@ -42,7 +42,7 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Docqly Exact-KB Image Compressor (20KB, 50KB, 100KB, 200KB — No Upload)",
+        "name": "Docqly Exact-KB Image Compressor (20KB to 240KB — No Upload)",
         "url": "https://docqly.com/compress-image-exact-kb/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (Web Browser)",
@@ -62,7 +62,7 @@
             "name": "How does Docqly compress an image to an exact KB like 20 KB or 50 KB without ruining sharpness?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Docqly runs a local binary search over JPEG/WebP quality levels first at full resolution, and only scales dimensions down gradually if needed—keeping faces, signatures, and ID text as sharp as physically possible under your exact KB cap."
+              "text": "Docqly runs a local binary search over JPEG/WebP quality levels first at full resolution, and only scales dimensions down gradually if needed, keeping faces, signatures, and ID text as sharp as physically possible under your exact KB cap."
             }
           },
           {
@@ -70,7 +70,7 @@
             "name": "Which preset should I pick for US Visa DS-160 or government job portals?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pick 240 KB for US Visa DS-160 / DV Lottery uploads (or use our Visa Photo Resizer for 600x600 square cropping). Pick 20 KB or 50 KB for signature scans and strict government exam/application forms."
+              "text": "Pick 240 KB for US Visa DS-160 or DV Lottery uploads, and use the Passport Size Photo Maker for the 600x600 square crop. Pick 20 KB or 50 KB for signature scans and strict government exam or application forms."
             }
           },
           {
@@ -86,7 +86,15 @@
             "name": "Are my ID photos or signatures uploaded to Docqly servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Every compression pass runs strictly in your browser memory with 0 bytes uploaded—even when disconnected from the internet."
+              "text": "No. Every compression pass runs strictly in your browser memory with 0 bytes uploaded, even when disconnected from the internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compress a photo to 240 KB for US DS-160?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the 240 KB preset and Docqly calibrates the JPEG to about 230 KB, safely under the DS-160 cap. The DS-160 form also requires a square photo from 600x600 to 1200x1200 px, so crop to 1:1 first with the Passport Size Photo Maker if your image is not square."
             }
           }
         ]
@@ -143,7 +151,7 @@
   <main id="main-content">
     <section class="dq-tool-header">
       <div class="dq-container">
-        <h1>Exact-KB Image Compressor (20KB, 50KB, 100KB, 200KB)</h1>
+        <h1>Exact-KB Image Compressor (20KB to 240KB)</h1>
         <p class="dq-tool-lead">Shrink JPG, PNG, or WebP photos and signature scans to an exact KB target right on your device &mdash; zero upload, sharp text.</p>
       </div>
     </section>
@@ -358,6 +366,9 @@
               <p><strong>Direct Answer:</strong> To hit an exact KB target (20, 50, 100, 200, 240, or custom), Docqly calibrates the output to ~4% below your cap (e.g. 19.2 KB for a 20 KB target) using binary-search quality, preserving faces, signatures, and ID text as sharp as physically possible.</p>
             </div>
 
+            <h3>Compress a Photo to 240 KB for US DS-160</h3>
+            <p>The DS-160 photo upload rejects any file above <strong>240 KB</strong>. Pick the 240 KB preset and Docqly calibrates the JPEG to roughly 230 KB, leaving room for the portal's own rounding. If you also need the 600&times;600 square crop, use the <a href="/visa-passport-photo-maker/">Passport Size Photo Maker</a> instead, which handles the crop and the size in one step.</p>
+
             <h3>Step-by-Step: Compress an Image to an Exact KB</h3>
             <ol>
               <li><strong>Pick the target preset</strong> (20 / 50 / 100 / 200 / 240 KB) or enter a custom KB value (5–5000 KB).</li>
@@ -379,7 +390,7 @@
 
             <div class="dq-editorial-box">
               <div class="dq-editorial-head">
-                <span>&#10003; Verified against official portal documentation &mdash; Last Updated: November 2026</span>
+                <span>&#10003; Verified against official portal documentation &mdash; Last Updated: 4 December 2026</span>
               </div>
               <p>Verified against official upload rules for US Visa DS-160/DS-1648 (≤ 240 KB, 600×600–1200×1200 px), USCIS myUSCIS (≤ 6 MB per file), Canada IRCC (≤ 4 MB), and common government exam portals (20 KB / 50 KB / 100 KB signature and ID caps).</p>
             </div>
@@ -428,7 +439,7 @@
               </details>
               <details class="dq-faq-item">
                 <summary>Which preset should I pick for US Visa DS-160 or government job portals?</summary>
-                <div class="dq-faq-body"><p>Pick 240 KB for US Visa DS-160 / DV Lottery uploads (or use our Visa Photo Resizer for 600&times;600 square cropping). Pick 20 KB or 50 KB for signature scans and strict government exam or application forms.</p></div>
+                <div class="dq-faq-body"><p>Pick 240 KB for US Visa DS-160 or DV Lottery uploads, and use the Passport Size Photo Maker for the 600x600 square crop. Pick 20 KB or 50 KB for signature scans and strict government exam or application forms.</p></div>
               </details>
               <details class="dq-faq-item">
                 <summary>Can I convert a PNG or WebP screenshot into a small JPEG under 100 KB?</summary>
@@ -437,6 +448,10 @@
               <details class="dq-faq-item">
                 <summary>Are my ID photos or signatures uploaded to Docqly servers?</summary>
                 <div class="dq-faq-body"><p>No. Every compression pass runs strictly in your browser memory with 0 bytes uploaded, even when disconnected from the internet.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How do I compress a photo to 240 KB for US DS-160?</summary>
+                <div class="dq-faq-body"><p>Pick the 240 KB preset and Docqly calibrates the JPEG to about 230 KB, safely under the DS-160 cap. The DS-160 form also requires a square photo from 600x600 to 1200x1200 px, so crop to 1:1 first with the Passport Size Photo Maker if your image is not square.</p></div>
               </details>
             </div>
           </div>
