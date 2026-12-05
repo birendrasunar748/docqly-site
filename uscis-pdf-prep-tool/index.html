@@ -59,18 +59,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the USCIS online filing PDF file size limit?",
+            "name": "Which filename symbols does USCIS block?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "USCIS online filing enforces a 6 MB per-file limit on Form I-765 (OPT) and standard upload slots, and up to 12 MB per file on select newer USCIS online forms."
+              "text": "USCIS only allows English letters, numbers, spaces, periods, hyphens, underscores, and parentheses. Symbols like &, #, %, and accented letters cause upload errors."
             }
           },
           {
             "@type": "Question",
-            "name": "Which filename characters does USCIS online filing reject?",
+            "name": "Is the USCIS limit 6 MB or 12 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "USCIS rejects filenames with special symbols or accented letters outside English letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (). Docqly cleans filenames automatically."
+              "text": "Form I-765 (OPT) and many standard evidence slots use a 6 MB limit, while newer online forms allow up to 12 MB. When unsure, use Safe under 6 MB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my I-20, EAD card, or passport scans uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything happens privately on your device inside your browser with zero uploads."
             }
           },
           {
@@ -79,14 +87,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. USCIS strictly rejects password-protected PDFs, including bank statements with editing locks. Docqly warns you immediately if a file is locked."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my Form I-20, EAD card, or passport scans uploaded to Docqly?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Everything runs privately on your device inside your browser. You can even turn on Airplane Mode after the page loads."
             }
           },
           {
@@ -483,6 +483,18 @@
               <details class="dq-faq-item">
                 <summary>Are my I-20, EAD card, or passport scans uploaded anywhere?</summary>
                 <div class="dq-faq-body"><p>No. Everything happens privately on your device inside your browser with zero uploads.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Does USCIS accept password-protected or encrypted PDFs?</summary>
+                <div class="dq-faq-body"><p>No. USCIS strictly rejects password-protected PDFs, including bank statements with editing locks. Docqly warns you immediately if a file is locked.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>Should I flatten fillable PDFs before uploading to USCIS?</summary>
+                <div class="dq-faq-body"><p>Yes, for supporting evidence and static forms. Unflattened fields can appear blank inside automated viewers. Docqly locks your visible text automatically.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How do I check my USCIS evidence is clear before uploading?</summary>
+                <div class="dq-faq-body"><p>Click Preview PDF after optimizing and tap 2x Zoom to verify SEVIS IDs, passport lines, I-94 numbers, and signatures.</p></div>
               </details>
             </div>
           </div>
