@@ -74,7 +74,7 @@
             "name": "How much smaller is an 8-bit grayscale PDF scan compared to a 24-bit color scan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On typical 150–200 DPI scanned financial and text packets (bank statements, W-2s, pay stubs, employment letters), 8-bit grayscale reduces JPEG-encoded PDF file size by 25% to 42% compared to 24-bit RGB color at the exact same resolution and sharpness."
+              "text": "On typical 150–200 DPI scanned financial and text packets, 8-bit grayscale saves 25% to 42% compared to 24-bit color at identical DPI and clarity."
             }
           },
           {
@@ -82,7 +82,7 @@
             "name": "Which immigration documents MUST stay in full color?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Always keep passport bio-data pages, passport visa and entry/exit stamps, birth/marriage/police certificates with colored ink seals or watermarks, national ID cards, driver's licenses, digital portrait photos, and all NVC CEAC civil documents in 24-bit color."
+              "text": "Keep passport bio pages, visa and entry/exit stamps, birth/marriage/police certificates with colored seals, ID cards, visa photos, and all NVC CEAC civil documents in 24-bit color."
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "Does NVC CEAC require color scans even for black-and-white forms?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The U.S. Department of State's Step 8 Scan Documents page states 'Your scans must: Be in color' and 'If any document is in color, please scan it in color rather than black and white.' Keep every civil document, wet-ink blue signature, and stamped record in color; black-ink-only IRS transcripts and W-2s may use grayscale if needed to stay under 2 MB."
+              "text": "NVC Step 8 states scans must be in color whenever the original document contains color (seals, blue ink, stamps). Monochrome IRS transcripts and black-ink W-2s can safely use 8-bit grayscale when needed to stay under 2 MB."
             }
           },
           {
@@ -98,15 +98,15 @@
             "name": "What is the difference between 8-bit Grayscale and 1-bit Black & White (Line Art)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "8-bit grayscale stores 256 smooth shades of gray per pixel, preserving light ink stamps, watermarks, and handwriting clearly. 1-bit Black & White forces every pixel to pure black or pure white—erasing light stamps, turning portraits into solid black silhouettes, and triggering document rejections."
+              "text": "8-bit grayscale keeps 256 smooth gray tones so light stamps and shading stay clear. 1-bit Black & White forces every pixel to pure black or white, destroying seals and photos."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the 'Grayscale Paradox' where converting to grayscale makes a PDF bigger?",
+            "name": "What is the “Grayscale Paradox” where converting to grayscale makes a PDF bigger?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If a PDF already contains compact vector text or well-compressed JPEG streams, naive tools that rasterize every page into high-bitrate grayscale bitmaps can actually increase file size. Always use a compressor with a Never-Bigger-File guard that compares byte counts before saving."
+              "text": "Naive compressors that rasterize already-compact PDFs into high-bitrate grayscale images can increase file size. Always use a tool with a Never-Bigger-File guard like Docqly."
             }
           },
           {
@@ -114,7 +114,7 @@
             "name": "Does USCIS accept grayscale copies of bank statements, tax returns, and pay stubs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. USCIS explicitly notes in its filing guidance that agency mailrooms scan paper submissions in black and white or grayscale, and USCIS Policy Manual Volume 7 confirms legible photocopies are acceptable unless a color photo or original document is specifically required."
+              "text": "Yes. USCIS accepts clear grayscale copies of financial and text evidence, and even scans mailed paper applications in grayscale internally."
             }
           },
           {
@@ -122,7 +122,7 @@
             "name": "Can I mix color passport pages and grayscale bank statements in one IRCC PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes—and it is the smartest strategy for tight 4 MB slots. Compress your color identity/stamp pages separately (keeping Color on), compress your 15-page bank statement packet in 8-bit Grayscale, and merge them cleanly offline under 3.85 MB."
+              "text": "Yes. Keep passport/stamp pages in Color, shrink long bank statements in 8-bit Grayscale, and combine them cleanly under 3.85 MB offline."
             }
           },
           {
@@ -130,7 +130,7 @@
             "name": "Will converting a PDF to grayscale offline upload my financial records to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on Docqly. Docqly's Black & White / Grayscale Mode inside our IRCC, NVC CEAC, and Exact-KB tools converts pages strictly inside your browser's local memory with 0 bytes uploaded—even in Airplane Mode."
+              "text": "Never on Docqly. All compression and grayscale conversion happens strictly inside your browser’s local RAM with 0 bytes uploaded—verifiable in Airplane Mode."
             }
           }
         ]

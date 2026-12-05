@@ -73,7 +73,7 @@
             "name": "Is it safe to upload my passport or tax return to a free online PDF compressor?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Uploading passports, Social Security Numbers (SSNs), bank statements, or tax returns to remote cloud PDF servers creates unnecessary identity-theft and breach exposure—even with reputable cloud tools that retain files for 1 to 2 hours. Moreover, the FBI issued a March 2025 warning about malicious free online converter sites stealing PII and installing malware. A 100% browser client-side tool that processes files locally in your device's RAM eliminates server upload risk completely."
+              "text": "Uploading passports, SSNs, or tax returns to remote cloud servers creates avoidable breach and PII exposure—especially given the FBI’s 2025 warning about fake free converters. Always prefer a 100% browser client-side tool that works in Airplane Mode."
             }
           },
           {
@@ -81,7 +81,7 @@
             "name": "What did the FBI warn about free online document converters?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In March 2025, the FBI Denver Field Office warned that cybercriminals operate fake 'free online document converter' websites that actually convert your PDF as advertised while silently harvesting sensitive PII (SSNs, banking details, passwords) and embedding malware or ransomware in downloaded files."
+              "text": "In March 2025, the FBI Denver Field Office warned that scam free online converter sites silently scrape sensitive PII (SSNs, banking data, passwords) from uploaded files and plant malware or ransomware inside downloaded outputs."
             }
           },
           {
@@ -89,7 +89,7 @@
             "name": "How long do cloud tools like Smallpdf and iLovePDF keep uploaded PDFs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "According to their 2026 published privacy policies, Smallpdf deletes processed files from its European cloud servers after 1 hour (while saved account storage stays until manually deleted) and iLovePDF deletes processed files from EEA servers within 2 hours (retaining e-signed documents for 2 to 5 years). While both are established companies, you must still transmit your raw passport across the internet and trust server-side deletion."
+              "text": "Per their 2026 privacy notices, Smallpdf deletes processed files after 1 hour (account storage stays until deleted) and iLovePDF deletes processed files within 2 hours (e-signed files retained 2–5 years). Both still require uploading your raw document to remote servers."
             }
           },
           {
@@ -97,7 +97,7 @@
             "name": "How can I verify for myself that a PDF tool truly never uploads my passport?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run two 15-second tests: (1) The Airplane Mode Test—load the tool webpage, disconnect Wi-Fi and mobile data, drop your PDF, and click Compress; a true client-side tool finishes completely offline. (2) The DevTools Network Test—press F12, open the Network tab, filter by Fetch/XHR, and verify 0 outgoing POST requests containing your file bytes."
+              "text": "Turn on Airplane Mode after loading the page and run a compression, or open Chrome/Edge DevTools (F12 → Network → Fetch/XHR) and verify 0 outgoing POST requests containing your file."
             }
           },
           {
@@ -105,7 +105,7 @@
             "name": "Does a padlock HTTPS icon mean an online PDF compressor is private?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. HTTPS (TLS encryption) only encrypts your file while traveling from your browser to the website's server—preventing café Wi-Fi eavesdropping. Once your passport arrives at the cloud server, the server decrypts it to process it. Only client-side zero-upload architecture keeps the file off remote servers altogether."
+              "text": "No. HTTPS only encrypts traffic between your browser and the website’s server. Once your file reaches a cloud server, that server decrypts and reads your full passport."
             }
           },
           {
@@ -113,7 +113,7 @@
             "name": "If I already uploaded my passport to a sketchy PDF site, what should I do?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Following FBI Denver Field Office guidance: immediately run an updated antivirus/anti-malware scan on your device, change passwords on banking and email accounts from a clean device, enable credit freezes/fraud alerts if SSN or financial statements were uploaded, and report any suspicious malware activity via IC3.gov."
+              "text": "Run an updated antivirus scan, freeze your credit if SSN or bank details were included, update banking passwords from a clean device, and report malicious sites to IC3.gov."
             }
           },
           {
@@ -121,7 +121,7 @@
             "name": "Do PDFs leak hidden personal information even if I compress them locally?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Scanners, Microsoft Word, and macOS Preview embed hidden metadata—such as your full computer username, local file path, software version, and XMP edit history—inside PDF headers. Before submitting documents to portals or third parties, run Docqly's offline PDF Metadata Scrubber to inspect and erase hidden tags."
+              "text": "Yes. PDFs often contain hidden Author usernames, OS tags, and XMP edit histories. Run our offline PDF Metadata Scrubber to inspect and wipe all hidden metadata before sharing."
             }
           },
           {
@@ -129,7 +129,7 @@
             "name": "How does Docqly compress 40 MB PDFs without any backend server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Docqly runs modern JavaScript and WebAssembly PDF rendering directly inside your browser tab's local memory. Your file never touches Cloudflare or any backend server, works in Airplane Mode, and is discarded from RAM the moment you close or refresh the tab."
+              "text": "Docqly runs PDF rendering and image optimization strictly inside your browser tab’s local RAM. Zero bytes ever leave your device, and all memory clears automatically when you close the tab."
             }
           }
         ]

@@ -75,7 +75,7 @@
             "name": "Which exact characters are allowed in USCIS online upload file names?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "myUSCIS accepts only English ASCII letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (). For maximum compatibility across Form I-765, I-130, and N-400 slots, stick to plain letters, digits, hyphens, underscores, and one single dot before .pdf or .jpg."
+              "text": "myUSCIS permits English ASCII letters (A-Z, a-z), numbers (0-9), spaces, periods (.), hyphens (-), underscores (_), and parentheses (()). For zero errors across every form, stick to letters, digits, underscores, hyphens, and one single dot before .pdf."
             }
           },
           {
@@ -83,15 +83,15 @@
             "name": "Why did myUSCIS reject my file name when it only has letters and a dash?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On macOS, iPhone, and Microsoft Word, typing two hyphens or pasting a title often inserts a Unicode en-dash or em-dash instead of a standard ASCII hyphen (-). Visually they look nearly identical, but the myUSCIS validator flags non-ASCII dashes immediately."
+              "text": "macOS, iOS, and Word often substitute a Unicode en-dash (–) or em-dash (—) when you type or copy-paste text. Delete the dash and retype a standard keyboard hyphen (-) or underscore (_)."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I include an apostrophe or accented letter from my legal name in the PDF filename?",
+            "name": "Can I include an apostrophe or accented letter from my legal name in the filename?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Apostrophes (O'Brien) and accented letters (José, Müller, Nuñez) trigger the Unsupported characters in file name error. Keep your legal spelling inside the form and passport document, but rename the file itself using plain English ASCII letters such as OBrien_I20_Signed.pdf or Jose_Garcia_Passport.pdf."
+              "text": "No. Apostrophes (O'Brien) and accented characters (José, Müller) trigger rejection. Keep your true legal spelling inside the application and documents, and use plain ASCII letters in the filename itself."
             }
           },
           {
@@ -99,7 +99,7 @@
             "name": "Are spaces allowed in USCIS online file names?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard single spaces are listed in official USCIS guidance, but leading spaces, trailing spaces before .pdf, and non-breaking spaces copied from emails or university portals routinely fail validation. Replacing spaces with underscores (_) prevents hidden whitespace errors."
+              "text": "Regular single spaces are permitted, but leading spaces, trailing spaces, and macOS invisible narrow spaces (U+202F) frequently fail validation. Underscores (_) eliminate whitespace bugs completely."
             }
           },
           {
@@ -107,7 +107,7 @@
             "name": "Why do CamScanner and iPhone Files scans fail on myUSCIS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mobile scanning apps auto-generate timestamp filenames containing colons (10:30), square brackets ([1]), slashes, or multiple dots (scan.11.28.2026.pdf). Renaming the file to a clean ASCII name like Passport_Bio_Page.pdf resolves the error immediately."
+              "text": "Scanner apps insert colons (10:30), commas, slashes, or square brackets ([1]) into default filenames. Rename every mobile scan to a clean ASCII name before uploading."
             }
           },
           {
@@ -115,23 +115,23 @@
             "name": "Does renaming my Form I-20 or EAD scan affect USCIS review?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Renaming a PDF file changes only the file label on disk, never the official content, DSO signature, or barcode inside the PDF. Clean descriptive names like LastName_I20_OPT_2026.pdf actually help adjudicating officers locate evidence faster."
+              "text": "Not at all. Renaming alters only the disk label, never the signed content inside the PDF. Clear descriptive names make your file easier for an officer to identify."
             }
           },
           {
             "@type": "Question",
-            "name": "What if my filename is already clean ASCII and myUSCIS still refuses the upload?",
+            "name": "What if my filename is clean ASCII and myUSCIS still refuses the upload?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check four secondary causes: (1) file size exceeding 6 MB on Form I-765 OPT or 12 MB on Form I-130/N-400, (2) owner-level encryption on university-issued Form I-20 PDFs, (3) unsupported file extensions like .heic or .docx, or (4) a stale myUSCIS session requiring a browser refresh."
+              "text": "Verify four other limits: (1) file size under 6 MB (Form I-765) or 12 MB (Form I-130/N-400), (2) no hidden password/owner encryption on Form I-20, (3) accepted extension (PDF/JPG/TIF), and (4) refresh your myUSCIS login session."
             }
           },
           {
             "@type": "Question",
-            "name": "Can Docqly sanitize my USCIS filename without uploading my documents?",
+            "name": "Can Docqly clean my USCIS filename without uploading my files?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Docqly's USCIS PDF Prep Tool runs 100% locally inside your browser memory, strips every blocked character automatically into strict [A-Za-z0-9 ._-()] format, checks for encryption locks, and compresses under 5.75 MB or 11.50 MB with zero bytes uploaded."
+              "text": "Yes. Docqly’s USCIS PDF Prep Tool runs 100% inside your browser RAM with zero server uploads, sanitizing filenames automatically while checking encryption and size limits."
             }
           }
         ]
