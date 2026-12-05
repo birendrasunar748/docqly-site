@@ -456,9 +456,52 @@
             <h3>Does Compressing a File Look Like I Edited It?</h3>
             <p>No. Re-encoding a scan to a smaller file size does not change what the document says, and IRCC&rsquo;s fraud rules target altered content &mdash; cropped pages, white-out boxes, replaced numbers, or digitally rebuilt statements. Compression only reduces image resolution and colour data. That said, do not crop a passport page to remove stamps, and never composite two pages into one to squeeze under a limit; the case officer can tell, and it counts as misrepresentation. If a document genuinely needs more than 4 MB to stay readable, keep the colour original and let the tool optimise the scan rather than the content.</p>
 
+            <h2>Compress a PDF to 5 MB for the IRCC Portal</h2>
+            <p>The IRCC Portal accepts larger files than the older Secure Account. Its per-file limit is <strong>5 MB</strong>, while the IRCC Secure Account (GCKey) and the PR Portal cap at <strong>4 MB</strong>, and the IRCC Web Form caps at <strong>2 MB</strong>. Picking the wrong preset is one of the most common reasons a document that fits one portal is rejected by another.</p>
+            <div class="dq-direct-answer">
+              <p><strong>Direct Answer:</strong> For a 5 MB slot, pick the <strong>Safe under 5 MB</strong> preset, which targets <strong>4.80 MB</strong>. Use it only when the portal you are uploading to states 5 MB; if the page says 4 MB, use the 3.85 MB preset instead.</p>
+            </div>
+
+            <h3>Which preset belongs to which IRCC upload</h3>
+            <div class="dq-table-wrap">
+              <table class="dq-table">
+                <thead>
+                  <tr>
+                    <th>IRCC upload</th>
+                    <th>Published limit</th>
+                    <th>Docqly preset</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Upload"><strong>IRCC Portal</strong></td>
+                    <td data-label="Limit">5 MB per file</td>
+                    <td data-label="Preset">Safe under 5 MB (4.80 MB)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Upload"><strong>Secure Account / GCKey, PR Portal</strong></td>
+                    <td data-label="Limit">4 MB per file</td>
+                    <td data-label="Preset">Safe under 4 MB (3.85 MB)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Upload"><strong>IRCC Web Form</strong></td>
+                    <td data-label="Limit">2 MB per file</td>
+                    <td data-label="Preset">Safe under 2 MB (1.90 MB)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Why the 5 MB preset still targets 4.80 MB</h3>
+            <p>Upload forms usually count 1 MB as 1,048,576 bytes, while a file manager may display the same file as a slightly different number. A file that reads &ldquo;5.0 MB&rdquo; on your desktop can sit a few kilobytes above the portal&rsquo;s ceiling. Calibrating to 4.80 MB leaves room for that rounding and for the portal&rsquo;s own re-check.</p>
+
+            <h3>Do not use 5 MB when the page says 4 MB</h3>
+            <p>The 5 MB preset is not a universal upgrade. If the upload page states 4 MB, a 4.8 MB file is rejected no matter how clean it looks. Read the limit printed next to the upload box, match it to the table above, and only then choose the preset. When the page does not state a limit at all, treat it as 4 MB and stay under 3.85 MB.</p>
+            <p>For the full per-portal breakdown, see <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC PDF Size Limits: 2MB vs 4MB vs 5MB</a>.</p>
+
             <div class="dq-editorial-box">
               <div class="dq-editorial-head">
-                <span>&#10003; Verified against official IRCC documentation &mdash; Last Updated: December 2026</span>
+                <span>&#10003; Verified against official IRCC documentation &mdash; Last Updated: 4 December 2026</span>
               </div>
               <p>Cross-checked against the IRCC instruction guides for the Permanent Residence Portal, the IRCC Secure Account (GCKey), the IRCC Portal, and the IRCC Web Form, including the published per-file limits of 4 MB, 5 MB, and 2 MB, and the guidance on interactive IMM forms.</p>
             </div>
@@ -477,20 +520,28 @@
             <h2>Quick Answers</h2>
             <div class="dq-faq-list">
               <details class="dq-faq-item">
-                <summary>Why did IRCC reject my 3.9 MB or 4.0 MB PDF?</summary>
-                <div class="dq-faq-body"><p>Computers and portals measure megabytes slightly differently. Targeting 3.85 MB for a 4 MB slot (or 1.90 MB for a 2 MB slot) prevents rounding rejections.</p></div>
+                <summary>What is the maximum PDF file size for Canada IRCC uploads?</summary>
+                <div class="dq-faq-body"><p>Canada IRCC enforces a 4 MB per-file limit on the IRCC Secure Account, Permanent Residence Portal, Online Citizenship, and Asylum portals, 5 MB on the IRCC Portal, and 2 MB per file (3.5 MB total across attachments) on the IRCC Web Form.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>Should I compress official IRCC IMM forms (like IMM 5257)?</summary>
-                <div class="dq-faq-body"><p>No. Official IRCC forms with a Validate button use interactive Adobe XFA barcodes. Upload the original saved file directly &mdash; Docqly detects these forms and alerts you first.</p></div>
+                <summary>Why did IRCC reject my 3.9 MB or 4.0 MB PDF file?</summary>
+                <div class="dq-faq-body"><p>Computers and government portals sometimes count megabytes differently (1,048,576 bytes vs 1,000,000 bytes). Targeting 3.85 MB for a 4 MB slot or 1.90 MB for a 2 MB slot keeps your file safely under the limit.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>How do I keep a 30 MB or 40 MB scan crisp under 4 MB?</summary>
-                <div class="dq-faq-body"><p>Open Advanced Settings and turn on Black &amp; White Mode for text documents like bank statements or letters. Use Preview PDF with 2&times; Zoom to check dates and stamps before uploading.</p></div>
+                <summary>Should I compress an official IRCC IMM form like IMM 5257 or IMM 1295?</summary>
+                <div class="dq-faq-body"><p>No. Official IRCC IMM forms with a Validate button use special interactive Adobe XFA barcodes that break if compressed or flattened. Docqly detects these forms automatically and warns you first.</p></div>
               </details>
               <details class="dq-faq-item">
-                <summary>Are my passport or bank statements uploaded anywhere?</summary>
-                <div class="dq-faq-body"><p>No. Everything runs strictly on your device inside your browser. You can even turn on Airplane Mode after this page loads and keep working offline.</p></div>
+                <summary>Are my passport and bank statements uploaded to Docqly servers?</summary>
+                <div class="dq-faq-body"><p>No. All compression happens right inside your browser on your device. You can even turn on Airplane Mode after the page loads and compress your PDF offline.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How can I shrink a 30 MB or 40 MB scan under 4 MB without blurry text?</summary>
+                <div class="dq-faq-body"><p>Pick the Safe under 4 MB preset, open Advanced Settings, and turn on Black &amp; White Mode for text documents like bank statements or letters. Removing color saves 25% to 40% file size so text stays crisp.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>What happens if my PDF is already smaller than the compressed version?</summary>
+                <div class="dq-faq-body"><p>Docqly automatically checks the final size and never gives you a bigger file. If your original PDF is already smaller, we keep it untouched.</p></div>
               </details>
             </div>
           </div>
