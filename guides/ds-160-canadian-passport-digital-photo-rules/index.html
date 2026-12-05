@@ -242,6 +242,7 @@
               <li><a href="#us-ds160-rules">US Visa (DS-160 / DS-260 / DV Lottery) Technical Photo Rules &amp; 20:1 Math</a></li>
               <li><a href="#canada-passport-ircc-rules">Canadian Digital Passport, IRCC PR Portal &amp; Online Permit Specs</a></li>
               <li><a href="#rejection-errors">Why &ldquo;Photo Failed Quality Standards,&rdquo; &ldquo;Exceeds 240 KB,&rdquo; &amp; &ldquo;Overly Compressed&rdquo; Happen</a></li>
+              <li><a href="#ds160-photo-upload">DS-160 Photo Upload: Where to Upload and Why It Fails</a></li>
               <li><a href="#forum-edge-cases">Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</a></li>
               <li><a href="#iphone-heic-conversion">Converting iPhone .HEIC &amp; Android Photos to Clean sRGB .JPG Offline</a></li>
               <li><a href="#calibration-checklist">Zero-Upload Photo Calibration Checklist (Without Breaking Alteration Rules)</a></li>
@@ -251,7 +252,7 @@
 
           <div class="dq-editorial-box">
             <div class="dq-editorial-head">
-              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: 3 December 2026</span>
+              <span>&#10003; Verified against official .gov &amp; .ca documentation &mdash; Last Updated: 4 December 2026</span>
             </div>
             <p>
               Every pixel bound, KB/MB ceiling, compression ratio, and studio requirement in this guide is cross-checked directly against <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">U.S. Department of State Digital Image Requirements</a>, <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/frequently-asked-questions.html" target="_blank" rel="noopener noreferrer">U.S. Visa Photo FAQs</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" target="_blank" rel="noopener noreferrer">Canada.ca Canadian Passport Photo Specifications</a> (updated Nov 25, 2026), <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/permanent-residents/card/photos.html" target="_blank" rel="noopener noreferrer">IRCC Permanent Resident Card Photo Specifications</a>, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/pr-confirmation-portal.html" target="_blank" rel="noopener noreferrer">IRCC PR Confirmation Portal Help</a>, and <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/apply-work-permit.html" target="_blank" rel="noopener noreferrer">IRCC IEC Work Permit Photo Rules</a>.
@@ -411,6 +412,66 @@
             </table>
           </div>
 
+          <h2 id="ds160-photo-upload">DS-160 Photo Upload: Where to Upload and Why It Fails</h2>
+          <p>The photo is not a separate appointment step. When you fill out the DS-160 or DS-1648, the form instructs you to upload your digital image as part of completing the online application. The file is therefore checked <strong>inside the form</strong>, not on your computer &mdash; so a file that looks perfect in your photo gallery can still be refused.</p>
+
+          <ol>
+            <li><strong>Prepare the file first.</strong> Square JPEG, 600&times;600 to 1200&times;1200 px, 24-bit sRGB colour, 240 KB or less, compression ratio 20:1 or less, taken within the last 6 months.</li>
+            <li><strong>Complete the DS-160 up to the photo step.</strong> The form asks for the digital image while you are filling in the application.</li>
+            <li><strong>Select the JPEG.</strong> The form checks the file against the format, pixel, and byte rules before it accepts it.</li>
+            <li><strong>Check the preview.</strong> If your face appears where the photo belongs, the upload worked and you can continue.</li>
+            <li><strong>Save the confirmation page.</strong> This page records the upload result &mdash; see the &ldquo;X&rdquo; rule below.</li>
+          </ol>
+
+          <h3>What the DS-160 upload actually checks</h3>
+          <div class="dq-table-wrap">
+            <table class="dq-table">
+              <thead>
+                <tr>
+                  <th>Check</th>
+                  <th>Official rule</th>
+                  <th>Common failure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Format</strong></td>
+                  <td>JPEG only</td>
+                  <td>PNG or iPhone HEIC renamed to .jpg &mdash; renaming does not convert the file</td>
+                </tr>
+                <tr>
+                  <td><strong>Shape and pixels</strong></td>
+                  <td>Square, 600&times;600 to 1200&times;1200 px</td>
+                  <td>Phone photo at 4:3 or 16:9, or an export below 600 px</td>
+                </tr>
+                <tr>
+                  <td><strong>File size</strong></td>
+                  <td>240 KB or less</td>
+                  <td>Full-resolution phone JPEG at 1.5&ndash;6 MB</td>
+                </tr>
+                <tr>
+                  <td><strong>Compression</strong></td>
+                  <td>Ratio 20:1 or less</td>
+                  <td>File crushed below about 54 KB at 600&times;600 px by a messaging app</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why the upload fails when the file looks fine</h3>
+          <ul>
+            <li><strong>It is not square.</strong> A standard phone portrait is 4:3 or 16:9, so the width never equals the height.</li>
+            <li><strong>The pixels are out of range.</strong> Anything below 600&times;600 or above 1200&times;1200 px is refused, even when the file is small.</li>
+            <li><strong>The file is over 240 KB.</strong> This is the single most common cause.</li>
+            <li><strong>The format is wrong.</strong> Changing a file extension from <code>.png</code> or <code>.heic</code> to <code>.jpg</code> does not change the actual encoding.</li>
+            <li><strong>It was compressed too hard.</strong> A WhatsApp or Messenger copy can fall under the 20:1 limit and get rejected for being overly compressed.</li>
+            <li><strong>The photo itself breaks the composition rules.</strong> A shadow on the background, eyeglasses, a head outside 50%&ndash;69% of the frame, or a filter and retouch all count as &ldquo;photo failed quality standards.&rdquo;</li>
+          </ul>
+
+          <h3>The &ldquo;X&rdquo; on the confirmation page</h3>
+          <p>If the confirmation page shows an <strong>&ldquo;X&rdquo;</strong> in the box where your photo should be, the upload failed. In that case the State Department instructs you to bring one printed photograph that meets the requirements, together with the DS-160 confirmation page, to the U.S. embassy or consulate where you apply. If the confirmation page does show your photo, the upload succeeded and no separate printed photo is required.</p>
+          <p>Do not keep re-uploading the same file. Fix the file first with the <a href="/visa-passport-photo-maker/">Passport Size Photo Maker</a> (square crop, exact pixels, size calibration) or the <a href="/compress-image-exact-kb/">Exact-KB Image Compressor</a> (240 KB target), then run the upload once more.</p>
+
           <h2 id="forum-edge-cases">5. Real Applicant Issues &amp; Forum Edge Cases (Reddit &amp; Visa Communities)</h2>
           <p>Official specification pages list the ideal rules, but real-world upload failures often stem from undocumented portal quirks reported every week across <code>r/usvisascheduling</code>, <code>r/ImmigrationCanada</code>, and <code>r/travel</code>. Here are the six most frequent applicant edge cases and how to handle them safely:</p>
 
@@ -450,35 +511,35 @@
           <div class="dq-faq-list">
             <details class="dq-faq-item">
               <summary>What are the exact pixel and KB limits for a US Visa DS-160 digital photo?</summary>
-              <div class="dq-faq-body"><p>Per <code>travel.state.gov</code>, a DS-160 photo must be a square 1:1 JPEG in 24-bit sRGB color between <code>600&times;600 px</code> and <code>1200&times;1200 px</code>, equal to or under <strong>240 KB</strong>, with a compression ratio no higher than <strong>20:1</strong> (keep above ~55 KB at 600&times;600 px).</p></div>
+              <div class="dq-faq-body"><p>According to the U.S. Department of State (travel.state.gov), a DS-160 digital image must be a square 1:1 JPEG (.jpg) in 24-bit sRGB color, between 600x600 pixels (minimum) and 1200x1200 pixels (maximum), equal to or less than 240 KB, with a compression ratio no greater than 20:1 (roughly 55 KB or higher for a 600x600 px image).</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>Why does DS-160 say &ldquo;Image is overly compressed&rdquo; even when my photo is under 240 KB?</summary>
-              <div class="dq-faq-body"><p>Because <code>600&times;600 &times; 3 bytes = 1,080,000 bytes</code> uncompressed, dividing by the 20:1 maximum ratio sets a minimum safe file size around <strong>54 KB</strong>. Over-compressing your headshot to 30&ndash;45 KB violates the 20:1 ceiling. Aim for 80&ndash;220 KB at <code>600&times;600 px</code>.</p></div>
+              <summary>Why does DS-160 say 'Image is overly compressed' even when my photo is under 240 KB?</summary>
+              <div class="dq-faq-body"><p>The Department of State enforces a maximum 20:1 JPEG compression ratio. For a 600x600 pixel 24-bit RGB image (1,080,000 uncompressed bytes), 20:1 equals 54,000 bytes (~53 KB). Aggressive compressors that crush your portrait to 25 KB or 40 KB violate the 20:1 ratio and trigger instant rejection. Keeping a 600x600 px JPEG between 70 KB and 235 KB passes cleanly.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Why did my Canadian Digital Passport photo get rejected for being too small in KB?</summary>
-              <div class="dq-faq-body"><p>Canada.ca enforces a strict <strong>200 KB minimum</strong> (and 5 MB maximum) for digital passport photos. Sending a studio JPEG over WhatsApp or running a generic compressor often drops it below 200 KB. Keep the original unaltered studio file above 220 KB.</p></div>
+              <div class="dq-faq-body"><p>Unlike the US DS-160 portal (which caps files at 240 KB), Canada.ca requires digital passport photos to fall strictly between 200 KB (minimum) and 5 MB (maximum). If you run a Canadian passport photo through an aggressive generic compressor and drop it to 120 KB, the portal rejects it for falling under the 200 KB floor.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Can I take my own digital photo at home for a Canadian Passport or IRCC PR Card?</summary>
-              <div class="dq-faq-body"><p>No. Both Canadian Digital Passport applications (within 6 months) and IRCC PR Card / PR Confirmation Portal uploads (within 12 months) explicitly require an in-person commercial photographer&rsquo;s digital file along with the studio name, full address, and date taken.</p></div>
+              <div class="dq-faq-body"><p>No. Official Canada.ca specifications state that both Canadian Digital Passport photos (taken within 6 months) and IRCC PR Card / PR Confirmation Portal photos (taken within 12 months) must be taken in person by a commercial photographer or studio—not self-taken selfies or scanned paper prints—and you must supply the studio name, full address, and date taken.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Why does my color photo appear black and white in the IRCC PR Confirmation Portal?</summary>
-              <div class="dq-faq-body"><p>Canada.ca confirms that the PR Confirmation Portal intentionally displays uploaded photos in black and white during preview (&ldquo;This is not a technical issue&rdquo;). Do not convert your studio file to grayscale or re-upload it.</p></div>
+              <div class="dq-faq-body"><p>Canada.ca explicitly documents that the PR Confirmation Portal displays a black-and-white preview of your uploaded photo by design ('This is not a technical issue'). As long as your original file is a valid unaltered color commercial photo between 715x1000 and 2000x2800 px under 4 MB, do not re-upload or convert it to grayscale.</p></div>
             </details>
             <details class="dq-faq-item">
-              <summary>What does an &ldquo;X&rdquo; on my DS-160 confirmation page mean?</summary>
-              <div class="dq-faq-body"><p>An &ldquo;X&rdquo; means the digital photo failed to attach or pass validation on CEAC. Per travel.state.gov, you do not need to refill DS-160&mdash;simply bring one compliant printed 2&times;2 inch color photo to your embassy or consulate interview.</p></div>
+              <summary>What does an 'X' on my DS-160 confirmation page mean?</summary>
+              <div class="dq-faq-body"><p>Per travel.state.gov, if your DS-160 confirmation page shows an 'X' instead of your portrait, the digital upload failed or did not pass CEAC validation. You do not need to redo the entire DS-160 form—simply bring one compliant printed 2x2 inch (51x51 mm) paper photo to your U.S. embassy or consulate interview.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Why do iPhone photos fail to upload on DS-160 and IRCC portals?</summary>
-              <div class="dq-faq-body"><p>iPhones default to Apple&rsquo;s <code>.HEIC</code> format and Display P3 color space, which immigration portals reject. Copy the photo in iOS Photos and paste it into the Files app to create a local <code>.jpeg</code>, or change Camera &rarr; Formats to <em>Most Compatible</em>.</p></div>
+              <div class="dq-faq-body"><p>Modern iPhones shoot in Apple's .HEIC (High Efficiency Image Container) format with Display P3 wide color gamut. Both CEAC (DS-160) and Canada.ca portals reject .HEIC files or misread P3 color profiles. Convert the file to a standard 24-bit sRGB .JPG before uploading, or set iPhone Camera Formats to 'Most Compatible'.</p></div>
             </details>
             <details class="dq-faq-item">
               <summary>Is it legal to use AI background removers or beauty filters on visa and passport photos?</summary>
-              <div class="dq-faq-body"><p>No. Both U.S. and Canadian immigration authorities prohibit AI background replacement, skin smoothing, red-eye software removal, and lighting/contrast filters. Only framing/cropping, proportional pixel resizing, and compliant sRGB JPEG file-size calibration are allowed.</p></div>
+              <div class="dq-faq-body"><p>No. Both travel.state.gov and Canada.ca strictly prohibit digital alteration, background cut-outs, skin smoothing, red-eye software removal, or brightness/contrast retouching. Only technical framing (cropping to exact aspect ratio), proportional dimension scaling, and compliant sRGB JPEG file-size calibration are permitted.</p></div>
             </details>
           </div>
 
