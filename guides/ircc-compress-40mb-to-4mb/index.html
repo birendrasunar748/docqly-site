@@ -249,7 +249,7 @@
 
           <div class="dq-editorial-box">
             <div class="dq-editorial-head">
-              <span>&#10003; Verified against official .ca documentation &mdash; Last Updated: 3 December 2026</span>
+              <span>&#10003; Verified against official .ca documentation &mdash; Last Updated: 6 December 2026</span>
             </div>
             <p>
               Technical parameters verified against <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1123" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1123</a> (Portal File Limits) and <a href="https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1213" target="_blank" rel="noopener noreferrer">IRCC Help Centre #1213</a> (Reducing PDF Size). Applies to IRCC Secure Account (GCKey / Sign-In Partner), Permanent Residence (PR) Portal, Online Citizenship, PGWP, Study Permit, and Visitor Visa applications.
@@ -396,8 +396,9 @@
           </p>
           <ul>
             <li>Upload <strong>Part 1</strong> (official bank summary balance letter + the most recent 3&ndash;4 months of statements, under 3.85 MB) into the primary Proof of Funds slot, with a clean cover note stating <em>&ldquo;Part 1 of 2 &mdash; Continued in Client Information (LOE).&rdquo;</em></li>
-            <li>Combine your short <strong>Letter of Explanation</strong> with <strong>Part 2</strong> (older months or secondary account statements, under 3.85 MB) in the Client Information slot, or submit additional documents cleanly through the <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC Web Form (2 MB per file / 3.5 MB total)</a>.</li>
+            <li>Combine your short <strong>Letter of Explanation</strong> with <strong>Part 2</strong> (older months or secondary account statements, under 3.85 MB) in the Client Information slot using the <a href="/merge-pdf-under-4mb/">Merge PDF Tool</a>, or submit additional documents cleanly through the <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC Web Form (2 MB per file / 3.5 MB total)</a>.</li>
           </ul>
+          <p>For page-order planning across passport pages and bank statements, see <a href="/guides/combine-passport-stamps-bank-statements-under-4mb/">Combine Passport Stamps &amp; Bank Statements Under 4 MB</a>.</p>
 
           <h3>Strategy B: OS-Specific 150 DPI Re-Scan Fallback Steps</h3>
           <p>
@@ -427,7 +428,7 @@
               <li><strong>3. XFA Separation:</strong> Official validated IMM barcode forms uploaded untouched; only scanned supporting packets compressed.</li>
               <li><strong>4. Color Fidelity Verified:</strong> Passports, visas, and colored civil seals kept in RGB color; long black-and-white financial packets in 8-bit grayscale.</li>
               <li><strong>5. 2x Zoom Sharpness Check:</strong> Passport MRZ characters, stamp dates, bank balances, and wet signatures verified legible at 2x magnification.</li>
-              <li><strong>6. Clean ASCII Filename &amp; Metadata Scrubbed:</strong> Simple descriptive filename (e.g., <code>Proof_of_Funds_Bank_Statements_2026.pdf</code>) with hidden scanner/author metadata stripped.</li>
+              <li><strong>6. Clean ASCII Filename &amp; Metadata Scrubbed:</strong> Simple descriptive filename (e.g., <code>Proof_of_Funds_Bank_Statements_2026.pdf</code>) with hidden scanner/author metadata stripped by the compressor, or removed first with the <a href="/remove-pdf-metadata-offline/">Metadata Scrubber</a>.</li>
             </ul>
           </div>
 
