@@ -1,39 +1,48 @@
-# Docqly.com — Zero-Upload Portal PDF Preparation Suite
+# Docqly — Free Offline PDF & Visa Photo Toolkit (Zero Upload)
 
-Static, 100% client-side PDF toolkit for **Canada IRCC (4 MB / 2 MB / 5 MB)**, **U.S. NVC CEAC (2 MB + Invalid Image Fix)**, **USCIS Online Filing (6 MB / 12 MB + Filename Cleaner)**, and **Offline PDF Flattening**. Hosted on Cloudflare Pages with zero server uploads.
+**Live Website:** [https://docqly.com](https://docqly.com/)
 
----
-
-## Mandatory Guide Layout Standard (Permanent Rule for All Current & Future Guides)
-
-Every existing guide (`/guides/...`) and every future guide/post (**G4, G6–G12**, etc.) **MUST** follow this exact top-to-bottom conversion layout without exception:
-
-1. **H1 Title + Short 1-Line Subtitle** (`.dq-page-hero` with `<h1>` + `<p class="dq-guide-sub">`)
-2. **Direct Answer Box** (`.dq-direct-answer` — immediate fact-first summary)
-3. **Primary Launch Tool Card (`.dq-launch-card`) — IMMEDIATELY BELOW Direct Answer and BEFORE Jump to Section!**
-   - Must use **simple, high-converting, jargon-free human English** (no `ArrayBuffer`, `Blob`, `pdf.js`, `AcroForm`, `Binary MiB` in CTA copy):
-     - **IRCC guides:** `"Fix Your IRCC PDF Under 4 MB Now"` / `"Free & private — files stay on your device, no upload."` / Button: `"Launch IRCC Compressor →"` (`/ircc-pdf-compressor-4mb/`)
-     - **NVC CEAC guides:** `"Fix NVC CEAC 2 MB & Invalid Image Error Now"` / `"Flattens & shrinks Form I-864 privately on your device."` / Button: `"Launch NVC CEAC Fixer →"` (`/nvc-ceac-pdf-fixer-2mb/`)
-     - **USCIS guides:** `"Check & Shrink Your USCIS PDF Now"` / `"Auto-fixes filenames & compresses under 6 MB / 12 MB privately."` / Button: `"Launch USCIS PDF Tool →"` (`/uscis-pdf-prep-tool/`)
-     - **Flatten / General guides:** `"Flatten Your Fillable PDF Offline Now"` / `"Locks form answers permanently on your device — zero upload."` / Button: `"Launch Offline Flattener →"` (`/flatten-pdf-offline/`)
-4. **Jump to Section Table of Contents** (`<nav class="dq-toc">`)
-5. **Editorial Verification Box** (`.dq-editorial-box` with official `.gov` / `.ca` links & last-updated date)
-6. **Deep Problem-Solving Guide (1,600–2,100+ words)**
-   - Short scannable 2–3 line paragraphs (zero AI fluff)
-   - At least 2 responsive comparison/data tables (`.dq-table.dq-table-responsive`)
-   - 1–2 original optimized `.webp` diagrams in `/assets/images/` (`1200×675`, 40–120 KB)
-   - 1 mid-article `.dq-cta-banner` (`"Open Free Tool →"`)
-7. **FAQs Section** (`.dq-faq-list` matching `FAQPage` JSON-LD)
-8. **Bottom Launch Tool Card (`.dq-launch-card.dq-launch-card-bottom`) — IMMEDIATELY AFTER FAQs**
-9. **Related Live Tools & Official Portal Guides** (`.dq-related-grid`)
-
-### Guides Hub (`/guides/index.html`) Rule
-- Always keep the **Quick Tool Launch Strip** (`.dq-quick-launch-strip`) right inside the top hero above the diagnostic table so visitors can jump directly to any of the 4 live tools in one tap.
+**Docqly** is a 100% browser-based, zero-upload document preparation toolkit built for **Canada IRCC**, **U.S. NVC CEAC**, **USCIS Online Filing**, and **U.S. Visa / Green Card (DS-160 & EDV Lottery)** submissions. Every PDF and portrait photo is processed strictly in local browser memory — **0 bytes uploaded**, **no signup**, and **Airplane Mode safe**.
 
 ---
 
-## Global Site Standards
+## Live Client-Side Tools (8 Zero-Upload Utilities)
 
-- **Uniform 6-Item Header Navigation (All Pages):** `IRCC 4MB` | `NVC 2MB` | `USCIS` | `Flatten` | `Merge 4MB` | `Guides` (`Guides` always LAST RIGHT).
-- **Zero-Upload Privacy:** All PDF processing runs strictly on-device in browser memory.
-- **Cache-Busting:** Bump `?v=X.Y` on all `/assets/css/*` and `/assets/js/*` references across every HTML page whenever CSS or JS changes (`v6.0` active). `_headers` serves `/assets/*` with `Cache-Control: public, max-age=300, must-revalidate`.
+| Tool | Live URL | Key Capabilities |
+| :--- | :--- | :--- |
+| **T1 — IRCC & Exact-KB PDF Compressor** | [docqly.com/ircc-pdf-compressor-4mb/](https://docqly.com/ircc-pdf-compressor-4mb/) | Safe 4 MB (3.85 MB), 2000 KB (2 MB), 400 KB, 300 KB, 200 KB, and 100 KB presets + selectable `100 DPI / 150 DPI` mode + Adobe XFA guard |
+| **T2 — NVC CEAC 2 MB & Image Fixer** | [docqly.com/nvc-ceac-pdf-fixer-2mb/](https://docqly.com/nvc-ceac-pdf-fixer-2mb/) | Fixes CEAC *"Invalid Image Detected"* on Form I-864 & civil scans, targets safe `< 1.90 MB` sRGB PDF |
+| **T3 — USCIS PDF Prep Tool** | [docqly.com/uscis-pdf-prep-tool/](https://docqly.com/uscis-pdf-prep-tool/) | Safe 6 MB (OPT) & 12 MB targets, encryption check, and USCIS `[A-Za-z0-9 ._-()]` filename sanitizer |
+| **T4 — Offline PDF Flattener (Single & Batch)** | [docqly.com/flatten-pdf-offline/](https://docqly.com/flatten-pdf-offline/) | Lock fillable PDFs & batch flatten multiple forms offline without Adobe Acrobat Pro + PDF XFA detector |
+| **T5 — Merge PDFs & Photos Under 4 MB** | [docqly.com/merge-pdf-under-4mb/](https://docqly.com/merge-pdf-under-4mb/) | Combine passport stamps, JPG/PNG scans, and bank statements into one compressed PDF under 4 MB / 2 MB / 6 MB |
+| **T6 — Visa & Passport Photo Maker** | [docqly.com/visa-passport-photo-maker/](https://docqly.com/visa-passport-photo-maker/) | US Visa DS-160 & US Green Card / EDV Lottery (`600×600 px, ≤ 240 KB`), Canada Passport (`5:7, 200 KB–5 MB`), IRCC PR Portal |
+| **T7 — Exact-KB Image Compressor** | [docqly.com/compress-image-exact-kb/](https://docqly.com/compress-image-exact-kb/) | Hit exact `20 KB`, `50 KB`, `100 KB`, `200 KB`, or `240 KB` image caps offline |
+| **T8 — Offline PDF Metadata Remover** | [docqly.com/remove-pdf-metadata-offline/](https://docqly.com/remove-pdf-metadata-offline/) | Strip hidden author tags, software info, and XMP metadata privately on-device |
+
+---
+
+## Verified Immigration Portal Guides (12 Guides)
+
+Browse all guides at [https://docqly.com/guides/](https://docqly.com/guides/):
+
+- [Compress a 40 MB Scanned PDF Under 4 MB for IRCC](https://docqly.com/guides/ircc-compress-40mb-to-4mb/)
+- [IRCC File Size Limits: 2 MB vs 4 MB vs 5 MB Rules](https://docqly.com/guides/ircc-file-size-limits-2mb-4mb-5mb/)
+- [Fix NVC CEAC "Invalid Image Detected" on Form I-864](https://docqly.com/guides/nvc-ceac-invalid-image-detected-i864-fix/)
+- [Why Government Portals Reject Fillable PDFs](https://docqly.com/guides/why-government-portals-reject-fillable-pdfs/)
+- [USCIS Online Filing PDF Rules: 6 MB vs 12 MB & Filenames](https://docqly.com/guides/uscis-pdf-upload-requirements-6mb-12mb/)
+- [Combine Passport Stamps & Bank Statements Under 4 MB](https://docqly.com/guides/combine-passport-stamps-bank-statements-under-4mb/)
+- [Fix USCIS "Unsupported Characters in File Name" Error](https://docqly.com/guides/uscis-unsupported-characters-in-file-name-fix/)
+- [Flatten PDF vs. Print to PDF for Government Portals](https://docqly.com/guides/flatten-pdf-vs-print-to-pdf/)
+- [US DS-160 & Canadian Passport Digital Photo Rules](https://docqly.com/guides/ds-160-canadian-passport-digital-photo-rules/)
+- [Best DPI for Scanning Immigration Documents](https://docqly.com/guides/best-dpi-scanning-immigration-documents/)
+- [Grayscale vs. Color Scan PDF File Size Guide](https://docqly.com/guides/grayscale-vs-color-scan-pdf-size/)
+- [Are Free Online PDF Compressors Safe for Passports?](https://docqly.com/guides/are-free-online-pdf-compressors-safe-for-passports/)
+
+---
+
+## Architecture & Privacy Principles
+
+- **Pure Vanilla Stack:** Static HTML + CSS + JavaScript deployed on Cloudflare Pages (`v6.8`).
+- **Zero-Upload Guarantee:** All PDF rendering, flattening, merging, metadata scrubbing, and canvas photo cropping run strictly inside local browser memory.
+- **No Tracking of Documents:** Files never leave the user's device; tools continue working offline in Airplane Mode once loaded.
+- **Project Standards:** See `PROJECT_MEMORY.md` for repository execution rules, official portal limit calibrations, and editorial E-E-A-T standards.
