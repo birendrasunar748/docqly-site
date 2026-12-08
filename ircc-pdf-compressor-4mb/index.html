@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.8">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,7 +49,8 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
           "100% On-Device Browser Processing (0 Bytes Uploaded — Works Offline)",
-          "Safe 4 MB, 2 MB Web Form, and 5 MB IRCC Portal Presets",
+          "Exact-KB PDF Presets: 100 KB, 200 KB, 300 KB, 400 KB, 2000 KB (2 MB), and 4 MB",
+          "Selectable 100 DPI / 150 DPI PDF Converter Mode",
           "Automatic Official IRCC IMM Form Protection",
           "Built-In Demo File and 2x Zoom Preview"
         ]
@@ -103,6 +104,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Docqly automatically checks the final size and never gives you a bigger file. If your original PDF is already smaller, we keep it untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I reduce a PDF file size below 100 KB offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the 100 KB preset (which automatically activates 100 DPI mode), open Advanced Settings, and turn on Black & White Mode for text documents. Everything runs offline in your browser with zero uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use the 100 DPI vs 150 DPI PDF converter mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use 150 DPI for crisp passport stamps, seals, and multi-page IRCC 2000 KB (2 MB) or 4 MB uploads. Switch to 100 DPI when you need ultra-compact 100 KB to 400 KB PDFs for strict portal forms."
             }
           }
         ]
@@ -168,24 +185,32 @@
       <div class="dq-container">
         <div class="dq-tool-shell-wrap">
           <div id="dq-tool-root" class="dq-tool-card-shell" data-tool="ircc" data-default-preset="ircc-4mb">
-            <!-- Clean Portal Presets -->
-            <div class="dq-preset-group" role="group" aria-label="Choose IRCC size limit">
-              <div class="dq-presets">
+            <!-- Clean Portal & Exact-KB Presets -->
+            <div class="dq-preset-group" role="group" aria-label="Choose IRCC or Exact-KB PDF size limit">
+              <div class="dq-presets dq-presets-6">
                 <button type="button" class="dq-preset-btn is-active" data-preset="ircc-4mb" aria-pressed="true">
-                  <span class="dq-preset-title">Safe under 4 MB</span>
-                  <span class="dq-preset-sub">Targets 3.85 MB &middot; GCKey</span>
+                  <span class="dq-preset-title">4 MB</span>
+                  <span class="dq-preset-sub">3.85 MB &middot; GCKey</span>
                 </button>
                 <button type="button" class="dq-preset-btn" data-preset="ircc-2mb" aria-pressed="false">
-                  <span class="dq-preset-title">Safe under 2 MB</span>
-                  <span class="dq-preset-sub">Targets 1.90 MB &middot; Web Form</span>
+                  <span class="dq-preset-title">2000 KB</span>
+                  <span class="dq-preset-sub">2 MB &middot; Web Form</span>
                 </button>
-                <button type="button" class="dq-preset-btn" data-preset="ircc-5mb" aria-pressed="false">
-                  <span class="dq-preset-title">Safe under 5 MB</span>
-                  <span class="dq-preset-sub">Targets 4.80 MB &middot; Portal</span>
+                <button type="button" class="dq-preset-btn" data-preset="pdf-400kb" aria-pressed="false">
+                  <span class="dq-preset-title">400 KB</span>
+                  <span class="dq-preset-sub">Exact KB Cap</span>
                 </button>
-                <button type="button" class="dq-preset-btn" data-preset="ceac-1mb" aria-pressed="false">
-                  <span class="dq-preset-title">Under 1 MB</span>
-                  <span class="dq-preset-sub">Targets 950 KB &middot; Compact</span>
+                <button type="button" class="dq-preset-btn" data-preset="pdf-300kb" aria-pressed="false">
+                  <span class="dq-preset-title">300 KB</span>
+                  <span class="dq-preset-sub">Exact KB Cap</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="pdf-200kb" aria-pressed="false">
+                  <span class="dq-preset-title">200 KB</span>
+                  <span class="dq-preset-sub">100 DPI Mode</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="pdf-100kb" aria-pressed="false">
+                  <span class="dq-preset-title">100 KB</span>
+                  <span class="dq-preset-sub">100 DPI Mode</span>
                 </button>
               </div>
             </div>
@@ -306,8 +331,17 @@
                   </div>
 
                   <div class="dq-custom-inline">
+                    <label for="dq-opt-dpi">PDF Resolution (DPI):</label>
+                    <select id="dq-opt-dpi" aria-label="PDF resolution DPI mode">
+                      <option value="auto" selected>Auto (Smart DPI)</option>
+                      <option value="150">150 DPI (Crisp Stamps &amp; Text)</option>
+                      <option value="100">100 DPI (Ultra-Compact / Under 100 KB)</option>
+                    </select>
+                  </div>
+
+                  <div class="dq-custom-inline">
                     <label for="dq-custom-value">Custom Size Limit:</label>
-                    <input id="dq-custom-value" type="number" min="0.2" max="500" step="0.1" placeholder="e.g. 3.5" aria-label="Custom size value">
+                    <input id="dq-custom-value" type="number" min="0.1" max="500" step="0.1" placeholder="e.g. 5 or 100" aria-label="Custom size value">
                     <select id="dq-custom-unit" aria-label="Size unit">
                       <option value="MB" selected>MB</option>
                       <option value="KB">KB</option>
@@ -509,6 +543,9 @@
             <h3>Why the 5 MB preset still targets 4.80 MB</h3>
             <p>Upload forms usually count 1 MB as 1,048,576 bytes, while a file manager may display the same file as a slightly different number. A file that reads &ldquo;5.0 MB&rdquo; on your desktop can sit a few kilobytes above the portal&rsquo;s ceiling. Calibrating to 4.80 MB leaves room for that rounding and for the portal&rsquo;s own re-check.</p>
 
+            <h3>Reduce PDF File Size Below 100 KB Offline (100 DPI vs. 150 DPI Converter)</h3>
+            <p>Need to <strong>reduce a PDF file size below 100 KB offline</strong> for strict university, scholarship, or government web forms? Pick the <strong>100 KB</strong>, <strong>200 KB</strong>, <strong>300 KB</strong>, or <strong>400 KB</strong> exact-KB preset above, or switch the built-in <strong>PDF 100 DPI converter</strong> mode inside Advanced Settings. Choosing <strong>100 DPI</strong> with Black &amp; White Mode shrinks single-page letters, certificates, and receipts cleanly below 100 KB on your device, while <strong>150 DPI</strong> preserves sharp passport stamps for IRCC 2000 KB (2 MB) and 4 MB uploads.</p>
+
             <h3>Do not use 5 MB when the page says 4 MB</h3>
             <p>The 5 MB preset is not a universal upgrade. If the upload page states 4 MB, a 4.8 MB file is rejected no matter how clean it looks. Read the limit printed next to the upload box, match it to the table above, and only then choose the preset. When the page does not state a limit at all, treat it as 4 MB and stay under 3.85 MB.</p>
             <p>For the full per-portal breakdown, see <a href="/guides/ircc-file-size-limits-2mb-4mb-5mb/">IRCC PDF Size Limits: 2MB vs 4MB vs 5MB</a>.</p>
@@ -556,6 +593,14 @@
               <details class="dq-faq-item">
                 <summary>What happens if my PDF is already smaller than the compressed version?</summary>
                 <div class="dq-faq-body"><p>Docqly automatically checks the final size and never gives you a bigger file. If your original PDF is already smaller, we keep it untouched.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How can I reduce a PDF file size below 100 KB offline?</summary>
+                <div class="dq-faq-body"><p>Select the 100 KB preset (which automatically activates 100 DPI mode), open Advanced Settings, and turn on Black &amp; White Mode for text documents. Everything runs offline in your browser with zero uploads.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>When should I use the 100 DPI vs 150 DPI PDF converter mode?</summary>
+                <div class="dq-faq-body"><p>Use 150 DPI for crisp passport stamps, seals, and multi-page IRCC 2000 KB (2 MB) or 4 MB uploads. Switch to 100 DPI when you need ultra-compact 100 KB to 400 KB PDFs for strict portal forms.</p></div>
               </details>
             </div>
           </div>
@@ -633,14 +678,14 @@
       </div>
       <div class="dq-footer-bottom">
         <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
-        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly on your device.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed strictly on your device.</p>
       </div>
     </div>
   </footer>
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=6.7" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=6.7" defer></script>
+  <script src="/assets/js/site.js?v=6.8" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=6.8" defer></script>
 </body>
 </html>

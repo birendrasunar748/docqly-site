@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Passport Photo Maker &amp; Editor (2x2, DS-160) Free | Docqly</title>
-  <meta name="description" content="Free passport photo maker and editor: convert any picture to a 2x2 in (600x600 px) US DS-160 photo or a 5:7 Canada passport photo. Runs in your browser, no upload.">
+  <meta name="description" content="Free passport photo maker &amp; editor: resize US DS-160 &amp; Green Card / EDV Lottery (600x600, &le;240KB) or Canada 5:7 photos offline. Zero upload.">
   <link rel="canonical" href="https://docqly.com/visa-passport-photo-maker/">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1D4ED8">
@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.8">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,6 +50,7 @@
         "featureList": [
           "2x2 Inch Passport Photo Maker (600x600 px = 2 in at 300 DPI)",
           "US Visa DS-160 / DS-260 Square Crop (600x600 to 1200x1200 px, sRGB JPEG <= 235 KB)",
+          "US Green Card / EDV Lottery Photo Preset (600x600 px, <= 240 KB sRGB JPEG)",
           "Canada Digital Passport Photo (5:7 Ratio, 200 KB to 5 MB Minimum Floor Guard)",
           "Canada IRCC PR Portal Photo (715x1000 to 2000x2800 px, <= 4 MB)",
           "100% On-Device Canvas Processing (Zero Server Upload — Works Offline)"
@@ -129,6 +130,14 @@
               "@type": "Answer",
               "text": "Yes. You can crop to the exact frame, scale your head into the required 50%–69% band, resize to the portal’s pixel dimensions, and compress the JPEG to its KB limit — all inside your browser with zero uploads. It does not generate a new face, paint a background, or retouch skin, because those edits are banned for DS-160 and Canadian passport photos."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I resize a photo for EDV Lottery / US Green Card to 600x600 under 240 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select the US Green Card / EDV preset, frame your head inside the 50%–69% oval guide, and click Create Portal-Ready Photo. Docqly exports an exact 600x600 px 24-bit sRGB JPEG under 240 KB offline on your device."
+            }
           }
         ]
       }
@@ -194,10 +203,14 @@
         <div class="dq-tool-shell-wrap">
           <div id="dq-tool-root" class="dq-tool-card-shell" data-tool="visa-photo">
             <div class="dq-preset-group" role="group" aria-label="Choose official photo preset">
-              <div class="dq-presets dq-presets-3">
+              <div class="dq-presets">
                 <button type="button" class="dq-preset-btn is-active" data-preset="us-ds160" aria-pressed="true">
                   <span class="dq-preset-title">US Visa (DS-160)</span>
                   <span class="dq-preset-sub">600&times;600 &middot; &le; 235 KB sRGB</span>
+                </button>
+                <button type="button" class="dq-preset-btn" data-preset="us-edv" aria-pressed="false">
+                  <span class="dq-preset-title">US Green Card / EDV</span>
+                  <span class="dq-preset-sub">600&times;600 &middot; &le; 240 KB Lottery</span>
                 </button>
                 <button type="button" class="dq-preset-btn" data-preset="ca-passport" aria-pressed="false">
                   <span class="dq-preset-title">Canada Passport</span>
@@ -302,8 +315,8 @@
                   <div class="dq-option-list">
                     <div id="dq-ds160-size-row" class="dq-check-row" style="justify-content: space-between; align-items: center;">
                       <div>
-                        <span class="dq-check-title">DS-160 Output Resolution</span>
-                        <span class="dq-check-desc">600&times;600 px is the State Department standard (also required for DV Lottery). 1200&times;1200 px is the maximum allowed.</span>
+                        <span class="dq-check-title">DS-160 &amp; EDV Output Resolution</span>
+                        <span class="dq-check-desc">600&times;600 px is the State Department standard for DS-160 and US Green Card / EDV Lottery (DV). 1200&times;1200 px is the maximum allowed.</span>
                       </div>
                       <select id="dq-opt-ds160-px" aria-label="Choose DS-160 output resolution" style="min-height: 38px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--dq-border-strong); font-weight: 600;">
                         <option value="600" selected>600 &times; 600 px</option>
@@ -494,6 +507,9 @@
               <li><strong>Download the sRGB JPEG</strong> and re-open it to confirm dimensions and file size before uploading to the portal.</li>
             </ol>
 
+            <h3>How to Resize a Photo for EDV Lottery / US Green Card (600&times;600 px)</h3>
+            <p>Applying for the Diversity Visa program and need a <strong>green card resize 600x600</strong> photo? Select the <strong>US Green Card / EDV</strong> preset above to <strong>resize your photo for EDV</strong> to an exact <code>600&times;600 px</code> 24-bit sRGB JPEG under <strong>240 KB</strong> (calibrated safely at &le; 235 KB with a &le; 20:1 compression ratio guard). All cropping happens strictly inside your browser so your portrait never touches a third-party server.</p>
+
             <h3>Common Mistakes That Trigger Rejection</h3>
             <ul>
               <li><strong>iPhone HEIC photos</strong> — convert to JPG first; many portals reject HEIC outright.</li>
@@ -587,6 +603,10 @@
                 <summary>Can I use this as a passport photo editor?</summary>
                 <div class="dq-faq-body"><p>Yes. You can crop to the exact frame, scale your head into the required 50%–69% band, resize to the portal&rsquo;s pixel dimensions, and compress the JPEG to its KB limit — all inside your browser with zero uploads. It does not generate a new face, paint a background, or retouch skin, because those edits are banned for DS-160 and Canadian passport photos.</p></div>
               </details>
+              <details class="dq-faq-item">
+                <summary>How do I resize a photo for EDV Lottery / US Green Card to 600x600 under 240 KB?</summary>
+                <div class="dq-faq-body"><p>Select the US Green Card / EDV preset, frame your head inside the 50%–69% oval guide, and click Create Portal-Ready Photo. Docqly exports an exact 600x600 px 24-bit sRGB JPEG under 240 KB offline on your device.</p></div>
+              </details>
             </div>
           </div>
         </div>
@@ -649,7 +669,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=6.7" defer></script>
-  <script src="/assets/js/photo-engine.js?v=6.7" defer></script>
+  <script src="/assets/js/site.js?v=6.8" defer></script>
+  <script src="/assets/js/photo-engine.js?v=6.8" defer></script>
 </body>
 </html>

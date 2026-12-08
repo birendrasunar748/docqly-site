@@ -19,8 +19,12 @@
 
   var PRESET_DEFS = {
     'ircc-4mb': { label: 'Safe under 4 MB', portalHardBytes: 4000000, targetBytes: 3850000, mode: 'compress', forceRebuild: false },
-    'ircc-2mb': { label: 'Safe under 2 MB', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: false },
+    'ircc-2mb': { label: 'Safe under 2 MB (2000 KB)', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: false },
     'ircc-5mb': { label: 'Safe under 5 MB', portalHardBytes: 5000000, targetBytes: 4800000, mode: 'compress', forceRebuild: false },
+    'pdf-400kb': { label: 'Under 400 KB', portalHardBytes: 400000, targetBytes: 384000, mode: 'compress', forceRebuild: false },
+    'pdf-300kb': { label: 'Under 300 KB', portalHardBytes: 300000, targetBytes: 288000, mode: 'compress', forceRebuild: false },
+    'pdf-200kb': { label: 'Under 200 KB (100 DPI)', portalHardBytes: 200000, targetBytes: 192000, mode: 'compress', forceRebuild: false, defaultDpi: '100' },
+    'pdf-100kb': { label: 'Under 100 KB (100 DPI)', portalHardBytes: 100000, targetBytes: 96000, mode: 'compress', forceRebuild: false, defaultDpi: '100' },
     'ceac-2mb': { label: 'Safe under 2 MB + Image Fix', portalHardBytes: 2000000, targetBytes: 1900000, mode: 'compress', forceRebuild: true },
     'ceac-1mb': { label: 'Safe under 1 MB + Image Fix', portalHardBytes: 1000000, targetBytes: 940000, mode: 'compress', forceRebuild: true },
     'ceac-500kb': { label: 'Under 500 KB (Single Page)', portalHardBytes: 500000, targetBytes: 470000, mode: 'compress', forceRebuild: true },
@@ -63,7 +67,9 @@
     previewLoaded: false,
     isProcessing: false,
     cancelRequested: false,
-    totalLocalBytes: 0
+    totalLocalBytes: 0,
+    batchFiles: [],
+    batchResults: []
   };
 
   function $(id) {
@@ -211,6 +217,14 @@
       URL.revokeObjectURL(state.outputBlobUrl);
       state.outputBlobUrl = null;
     }
+    if (state.batchResults && state.batchResults.length) {
+      state.batchResults.forEach(function (item) {
+        if (item && item.url) URL.revokeObjectURL(item.url);
+      });
+      state.batchResults = [];
+    }
+    var batchBox = $('dq-batch-results');
+    if (batchBox) batchBox.remove();
     if (state.previewPdfDoc) {
       try { state.previewPdfDoc.destroy(); } catch (e) {}
       state.previewPdfDoc = null;
@@ -258,7 +272,7 @@
     var actionBtn = $('dq-sticky-action-btn');
     var dlLink = $('dq-sticky-download-btn');
 
-    if (!state.file) {
+    if (!state.file && (!state.batchFiles || state.batchFiles.length < 2)) {
       bar.classList.remove('is-visible');
       document.body.classList.remove('dq-has-sticky-bar');
       return;
@@ -267,20 +281,38 @@
     bar.classList.add('is-visible');
     document.body.classList.add('dq-has-sticky-bar');
 
+    if (state.batchResults && state.batchResults.length > 0) {
+      statusEl.textContent = 'Batch ready (' + state.batchResults.length + ' PDFs)';
+      var batchOutBytes = state.batchResults.reduce(function (acc, item) { return acc + (item.outputSize || 0); }, 0);
+      sizeEl.textContent = formatBytesExact(batchOutBytes);
+      actionBtn.style.display = 'none';
+      dlLink.style.display = 'inline-flex';
+      dlLink.href = '#dq-batch-results';
+      dlLink.removeAttribute('download');
+      dlLink.textContent = 'View Downloads';
+      return;
+    }
+
     if (state.outputBlobUrl && state.outputBytes) {
       statusEl.textContent = 'Ready to save';
       sizeEl.textContent = formatBytesExact(state.outputBytes.length);
       actionBtn.style.display = 'none';
       dlLink.style.display = 'inline-flex';
+      dlLink.textContent = 'Download PDF';
       dlLink.href = state.outputBlobUrl;
       dlLink.download = state.outputFilename;
     } else {
       dlLink.style.display = 'none';
       actionBtn.style.display = 'inline-flex';
       var toolDef = TOOL_DEFAULTS[state.toolId] || TOOL_DEFAULTS.ircc;
-      actionBtn.textContent = toolDef.stickyCta;
+      actionBtn.textContent = state.batchFiles.length > 1 ? 'Flatten All (' + state.batchFiles.length + ')' : toolDef.stickyCta;
       statusEl.textContent = state.isProcessing ? 'Working on your device...' : state.preset.label;
-      sizeEl.textContent = formatBytes(state.file.size) + (state.pageCount ? ' • ' + state.pageCount + 'p' : '');
+      if (state.batchFiles.length > 1) {
+        var bTotal = state.batchFiles.reduce(function (acc, f) { return acc + f.size; }, 0);
+        sizeEl.textContent = state.batchFiles.length + ' PDFs • ' + formatBytes(bTotal);
+      } else {
+        sizeEl.textContent = formatBytes(state.file.size) + (state.pageCount ? ' • ' + state.pageCount + 'p' : '');
+      }
       var mainBtn = $('dq-compress-btn');
       actionBtn.disabled = mainBtn ? mainBtn.disabled : true;
     }
@@ -290,6 +322,12 @@
     var btn = $('dq-compress-btn');
     if (!btn) return;
     var toolDef = TOOL_DEFAULTS[state.toolId] || TOOL_DEFAULTS.ircc;
+    if (state.batchFiles && state.batchFiles.length > 1) {
+      btn.textContent = state.isProcessing ? 'Working...' : ('Flatten ' + state.batchFiles.length + ' PDFs Now');
+      btn.disabled = state.isProcessing;
+      syncStickyBar();
+      return;
+    }
     btn.textContent = state.isProcessing ? 'Working...' : toolDef.cta;
 
     if (!state.file || state.isProcessing || state.isEncrypted) {
@@ -408,7 +446,68 @@
     updatePrimaryButtonState();
   }
 
+  async function inspectBatchFiles(fileList) {
+    showError('');
+    revokeOutputResources();
+    revokeOriginalDoc();
+    state.file = null;
+    state.inputBytes = null;
+    state.outputBytes = null;
+    state.isEncrypted = false;
+    state.isXfa = false;
+    state.batchFiles = [];
+    if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
+    if ($('dq-live-preview')) $('dq-live-preview').setAttribute('hidden', '');
+    if ($('dq-xfa-alert')) $('dq-xfa-alert').classList.remove('is-visible');
+    if ($('dq-lock-alert')) $('dq-lock-alert').classList.remove('is-visible');
+    hideProgress();
+
+    var pdfs = [];
+    for (var i = 0; i < fileList.length; i++) {
+      var f = fileList[i];
+      if (f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) {
+        pdfs.push(f);
+      }
+    }
+    if (!pdfs.length) {
+      showError('Please choose PDF files (.pdf).');
+      return;
+    }
+    if (pdfs.length === 1) {
+      await inspectFile(pdfs[0]);
+      return;
+    }
+
+    try {
+      await ensurePdfLibsLoaded();
+    } catch (libErr) {
+      showError(libErr.message);
+      return;
+    }
+
+    state.batchFiles = pdfs;
+    var totalBytes = pdfs.reduce(function (acc, item) { return acc + item.size; }, 0);
+    state.totalLocalBytes += totalBytes;
+
+    var nameEl = $('dq-file-name');
+    var statsEl = $('dq-file-stats');
+    var readyLine = $('dq-ready-status');
+    var localBytesEl = $('dq-proof-bytes-local');
+    if (nameEl) nameEl.textContent = pdfs.length + ' PDFs selected (Batch Flatten)';
+    if (statsEl) statsEl.textContent = formatBytes(totalBytes) + ' total → ' + state.preset.label;
+    if (readyLine) {
+      readyLine.style.display = 'inline-flex';
+      readyLine.textContent = '✓ Ready to batch flatten ' + pdfs.length + ' PDFs offline';
+    }
+    if (localBytesEl) localBytesEl.textContent = formatBytesExact(state.totalLocalBytes) + ' on your device';
+
+    $('dq-workspace').classList.add('is-visible');
+    updatePrimaryButtonState();
+  }
+
   async function inspectFile(file) {
+    state.batchFiles = [];
     showError('');
     revokeOutputResources();
     revokeOriginalDoc();
@@ -753,11 +852,21 @@
     return uniq;
   }
 
-  async function calibrateWithSampling(pdfJsDoc, pageCount, targetBytes, grayscale) {
+  async function calibrateWithSampling(pdfJsDoc, pageCount, targetBytes, grayscale, dpiMode) {
     var samplePages = pickSamplePages(pageCount);
     var calibrationBudget = Math.floor(targetBytes * 0.93);
     var scaleTiers = [2.0, 1.65, 1.35, 1.1, 0.88, 0.7];
     var minQ = 0.36;
+    if (dpiMode === '100') {
+      scaleTiers = [1.39, 1.15, 0.95, 0.78, 0.62, 0.50];
+      minQ = 0.26;
+    } else if (dpiMode === '150') {
+      scaleTiers = [2.08, 1.65, 1.35, 1.1, 0.88, 0.7];
+      minQ = 0.34;
+    } else if (targetBytes <= 400000) {
+      scaleTiers = [1.55, 1.35, 1.1, 0.88, 0.7, 0.55];
+      minQ = 0.26;
+    }
     var maxQ = 0.88;
     var chosenScale = scaleTiers[scaleTiers.length - 1];
     var chosenQuality = minQ;
@@ -837,7 +946,171 @@
     return await outDoc.save({ useObjectStreams: true });
   }
 
+  async function runBatchFlatten() {
+    if (!state.batchFiles || state.batchFiles.length < 2 || state.isProcessing) return;
+
+    state.isProcessing = true;
+    state.cancelRequested = false;
+    revokeOutputResources();
+    showError('');
+    if ($('dq-result-panel')) $('dq-result-panel').classList.remove('is-visible');
+    if ($('dq-preview-box')) $('dq-preview-box').setAttribute('hidden', '');
+    $('dq-compress-btn').disabled = true;
+    if ($('dq-cancel-btn')) $('dq-cancel-btn').style.display = 'inline-flex';
+    updatePrimaryButtonState();
+
+    var grayscale = $('dq-opt-grayscale') ? $('dq-opt-grayscale').checked : false;
+    var stripMetadata = $('dq-opt-metadata') ? $('dq-opt-metadata').checked : true;
+    var useSanitizedName = $('dq-opt-sanitize') ? $('dq-opt-sanitize').checked : true;
+    var dpiMode = $('dq-opt-dpi') ? $('dq-opt-dpi').value : 'auto';
+    var results = [];
+    var skipped = [];
+
+    try {
+      await ensurePdfLibsLoaded();
+      var totalFiles = state.batchFiles.length;
+      for (var idx = 0; idx < totalFiles; idx++) {
+        if (state.cancelRequested) throw new Error('CANCELLED');
+        var file = state.batchFiles[idx];
+        var basePct = Math.round((idx / totalFiles) * 95);
+        var spanPct = Math.max(5, Math.round(95 / totalFiles));
+        updateProgress(basePct, 'Flattening file ' + (idx + 1) + ' of ' + totalFiles + ': ' + file.name);
+
+        var pdfJsDoc = null;
+        try {
+          var buf = await file.arrayBuffer();
+          var inBytes = new Uint8Array(buf);
+          pdfJsDoc = await window.pdfjsLib.getDocument({ data: inBytes.slice(0) }).promise;
+          var pageCount = pdfJsDoc.numPages;
+          var outBytes;
+
+          if (state.preset.mode === 'flatten') {
+            var fixedScale = state.preset.fixedScale || 2.08;
+            var fixedQuality = state.preset.fixedQuality || 0.86;
+            outBytes = await buildPdfPass(pdfJsDoc, pageCount, fixedScale, fixedQuality, grayscale, stripMetadata, basePct, spanPct);
+          } else {
+            var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.preset.targetBytes, grayscale, dpiMode);
+            outBytes = await buildPdfPass(pdfJsDoc, pageCount, params.scale, params.quality, grayscale, stripMetadata, basePct, spanPct);
+          }
+
+          var outName = useSanitizedName ? sanitizeFilename(file.name) : file.name.replace(/\.pdf$/i, '') + '_flattened.pdf';
+          var blobUrl = URL.createObjectURL(new Blob([outBytes], { type: 'application/pdf' }));
+          results.push({
+            originalName: file.name,
+            outputName: outName,
+            originalSize: inBytes.length,
+            outputSize: outBytes.length,
+            pageCount: pageCount,
+            url: blobUrl
+          });
+        } catch (fileErr) {
+          if (fileErr && fileErr.message === 'CANCELLED') throw fileErr;
+          skipped.push(file.name);
+        } finally {
+          if (pdfJsDoc) { try { pdfJsDoc.destroy(); } catch (e) {} }
+        }
+        await yieldToUi();
+      }
+
+      if (!results.length) {
+        showError('Could not flatten the selected PDFs. Password-locked or damaged files cannot be processed.');
+        hideProgress();
+        return;
+      }
+
+      state.batchResults = results;
+      var panel = $('dq-result-panel');
+      var headline = $('dq-result-headline');
+      var sub = $('dq-result-sub');
+      var dlBtn = $('dq-download-btn');
+      var previewToggle = $('dq-toggle-preview-btn');
+      var nameTag = $('dq-output-filename');
+
+      if (headline) headline.textContent = results.length + ' PDF' + (results.length === 1 ? '' : 's') + ' Flattened & Ready!';
+      if (sub) {
+        sub.textContent = skipped.length
+          ? ('Locked ' + results.length + ' file(s) offline. Skipped ' + skipped.length + ' locked/unreadable file(s).')
+          : 'All form fields and signatures are permanently locked offline. Save each file below or tap Download All.';
+      }
+      if (previewToggle) previewToggle.style.display = 'none';
+      if (nameTag) nameTag.textContent = results.length + ' flattened files ready on your device';
+
+      if (dlBtn) {
+        dlBtn.textContent = 'Download All ' + results.length + ' PDFs';
+        dlBtn.href = '#dq-batch-results';
+        dlBtn.removeAttribute('download');
+        dlBtn.onclick = function (e) {
+          e.preventDefault();
+          results.forEach(function (item, i) {
+            setTimeout(function () {
+              var a = document.createElement('a');
+              a.href = item.url;
+              a.download = item.outputName;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            }, i * 250);
+          });
+        };
+      }
+
+      var batchBox = $('dq-batch-results');
+      if (batchBox) batchBox.remove();
+      batchBox = document.createElement('div');
+      batchBox.id = 'dq-batch-results';
+      batchBox.className = 'dq-preflight';
+      batchBox.style.marginTop = '14px';
+      var listEl = document.createElement('ul');
+      listEl.className = 'dq-preflight-list';
+      results.forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'dq-check-item';
+        li.style.justifyContent = 'space-between';
+        li.style.alignItems = 'center';
+        var infoDiv = document.createElement('div');
+        var titleEl = document.createElement('div');
+        titleEl.className = 'dq-check-title';
+        titleEl.textContent = item.outputName;
+        var detailEl = document.createElement('div');
+        detailEl.className = 'dq-check-detail';
+        detailEl.textContent = item.pageCount + ' page(s) • ' + formatBytes(item.originalSize) + ' → ' + formatBytes(item.outputSize);
+        infoDiv.appendChild(titleEl);
+        infoDiv.appendChild(detailEl);
+        var aLink = document.createElement('a');
+        aLink.className = 'dq-btn dq-btn-secondary dq-btn-compact';
+        aLink.href = item.url;
+        aLink.download = item.outputName;
+        aLink.textContent = 'Download';
+        li.appendChild(infoDiv);
+        li.appendChild(aLink);
+        listEl.appendChild(li);
+      });
+      batchBox.appendChild(listEl);
+      if (panel) {
+        panel.appendChild(batchBox);
+        panel.classList.add('is-visible');
+      }
+      syncStickyBar();
+      hideProgress();
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      hideProgress();
+      if (err && err.message === 'CANCELLED') {
+        showError('Batch flattening cancelled. Your original files were not changed.');
+      } else {
+        showError('Something went wrong: ' + (err && err.message ? err.message : 'Please try again.'));
+      }
+    } finally {
+      state.isProcessing = false;
+      if ($('dq-cancel-btn')) $('dq-cancel-btn').style.display = 'none';
+      updatePrimaryButtonState();
+    }
+  }
+
   async function runProcess() {
+    if (state.batchFiles && state.batchFiles.length > 1) {
+      return runBatchFlatten();
+    }
     if (!state.file || !state.inputBytes || state.isProcessing || state.isEncrypted) return;
 
     state.isProcessing = true;
@@ -853,6 +1126,7 @@
     var grayscale = $('dq-opt-grayscale') ? $('dq-opt-grayscale').checked : false;
     var stripMetadata = $('dq-opt-metadata') ? $('dq-opt-metadata').checked : true;
     var useSanitizedName = $('dq-opt-sanitize') ? $('dq-opt-sanitize').checked : true;
+    var dpiMode = $('dq-opt-dpi') ? $('dq-opt-dpi').value : 'auto';
 
     var pdfJsDoc = null;
     try {
@@ -867,18 +1141,20 @@
         currentQuality = state.preset.fixedQuality || 0.86;
         outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 12, 84);
       } else {
-        var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.preset.targetBytes, grayscale);
+        var params = await calibrateWithSampling(pdfJsDoc, pageCount, state.preset.targetBytes, grayscale, dpiMode);
         currentScale = params.scale;
         currentQuality = params.quality;
         outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 28, 62);
 
         var attempts = 0;
+        var minQualityFloor = (dpiMode === '100' || state.preset.targetBytes <= 400000) ? 0.24 : 0.30;
+        var minScaleFloor = (dpiMode === '100' || state.preset.targetBytes <= 400000) ? 0.45 : 0.58;
         while (outputBytes.length > state.preset.targetBytes && attempts < 2) {
           if (state.cancelRequested) throw new Error('CANCELLED');
           attempts++;
           var ratio = (state.preset.targetBytes * 0.90) / outputBytes.length;
-          if (currentQuality > 0.36) currentQuality = Math.max(0.30, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
-          if (ratio < 0.78 || currentQuality <= 0.36) currentScale = Math.max(0.58, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
+          if (currentQuality > minQualityFloor + 0.04) currentQuality = Math.max(minQualityFloor, Math.round(currentQuality * Math.min(0.82, ratio) * 100) / 100);
+          if (ratio < 0.78 || currentQuality <= minQualityFloor + 0.04) currentScale = Math.max(minScaleFloor, Math.round(currentScale * Math.sqrt(Math.min(0.85, ratio)) * 100) / 100);
           updateProgress(91, 'Fine-tuning file size...');
           outputBytes = await buildPdfPass(pdfJsDoc, pageCount, currentScale, currentQuality, grayscale, stripMetadata, 91, 7);
         }
@@ -886,7 +1162,7 @@
 
       var guardTriggered = false;
       var finalBytes = outputBytes;
-      var needsStructuralRebuild = state.preset.forceRebuild || grayscale || state.formFieldCount > 0;
+      var needsStructuralRebuild = state.preset.forceRebuild || grayscale || state.formFieldCount > 0 || dpiMode === '100' || dpiMode === '150';
       if (outputBytes.length >= state.inputBytes.length && !needsStructuralRebuild) {
         guardTriggered = true;
         finalBytes = state.inputBytes;
@@ -1075,8 +1351,11 @@
       }
     }
 
+    dlBtn.onclick = null;
+    dlBtn.textContent = 'Download PDF';
     dlBtn.href = state.outputBlobUrl;
     dlBtn.download = info.filename;
+    if (previewToggle) previewToggle.style.display = '';
     if (nameTag) nameTag.textContent = info.filename;
 
     // Update Before & After size badges
@@ -1291,9 +1570,20 @@
 
     if (PRESET_DEFS[presetId]) {
       state.preset = PRESET_DEFS[presetId];
+      var dpiSel = $('dq-opt-dpi');
+      if (dpiSel) {
+        dpiSel.value = state.preset.defaultDpi || 'auto';
+      }
     }
 
-    if (state.file) renderFileStatus();
+    if (state.batchFiles && state.batchFiles.length > 1) {
+      var statsEl = $('dq-file-stats');
+      var bTotal = state.batchFiles.reduce(function (acc, f) { return acc + f.size; }, 0);
+      if (statsEl) statsEl.textContent = formatBytes(bTotal) + ' total → ' + state.preset.label;
+      syncStickyBar();
+    } else if (state.file) {
+      renderFileStatus();
+    }
   }
 
   function updateCustomTarget() {
@@ -1304,7 +1594,7 @@
     var unit = unitEl.value;
     if (isNaN(val) || val <= 0) return;
     var bytes = unit === 'KB' ? Math.round(val * 1000) : Math.round(val * 1000000);
-    bytes = Math.max(100000, bytes);
+    bytes = Math.max(50000, bytes);
     state.preset = {
       label: 'Custom under ' + val + ' ' + unit,
       portalHardBytes: bytes,
@@ -1319,6 +1609,7 @@
     revokeOutputResources();
     revokeOriginalDoc();
     state.file = null;
+    state.batchFiles = [];
     state.inputBytes = null;
     state.outputBytes = null;
     state.pageCount = 0;
@@ -1402,7 +1693,11 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
     });
     fileInput.addEventListener('change', function () {
-      if (fileInput.files && fileInput.files[0]) inspectFile(fileInput.files[0]);
+      if (fileInput.files && fileInput.files.length > 1 && state.toolId === 'flatten') {
+        inspectBatchFiles(fileInput.files);
+      } else if (fileInput.files && fileInput.files[0]) {
+        inspectFile(fileInput.files[0]);
+      }
     });
 
     ['dragenter', 'dragover'].forEach(function (evtName) {
@@ -1417,7 +1712,11 @@
     });
     dropzone.addEventListener('drop', function (e) {
       var files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files[0]) inspectFile(files[0]);
+      if (files && files.length > 1 && state.toolId === 'flatten') {
+        inspectBatchFiles(files);
+      } else if (files && files[0]) {
+        inspectFile(files[0]);
+      }
     });
 
     if ($('dq-xfa-confirm-checkbox')) {

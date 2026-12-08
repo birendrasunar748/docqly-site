@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=6.7">
-  <link rel="stylesheet" href="/assets/css/tool.css?v=6.7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=6.8">
+  <link rel="stylesheet" href="/assets/css/tool.css?v=6.8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,9 +48,9 @@
         "operatingSystem": "Any (Web Browser)",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
-          "100% On-Device Offline PDF Flattening (0 Bytes Uploaded)",
-          "No Adobe Acrobat or sign-up needed",
-          "Automatic Official IRCC XFA Form Warning",
+          "100% On-Device Offline PDF Flattening & Batch Flatten PDF Queue (0 Bytes Uploaded)",
+          "No Adobe Acrobat Reader / Acrobat Pro or sign-up needed",
+          "PDF XFA Flatten Detector & Official IRCC IMM Barcode Guard",
           "150 DPI Standard, 200 DPI High Quality, and Under 4MB / 2MB Presets",
           "Built-In Demo Form and 2x Zoom Preview"
         ]
@@ -120,6 +120,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. Flattening removes interactive layers so form answers become permanent page content. Compressing reduces file size. Flattening can change size either way, so use a size preset or a compressor when a portal enforces a strict limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I batch flatten multiple PDFs offline instead of using Adobe Acrobat Reader / Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select or drop multiple fillable PDFs at once to batch flatten every file locally in your browser. Free Adobe Acrobat Reader does not include a built-in flatten tool (only paid Acrobat Pro Preflight does), so Docqly gives you a free, zero-upload offline alternative."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PDF XFA flatten detection protect my government form?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Docqly checks every file for dynamic XFA layers before flattening. When you need a PDF XFA flatten copy for NVC CEAC or printing, you can confirm and lock the pages; for validated Canada IRCC IMM forms, Docqly warns you first so the 2D barcode stays intact."
             }
           }
         ]
@@ -215,9 +231,9 @@
                   <path d="M9 15l3-3 3 3"></path>
                 </svg>
               </div>
-              <div class="dq-dropzone-title">Drop your fillable PDF form here</div>
+              <div class="dq-dropzone-title">Drop one or multiple fillable PDFs here</div>
               <div class="dq-dropzone-actions">
-                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select PDF</button>
+                <button id="dq-select-file-btn" class="dq-btn dq-btn-primary dq-btn-lg" type="button">Select PDF(s)</button>
                 <button id="dq-sample-btn" class="dq-btn dq-btn-secondary dq-btn-lg" type="button">Try Demo File</button>
               </div>
               <div class="dq-privacy-line">
@@ -225,9 +241,9 @@
                   <rect x="3" y="11" width="18" height="11" rx="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>Files stay on your device &bull; Private</span>
+                <span>Files stay on your device &bull; Single or Batch Flatten</span>
               </div>
-              <input id="dq-file-input" class="dq-file-input" type="file" accept=".pdf,application/pdf" aria-label="Choose a PDF file from your device">
+              <input id="dq-file-input" class="dq-file-input" type="file" accept=".pdf,application/pdf" aria-label="Choose one or more PDF files from your device" multiple>
             </div>
 
             <div id="dq-error-box" class="dq-error-box" role="alert"></div>
@@ -491,6 +507,14 @@
                 <summary>Is flattening a PDF the same as compressing it?</summary>
                 <div class="dq-faq-body"><p>No. Flattening removes interactive layers so form answers become permanent page content. Compressing reduces file size. Flattening can change size either way, so use a size preset or a compressor when a portal enforces a strict limit.</p></div>
               </details>
+              <details class="dq-faq-item">
+                <summary>Can I batch flatten multiple PDFs offline instead of using Adobe Acrobat Reader / Pro?</summary>
+                <div class="dq-faq-body"><p>Yes. Select or drop multiple fillable PDFs at once to batch flatten every file locally in your browser. Free Adobe Acrobat Reader does not include a built-in flatten tool (only paid Acrobat Pro Preflight does), so Docqly gives you a free, zero-upload offline alternative.</p></div>
+              </details>
+              <details class="dq-faq-item">
+                <summary>How does PDF XFA flatten detection protect my government form?</summary>
+                <div class="dq-faq-body"><p>Docqly checks every file for dynamic XFA layers before flattening. When you need a PDF XFA flatten copy for NVC CEAC or printing, you can confirm and lock the pages; for validated Canada IRCC IMM forms, Docqly warns you first so the 2D barcode stays intact.</p></div>
+              </details>
             </div>
           </div>
 
@@ -525,6 +549,9 @@
               <li><strong>Inspect at 2× Zoom</strong> to confirm signatures, stamps, and barcodes stay crisp.</li>
               <li><strong>Download the flattened PDF</strong> and re-open to verify it opens in any reader without errors.</li>
             </ol>
+
+            <h3>Batch Flatten PDF, PDF XFA Flatten &amp; Free Acrobat Reader Alternative</h3>
+            <p>Many applicants search for how to <strong>acrobat reader flatten pdf</strong> forms only to discover that free Adobe Acrobat Reader locks the Preflight flatten tool behind a paid Adobe Acrobat Pro subscription. Docqly lets you flatten a single file or <strong>batch flatten PDF</strong> packets directly in your browser at 150 DPI or 200 DPI with zero uploads. It also includes built-in <strong>PDF XFA flatten</strong> detection so you can lock static copies cleanly while never accidentally breaking validated IRCC barcode forms.</p>
 
             <h3>Flatten vs. Print to PDF vs. Adobe Acrobat</h3>
             <div class="dq-table-wrap" style="margin-bottom: 1.5rem;">
@@ -660,14 +687,14 @@
       </div>
       <div class="dq-footer-bottom">
         <p><strong>Non-Affiliation Disclaimer:</strong> Docqly.com is an independent document preparation utility and is not affiliated with, endorsed by, or connected to Canada IRCC, USCIS, NVC, the U.S. Department of State, or any government agency.</p>
-        <p>&copy; 2026 Docqly.com. All PDFs are processed strictly on your device.</p>
+        <p>&copy; 2026 Docqly.com. All files are processed strictly on your device.</p>
       </div>
     </div>
   </footer>
 
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-  <script src="/assets/js/site.js?v=6.7" defer></script>
-  <script src="/assets/js/pdf-engine.js?v=6.7" defer></script>
+  <script src="/assets/js/site.js?v=6.8" defer></script>
+  <script src="/assets/js/pdf-engine.js?v=6.8" defer></script>
 </body>
 </html>

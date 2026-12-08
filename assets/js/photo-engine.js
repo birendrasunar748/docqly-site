@@ -25,6 +25,25 @@
       guideBottomPct: 0.78,
       suffix: 'US_DS160_600x600'
     },
+    'us-edv': {
+      id: 'us-edv',
+      label: 'US Green Card / EDV Lottery',
+      aspectW: 1,
+      aspectH: 1,
+      defaultW: 600,
+      defaultH: 600,
+      minW: 600,
+      minH: 600,
+      maxW: 1200,
+      maxH: 1200,
+      minBytes: 55000,
+      targetMaxBytes: 235000,
+      hardMaxBytes: 240000,
+      maxRatio20: true,
+      guideTopPct: 0.12,
+      guideBottomPct: 0.78,
+      suffix: 'US_EDV_Lottery_600x600'
+    },
     'ca-passport': {
       id: 'ca-passport',
       label: 'Canada Digital Passport',
@@ -83,6 +102,10 @@
     outputFilename: 'US_DS160_Photo.jpg',
     processing: false
   };
+
+  function isUsSquarePreset(p) {
+    return p && (p.id === 'us-ds160' || p.id === 'us-edv');
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -158,7 +181,7 @@
   function getTargetDimensions() {
     var p = state.preset;
     var dsSizeSel = $('dq-opt-ds160-px');
-    if (p.id === 'us-ds160' && dsSizeSel) {
+    if (isUsSquarePreset(p) && dsSizeSel) {
       var val = parseInt(dsSizeSel.value, 10) || 600;
       return { w: val, h: val };
     }
@@ -216,7 +239,7 @@
       var botY = Math.round(outH * p.guideBottomPct);
       var cx = outW / 2;
       var cy = (topY + botY) / 2;
-      var rx = outW * (p.id === 'us-ds160' ? 0.25 : 0.27);
+      var rx = outW * (isUsSquarePreset(p) ? 0.25 : 0.27);
       var ry = (botY - topY) / 2;
 
       ctx.strokeStyle = 'rgba(29, 78, 216, 0.72)';
@@ -281,7 +304,7 @@
       {
         ok: sizeOk,
         title: 'Portal File Size Rules',
-        detail: p.id === 'us-ds160'
+        detail: isUsSquarePreset(p)
           ? 'Input is ' + formatBytes(state.inputBytes) + ' — will auto-calibrate strictly under 235 KB (240 KB cap).'
           : (p.id === 'ca-passport'
             ? 'Input is ' + formatBytes(state.inputBytes) + ' — will calibrate cleanly within 200 KB to 5 MB (never under 200 KB).'
@@ -294,8 +317,8 @@
       },
       {
         ok: true,
-        title: p.id === 'us-ds160' ? 'DS-160 Compression Ratio Guard (≤ 20:1)' : 'Minimum Quality Floor Guard',
-        detail: p.id === 'us-ds160'
+        title: isUsSquarePreset(p) ? 'US Visa / EDV Compression Ratio Guard (≤ 20:1)' : 'Minimum Quality Floor Guard',
+        detail: isUsSquarePreset(p)
           ? 'Prevents over-compression below 55 KB so travel.state.gov never flags "Image is overly compressed".'
           : 'Preserves studio clarity without artificial filters or face alteration.'
       }
@@ -321,7 +344,7 @@
     });
 
     if ($('dq-file-stats')) {
-      var targetHint = p.id === 'us-ds160'
+      var targetHint = isUsSquarePreset(p)
         ? 'Exports ' + dims.w + '×' + dims.h + ' sRGB JPEG ≤ 235 KB'
         : (p.id === 'ca-passport'
           ? 'Exports ' + dims.w + '×' + dims.h + ' JPEG (200 KB – 5 MB)'
@@ -393,12 +416,12 @@
         }
       } else {
         // US DS-160 (<= 235 KB, stay above 20:1 ratio floor) or IRCC PR (<= 3.85 MB)
-        var dsMinFloor = p.id === 'us-ds160' ? Math.ceil((outW * outH * 3) / 20) + 1500 : p.minBytes;
+        var dsMinFloor = isUsSquarePreset(p) ? Math.ceil((outW * outH * 3) / 20) + 1500 : p.minBytes;
         var testHigh = await canvasToBlob(workCanvas, 0.94);
         if (testHigh && testHigh.size <= p.targetMaxBytes) {
           bestBlob = testHigh;
-          // If US DS-160 portrait is very smooth and falls below 20:1 ratio floor, bump JPEG quality cleanly
-          if (p.id === 'us-ds160' && bestBlob.size < dsMinFloor) {
+          // If US DS-160 / EDV portrait is very smooth and falls below 20:1 ratio floor, bump JPEG quality cleanly
+          if (isUsSquarePreset(p) && bestBlob.size < dsMinFloor) {
             var qSteps = [0.97, 0.99, 1.0];
             for (var qi = 0; qi < qSteps.length; qi++) {
               var qCand = await canvasToBlob(workCanvas, qSteps[qi]);
@@ -424,7 +447,7 @@
         }
 
         // DS-160 1200x1200 fallback: if still > 235 KB, step down to 600x600 cleanly
-        if (p.id === 'us-ds160' && bestBlob && bestBlob.size > p.targetMaxBytes && outW > 600) {
+        if (isUsSquarePreset(p) && bestBlob && bestBlob.size > p.targetMaxBytes && outW > 600) {
           outW = 600;
           outH = 600;
           renderToCanvas(workCanvas, outW, outH, false);
@@ -495,7 +518,7 @@
     }
 
     if (sub) {
-      if (p.id === 'us-ds160') {
+      if (isUsSquarePreset(p)) {
         sub.textContent = 'Square sRGB JPEG · Compression ratio ' + compRatio + ':1 (limit ≤ 20:1) · Safely under 240 KB.';
       } else if (p.id === 'ca-passport') {
         sub.textContent = aboveMin
@@ -754,7 +777,7 @@
     });
 
     var dsRow = $('dq-ds160-size-row');
-    if (dsRow) dsRow.style.display = presetId === 'us-ds160' ? 'flex' : 'none';
+    if (dsRow) dsRow.style.display = isUsSquarePreset(state.preset) ? 'flex' : 'none';
 
     if (state.img) {
       revokeOutput();
