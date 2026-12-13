@@ -126,6 +126,15 @@ a:hover {
   text-decoration: underline;
 }
 
+/* WCAG 1.4.1 — inline links in prose must not rely on colour alone */
+main p a,
+main li a,
+main dd a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
 :focus-visible {
   outline: 2px solid var(--dq-primary);
   outline-offset: 2px;
