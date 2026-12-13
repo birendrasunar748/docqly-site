@@ -11,7 +11,7 @@ Read [`PROJECT_MEMORY.md`](./PROJECT_MEMORY.md) first for the full page inventor
 - **Zero Server Uploads (100% Client-Side):** Every PDF and digital photo utility must run strictly in local browser memory (`pdf.js`, `pdf-lib`, HTML5 Canvas) with `0 bytes` uploaded and full Airplane Mode compatibility.
 - **Zero Breaking Changes:** Never alter existing live URLs, existing JS IDs (`dq-*`), `data-preset` / `data-tool` attributes, or CSS hook classes used by scripts.
 - **Header Rule:** Tools appear first in `<nav class="dq-nav">`, and **`Guides` (`/guides/`) MUST ALWAYS be the far-right (last) link** on every HTML page.
-- **Cache Busting:** Whenever editing `/assets/css/*` or `/assets/js/*`, bump the `?v=X.Y` query string across **all** HTML pages (currently `?v=6.7`).
+- **Cache Busting:** Whenever editing `/assets/css/*` or `/assets/js/*`, bump the `?v=X.Y` query string across **all** HTML pages (currently `?v=6.9`).
 - **Privacy:** Keep `.agents/` listed in `.gitignore` and never commit private local skills or scratch scripts.
 
 ## 3. Repository Structure (27 Indexable Pages + `404.html` = 28 HTML Files)
