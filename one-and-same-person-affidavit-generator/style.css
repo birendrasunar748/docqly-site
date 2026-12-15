@@ -878,6 +878,58 @@
   font-size: 0.9rem;
 }
 
+.aff-walkthrough {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aff-walkthrough li {
+  background: #F8FAFC;
+  border: 1px solid var(--dq-border);
+  border-left: 3px solid var(--dq-primary);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.aff-walkthrough strong {
+  color: var(--dq-ink);
+}
+
+.aff-checklist-box {
+  background: var(--dq-ok-soft);
+  border: 1px solid var(--dq-ok-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 22px 0 28px;
+}
+
+.aff-checklist-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  color: #065F46;
+}
+
+.aff-checklist-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.aff-checklist-box li {
+  color: #064E3B;
+  margin-bottom: 6px;
+  font-size: 0.93rem;
+}
+
+.aff-checklist-box li:last-child {
+  margin-bottom: 0;
+}
+
 .aff-jurisdiction-grid {
   display: grid;
   grid-template-columns: 1fr;
