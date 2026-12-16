@@ -500,10 +500,13 @@
     model.rows.forEach(r => drawRow([r.label, r.title, r.detail], false));
     y += 14;
 
-    // Closing & Signature
+    // Closing & Signature (keep closing paragraph together with signature block)
+    doc.setFont('times', 'normal');
+    doc.setFontSize(bodySize);
+    const closingLines = doc.splitTextToSize(model.portal.closingLine, contentWidth);
+    checkBreak(closingLines.length * (bodySize * 1.38) + 95);
     writeBlock(model.portal.closingLine, 'normal', bodySize, 16);
 
-    checkBreak(84);
     writeBlock('Respectfully submitted,', 'normal', bodySize, 34);
     doc.setLineWidth(0.75);
     doc.line(margin, y, margin + 210, y);

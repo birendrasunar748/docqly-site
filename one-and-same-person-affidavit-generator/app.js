@@ -209,7 +209,7 @@
     } else if (state.jurisdiction === 'india') {
       intro = `I, ${name}${parentClause}, born on ${dob}, a citizen of ${nationality}, presently residing at ${address}, do hereby solemnly affirm and declare on oath as under:`;
     } else {
-      intro = `I, ${name}${parentClause}, of legal age, ${nationality} citizen, born on ${dob}, and currently residing at ${address}, after having been duly sworn to in accordance with law, do hereby depose and state:`;
+      intro = `I, ${name}${parentClause}, of legal age, citizen of ${nationality}, born on ${dob}, and currently residing at ${address}, after having been duly sworn to in accordance with law, do hereby depose and state:`;
     }
 
     // Numbered legal paragraphs
@@ -736,8 +736,11 @@
 
     // 9. Optional Notary Public / Commissioner of Oaths Jurat & Seal Block
     if (model.includeNotary) {
-      const leadLines = doc.splitTextToSize(model.jur.notaryLead, contentWidth - 24);
-      const extraLines = doc.splitTextToSize(model.jur.notaryExtra, contentWidth - 138);
+      doc.setFont('times', 'normal');
+      doc.setFontSize(10.5);
+      const leadLines = doc.splitTextToSize(model.jur.notaryLead, contentWidth - 28);
+      doc.setFontSize(9.5);
+      const extraLines = doc.splitTextToSize(model.jur.notaryExtra, contentWidth - 144);
       const boxHeight = 32 + leadLines.length * 14 + 54 + extraLines.length * 13 + 16;
 
       ensureSpace(boxHeight + 10);
@@ -877,7 +880,7 @@
     state.relationType = 'S/o';
     state.parentName = 'Suresh Prasad Sharma';
     state.dob = '1992-05-14';
-    state.nationality = 'Indian';
+    state.nationality = 'India';
     state.street = '412 Maple Ridge Drive';
     state.city = 'Austin';
     state.region = 'Texas';
