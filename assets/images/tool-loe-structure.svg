@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Immigration Letter of Explanation (LOE) structure</title>
+  <desc id="dsc">Four-part officer-ready structure for IRCC, USCIS, UKVI, and Australia ImmiAccount Letters of Explanation.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4ED8"/></marker>
+  </defs>
+  <rect width="1200" height="675" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="1168" height="643" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="44" width="34" height="34" rx="9" fill="#1D4ED8"/>
+  <rect x="57" y="52" width="16" height="20" rx="3" fill="#FFFFFF"/>
+  <rect x="61" y="57" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <rect x="61" y="62" width="8" height="2" rx="1" fill="#1D4ED8"/>
+  <text x="94" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Docqly</text>
+  <rect x="924" y="42" width="228" height="34" rx="17" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <circle cx="946" cy="59" r="4" fill="#047857"/>
+  <text x="960" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#047857">0 bytes uploaded &#183; works offline</text>
+  <text x="48" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#0F172A">Officer-Ready Letter of Explanation (LOE) Structure</text>
+  <text x="48" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">Built for IRCC GCKey, USCIS, UKVI, and Australia ImmiAccount review officers.</text>
+  <line x1="48" y1="174" x2="1152" y2="174" stroke="#E2E8F0"/>
+  <line x1="48" y1="604" x2="1152" y2="604" stroke="#E2E8F0"/>
+  <text x="48" y="634" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">docqly.com &#183; 7 pre-built visa &amp; RFE scenarios</text>
+  <text x="1152" y="634" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#64748B">Updated 18 December 2026</text>
+
+  <rect x="48" y="232" width="256" height="232" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="48" y="232" width="256" height="5" rx="2.5" fill="#1D4ED8"/>
+  <circle cx="78" cy="268" r="14" fill="#1D4ED8"/>
+  <text x="78" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="100" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Portal &amp; Reference</text>
+  <text x="68" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Include UCI, Application No.,</text>
+  <text x="68" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">or USCIS Receipt ID at top</text>
+  <text x="68" y="440" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1D4ED8">IRCC / USCIS / UKVI</text>
+
+  <line x1="308" y1="348" x2="326" y2="348" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="330" y="232" width="256" height="232" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="330" y="232" width="256" height="5" rx="2.5" fill="#1D4ED8"/>
+  <circle cx="360" cy="268" r="14" fill="#1D4ED8"/>
+  <text x="360" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="382" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Factual Context</text>
+  <text x="350" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Explain gaps, refusals, or</text>
+  <text x="350" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">large deposits with dates</text>
+  <text x="350" y="440" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1D4ED8">7 Scenario Templates</text>
+
+  <line x1="590" y1="348" x2="608" y2="348" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="612" y="232" width="256" height="232" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="612" y="232" width="256" height="5" rx="2.5" fill="#1D4ED8"/>
+  <circle cx="642" cy="268" r="14" fill="#1D4ED8"/>
+  <text x="642" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="664" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Index Exhibits</text>
+  <text x="632" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Map Exhibit A, B, C to exact</text>
+  <text x="632" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">supporting PDF evidence</text>
+  <text x="632" y="440" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1D4ED8">Exhibit A / B / C</text>
+
+  <line x1="872" y1="348" x2="890" y2="348" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="894" y="232" width="258" height="232" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="894" y="232" width="258" height="5" rx="2.5" fill="#1D4ED8"/>
+  <circle cx="924" cy="268" r="14" fill="#1D4ED8"/>
+  <text x="924" y="273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="946" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#0F172A">Merge Under Limit</text>
+  <text x="914" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">Download clean LOE PDF and</text>
+  <text x="914" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#475569">merge with Exhibits &lt;4 MB</text>
+  <text x="914" y="440" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1D4ED8">Portal-ready PDF</text>
+
+  <rect x="48" y="544" width="1104" height="48" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <rect x="48" y="544" width="5" height="48" rx="2.5" fill="#047857"/>
+  <text x="72" y="573" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#047857">Lead with exact dates and indexed Exhibits — immigration officers review hundreds of files and value concise clarity.</text>
+</svg>

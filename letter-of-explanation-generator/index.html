@@ -49,6 +49,7 @@
         "@type": "WebApplication",
         "name": "Docqly Immigration Letter of Explanation (LOE) Generator",
         "url": "https://docqly.com/letter-of-explanation-generator/",
+        "image": "https://docqly.com/assets/images/tool-loe-structure.svg",
         "description": "Free 100% client-side Immigration Letter of Explanation (LOE) PDF generator with portal presets for Canada IRCC, USCIS, UKVI, and Australia ImmiAccount.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any (Web Browser)",
@@ -63,6 +64,17 @@
           "7 Ready-to-Edit LOE Scenario Templates (Employment Gap, Missing Reference Letter, Proof of Funds, Previous Refusal, and more)",
           "Dynamic Supporting Exhibits / Attached Documents Table",
           "US Letter and A4 Formats with 1-Inch Formal Margins and Multi-Page PDF Download"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Create an Immigration Letter of Explanation (LOE) PDF Offline",
+        "totalTime": "PT4M",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Pick Portal Preset and Paper Size", "text": "Select Canada IRCC, USCIS, UKVI, or Australia ImmiAccount to set the recipient header, reference ID field, and US Letter or A4 size." },
+          { "@type": "HowToStep", "position": 2, "name": "Enter Applicant and Reference Details", "text": "Type your legal name, contact details, and your UCI, USCIS receipt number, GWF, or TRN." },
+          { "@type": "HowToStep", "position": 3, "name": "Choose Scenario and Index Supporting Exhibits", "text": "Pick a template such as Employment Gap, Proof of Funds, or Previous Refusal, customize the dates, and list Exhibit A, B, and C." },
+          { "@type": "HowToStep", "position": 4, "name": "Download PDF and Merge Into One Packet", "text": "Preview your formatted letter, download the PDF locally in browser memory, and merge it with your supporting exhibits." }
         ]
       },
       {
@@ -380,6 +392,11 @@
           <h2>How to Use the Immigration Letter of Explanation (LOE) Generator (Step-by-Step)</h2>
           <p>Immigration officers review applications under tight time limits. When your file contains an employment gap, an unavailable employer reference letter, a recent lump-sum deposit, or a prior visa refusal, a clear <strong>Letter of Explanation (LOE)</strong> helps the officer understand the facts immediately instead of issuing a procedural fairness letter or Request for Evidence (RFE). Follow these five steps to build a clean, formal <strong>letter of explanation PDF</strong> offline in minutes:</p>
 
+          <figure class="dq-figure">
+            <img src="/assets/images/tool-loe-structure.svg" alt="Immigration Letter of Explanation 4-part structure: portal reference ID, factual timeline, indexed exhibits, and merge under portal limit" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Officer-ready LOE structure connecting your UCI or receipt number, factual timeline, and indexed Exhibits.</figcaption>
+          </figure>
+
           <ol class="loe-walkthrough">
             <li>
               <strong>Step 1 — Pick Your Immigration Portal &amp; Paper Size:</strong>
@@ -412,6 +429,11 @@
               <li><strong>Verify portal upload caps:</strong> Keep your final merged PDF comfortably below the portal's megabyte limit before clicking submit.</li>
             </ul>
           </div>
+
+          <figure class="dq-figure">
+            <img src="/assets/images/docqly-zero-upload-architecture.webp" alt="Docqly 100% client-side zero-upload architecture: personal immigration history and financial details stay on your device" width="1200" height="675" loading="lazy" decoding="async">
+            <figcaption>Client-side processing ensures your sensitive visa refusal or financial details are never sent to a server.</figcaption>
+          </figure>
 
           <h2>Portal Formatting Rules (Canada IRCC, USCIS, UKVI &amp; ImmiAccount)</h2>
           <p>Each immigration authority has distinct upload slots and file-size rules. Formatting your <strong>immigration letter of explanation template</strong> to match the portal avoids technical rejections:</p>
