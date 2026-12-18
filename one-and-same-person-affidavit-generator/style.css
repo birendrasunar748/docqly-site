@@ -225,7 +225,7 @@
 /* Two-Column Workspace */
 .aff-workspace {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   align-items: start;
 }
@@ -244,6 +244,8 @@
   border-radius: var(--dq-radius-lg);
   box-shadow: var(--dq-shadow-sm);
   padding: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 640px) {
@@ -363,7 +365,7 @@
 
 .aff-parent-row {
   display: grid;
-  grid-template-columns: 112px 1fr;
+  grid-template-columns: 112px minmax(0, 1fr);
   gap: 8px;
 }
 
