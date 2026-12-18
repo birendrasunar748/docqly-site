@@ -6,7 +6,7 @@
 
 ---
 
-## Live Client-Side Tools (8 Zero-Upload Utilities)
+## Live Client-Side Tools (11 Zero-Upload Utilities)
 
 | Tool | Live URL | Key Capabilities |
 | :--- | :--- | :--- |
@@ -18,6 +18,9 @@
 | **T6 — Visa & Passport Photo Maker** | [docqly.com/visa-passport-photo-maker/](https://docqly.com/visa-passport-photo-maker/) | US Visa DS-160 & US Green Card / EDV Lottery (`600×600 px, ≤ 240 KB`), Canada Passport (`5:7, 200 KB–5 MB`), IRCC PR Portal |
 | **T7 — Exact-KB Image Compressor** | [docqly.com/compress-image-exact-kb/](https://docqly.com/compress-image-exact-kb/) | Hit exact `20 KB`, `50 KB`, `100 KB`, `200 KB`, or `240 KB` image caps offline |
 | **T8 — Offline PDF Metadata Remover** | [docqly.com/remove-pdf-metadata-offline/](https://docqly.com/remove-pdf-metadata-offline/) | Strip hidden author tags, software info, and XMP metadata privately on-device |
+| **T9 — One & Same Person Affidavit Generator** | [docqly.com/one-and-same-person-affidavit-generator/](https://docqly.com/one-and-same-person-affidavit-generator/) | Format & download multi-page Name Discrepancy Affidavit PDFs for USCIS (`28 U.S.C. § 1746`), Canada IRCC, India, and Philippines |
+| **T10 — Immigration Letter of Explanation (LOE) Generator** | [docqly.com/letter-of-explanation-generator/](https://docqly.com/letter-of-explanation-generator/) | Draft formal IRCC, USCIS, UKVI, and Australia ImmiAccount LOE PDFs with 7 scenario templates & dynamic Supporting Exhibits table |
+| **T11 — Visa Invitation & Sponsorship Letter Generator** | [docqly.com/visa-invitation-letter-generator/](https://docqly.com/visa-invitation-letter-generator/) | Generate Canada Visitor & Super Visa (LICO table), UK, Schengen, US B1/B2, and Australia Subclass 600 invitation PDFs offline |
 
 ---
 
