@@ -59,7 +59,7 @@
         },
         "featureList": [
           "100% Client-Side Browser Processing (Zero Server Uploads)",
-          "5 Ready Presets: Employer / HR Letter, Student / University NOC, Parents / Minor Travel NOC, Spouse Travel NOC, and Landlord Accommodation NOC",
+          "6 Ready Presets: Employer / HR Letter, Student / University NOC, Self-Employed / Business Owner Declaration, Parents / Minor Travel NOC, Spouse Travel NOC, and Landlord Accommodation NOC",
           "Pre-Printed Company Letterhead Mode (1.8-inch blank top margin) vs Clean Digital Header",
           "Automatic Leave Duration Calculator and Return-to-Work Date Consistency Check",
           "One-Click HR Request Email Generator to ask your employer for an NOC",
@@ -208,6 +208,7 @@
               <select id="noc-preset" class="noc-select">
                 <option value="employer">Employer / HR Letter for Visa (Schengen, UK, Canada, US)</option>
                 <option value="student">Student / University NOC (School Leave &amp; Enrollment)</option>
+                <option value="selfemployed">Self-Employed / Business Owner NOC &amp; Self-Declaration</option>
                 <option value="parents">Parents / Minor Child Travel Consent NOC</option>
                 <option value="spouse">Spouse / Family Member Travel NOC</option>
                 <option value="landlord">Landlord Accommodation NOC (UK / Schengen / Canada)</option>
@@ -363,6 +364,30 @@
                   <div class="noc-field">
                     <label for="stu-enroll-date">Enrollment Date</label>
                     <input id="stu-enroll-date" class="noc-input" type="date">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Self-Employed / Business Owner-specific fields -->
+              <div id="group-selfemployed" class="noc-row-gap is-hidden">
+                <div class="noc-grid-2">
+                  <div class="noc-field">
+                    <label for="se-role">Your Role / Ownership Title</label>
+                    <input id="se-role" class="noc-input" type="text" placeholder="e.g., Founder &amp; Sole Proprietor / Managing Director">
+                  </div>
+                  <div class="noc-field">
+                    <label for="se-business-type">Business Entity &amp; Nature</label>
+                    <input id="se-business-type" class="noc-input" type="text" placeholder="e.g., Registered IT Consulting Firm (Sole Proprietorship)">
+                  </div>
+                </div>
+                <div class="noc-grid-2 noc-row-gap">
+                  <div class="noc-field">
+                    <label for="se-reg-no">Business Registration / Tax ID <span class="noc-opt">(Optional)</span></label>
+                    <input id="se-reg-no" class="noc-input" type="text" placeholder="e.g., Reg. No. U72900KA2021PTC">
+                  </div>
+                  <div class="noc-field">
+                    <label for="se-est-year">Year Established</label>
+                    <input id="se-est-year" class="noc-input" type="text" placeholder="e.g., 2021">
                   </div>
                 </div>
               </div>
@@ -628,6 +653,23 @@
             </table>
           </div>
 
+          <h2>Self-Employed &amp; Retired Applicants: What to Submit Instead of an Employer NOC</h2>
+          <p>Not every visa applicant works for an employer with an HR department. Consulates still expect proof of ties and continuity, so adjust your letter to match your real status:</p>
+          <ul>
+            <li><strong>Self-Employed &amp; Business Owners:</strong> Select the <strong>Self-Employed / Business Owner</strong> preset above to generate a formal Self-Declaration NOC on your company letterhead. Include your registration number, year established, how operations will run during your absence, and your exact return date—then bundle it with business tax returns and bank statements using our <a href="/merge-pdf-under-4mb/">offline PDF merger under 4 MB</a>.</li>
+            <li><strong>Retired Applicants:</strong> Retirees do not need an employer NOC. Instead, submit pension statements, retirement orders, and a concise <a href="/letter-of-explanation-generator/">Letter of Explanation (LOE)</a> confirming retirement status, savings, and family/property ties at home. If visiting children abroad, pair it with a signed <a href="/visa-invitation-letter-generator/">Visa Invitation &amp; Sponsorship Letter</a>.</li>
+          </ul>
+
+          <h2>5 Common HR Letter &amp; NOC Mistakes That Trigger Visa Refusals</h2>
+          <p>In Schengen, UK, and Canada visitor applications, a weak or inconsistent HR letter is one of the fastest ways to trigger a refusal under <em>&ldquo;intention to leave before visa expiry was not established&rdquo;</em>:</p>
+          <ul>
+            <li><strong>Vague Leave Dates:</strong> Writing &ldquo;two weeks of vacation in February&rdquo; instead of exact calendar dates causes officers to question whether your leave actually covers your flight itinerary.</li>
+            <li><strong>Salary Mismatch With Bank Statements:</strong> If your HR letter states one salary figure while your monthly bank payroll credits show a significantly different amount, officers flag financial inconsistency.</li>
+            <li><strong>Unreachable HR Contact Number:</strong> Embassies regularly spot-check employer letters by phone or email. Always list an active corporate landline/HR email rather than a personal Gmail address.</li>
+            <li><strong>Missing Company Stamp or Letterhead:</strong> Plain-paper HR letters without letterhead, wet ink signature, or company seal look informal. Use <strong>Pre-Printed Paper</strong> mode above so HR can print directly on official stationery.</li>
+            <li><strong>Oversized or Blurry Scans on Online Portals:</strong> Scanning a signed HR letter at 300+ DPI creates bloated files that fail upload limits; keep scans crisp at 150–200 DPI and shrink them locally with our <a href="/ircc-pdf-compressor-4mb/">IRCC / Portal PDF Compressor</a>.</li>
+          </ul>
+
           <h2>Pre-Submission NOC Verification Checklist</h2>
           <p>Before submitting your No Objection Certificate at VFS Global, TLScontact, or uploading it to IRCC/UKVI, run through these six quick checks:</p>
           <div class="noc-checklist">
@@ -781,6 +823,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <script src="/assets/js/site.js?v=6.9" defer></script>
-  <script src="./app.js?v=1.0" defer></script>
+  <script src="./app.js?v=1.1" defer></script>
 </body>
 </html>

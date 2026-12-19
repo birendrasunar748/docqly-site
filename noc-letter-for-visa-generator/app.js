@@ -67,6 +67,32 @@
       stamp: true,
       notary: false
     },
+    selfemployed: {
+      issuerName: 'Apex Digital Consulting LLC',
+      issuerAddress: 'Suite 302, Business Bay Tower, Dubai, United Arab Emirates',
+      issuerPhone: '+971 4 555 0148',
+      issuerEmail: 'contact@apexdigital.example',
+      embassyName: 'The Visa Officer, Embassy of Italy',
+      embassyCity: 'Abu Dhabi, UAE',
+      applicantName: 'Karan Malhotra',
+      applicantPassport: 'N6194820',
+      seRole: 'Founder & Managing Director',
+      seBusinessType: 'Registered Digital Marketing & IT Consulting Company',
+      seRegNo: 'Trade License No. 984210',
+      seEstYear: '2021',
+      destCountry: 'Italy and Switzerland (Schengen Area)',
+      visaPurpose: 'tourism and leisure',
+      leaveStart: '2027-03-10',
+      leaveEnd: '2027-03-22',
+      returnDate: '2027-03-23',
+      fundingMode: 'self',
+      homeCountry: 'United Arab Emirates',
+      extraNote: 'During my absence, day-to-day client operations will be overseen by my Operations Manager while I remain reachable as needed.',
+      signName: 'Karan Malhotra',
+      signTitle: 'Founder & Managing Director',
+      stamp: true,
+      notary: false
+    },
     parents: {
       issuerName: 'Rajesh Sharma',
       issuerAddress: '24 Lotus Residency, Kathmandu 44600, Nepal',
@@ -206,6 +232,10 @@
       stuSemester: val('stu-semester', '[Current Year / Semester]'),
       stuId: val('stu-id', '[Student ID]'),
       stuEnrollDate: formatDate($('stu-enroll-date') ? $('stu-enroll-date').value : ''),
+      seRole: val('se-role', '[Founder / Proprietor / Director]'),
+      seBusinessType: val('se-business-type', '[Registered Business / Sole Proprietorship]'),
+      seRegNo: $('se-reg-no') ? $('se-reg-no').value.trim() : '',
+      seEstYear: val('se-est-year', '[Year Established]'),
       parChildDob: formatDate($('par-child-dob') ? $('par-child-dob').value : ''),
       parRelation: val('par-relation', 'Father'),
       parIdNo: val('par-id-no', '[Parent Passport / ID No.]'),
@@ -293,6 +323,24 @@
       paragraphs.push(
         `Please contact the Office of the Registrar at ${d.issuerPhone} or ${d.issuerEmail} if your consulate requires any confirmation of enrollment.`
       );
+    } else if (d.preset === 'selfemployed') {
+      subject = `Subject: Self-Employed Business Owner Declaration & Travel NOC — ${d.applicantName} (Passport No: ${d.applicantPassport})`;
+      const regText = d.seRegNo ? ` (${d.seRegNo})` : '';
+      paragraphs.push(
+        `I, ${d.applicantName}, holder of Passport Number ${d.applicantPassport}, am the ${d.seRole} of ${d.issuerName}, a ${d.seBusinessType}${regText} operating in ${d.homeCountry} since ${d.seEstYear}.`
+      );
+      paragraphs.push(
+        `I am submitting this declaration in support of my visa application to travel to ${d.destCountry} for ${d.visaPurpose} from ${d.leaveStart} to ${d.leaveEnd}${durationText}. Because I own and operate the business, I confirm that my business operations are arranged for my temporary absence and that I will return to ${d.homeCountry} to resume on-site management on ${d.returnDate}.`
+      );
+      bullets = [
+        `Business Entity: ${d.issuerName}${regText}, established ${d.seEstYear}.`,
+        `Planned Travel Window: ${d.leaveStart} to ${d.leaveEnd}${durationText}, resuming full office duties on ${d.returnDate}.`,
+        `Financial Means: ${buildFundingSentence(d)} Business registration records, tax returns, and bank statements are enclosed.`
+      ];
+      if (d.extraNote) paragraphs.push(d.extraNote);
+      paragraphs.push(
+        `Should the Embassy or Consulate require any verification of my business ownership or financial records, please contact my office at ${d.issuerPhone} or ${d.issuerEmail}.`
+      );
     } else if (d.preset === 'parents') {
       subject = `Subject: Parental No Objection Certificate (Travel Consent Letter) for Minor — ${d.applicantName} (Passport No: ${d.applicantPassport})`;
       paragraphs.push(
@@ -353,7 +401,7 @@
   }
 
   function updatePresetVisibility() {
-    const groups = ['employer', 'student', 'parents', 'spouse', 'landlord'];
+    const groups = ['employer', 'student', 'selfemployed', 'parents', 'spouse', 'landlord'];
     groups.forEach((g) => {
       const el = $(`group-${g}`);
       if (el) el.classList.toggle('is-hidden', g !== state.preset);
@@ -385,6 +433,15 @@
       lblLeaveStart.textContent = 'Approved Break Start';
       lblLeaveEnd.textContent = 'Approved Break End';
       lblReturn.textContent = 'Return-to-Class Date';
+      fieldReturn.classList.remove('is-hidden');
+    } else if (state.preset === 'selfemployed') {
+      sec1.textContent = 'Business / Company & Embassy Details';
+      sec2.textContent = 'Owner & Business Registration Details';
+      lblIssuer.textContent = 'Business / Company Name';
+      lblAddr.textContent = 'Business Office Address';
+      lblLeaveStart.textContent = 'Travel Start Date';
+      lblLeaveEnd.textContent = 'Travel End Date';
+      lblReturn.textContent = 'Return-to-Business Date';
       fieldReturn.classList.remove('is-hidden');
     } else if (state.preset === 'parents') {
       sec1.textContent = 'Authorizing Parent & Embassy Details';
@@ -848,6 +905,10 @@
       'stu-semester': s.stuSemester || '',
       'stu-id': s.stuId || '',
       'stu-enroll-date': s.stuEnrollDate || '',
+      'se-role': s.seRole || '',
+      'se-business-type': s.seBusinessType || '',
+      'se-reg-no': s.seRegNo || '',
+      'se-est-year': s.seEstYear || '',
       'par-child-dob': s.parChildDob || '',
       'par-relation': s.parRelation || 'Father',
       'par-id-no': s.parIdNo || '',
@@ -885,7 +946,7 @@
       el.value = '';
     });
     if ($('issue-date')) $('issue-date').value = todayISO();
-    if ($('toggle-stamp')) $('toggle-stamp').checked = state.preset === 'employer' || state.preset === 'student';
+    if ($('toggle-stamp')) $('toggle-stamp').checked = state.preset === 'employer' || state.preset === 'student' || state.preset === 'selfemployed';
     if ($('toggle-notary')) $('toggle-notary').checked = state.preset === 'parents';
     renderPreview();
   }
@@ -919,7 +980,7 @@
       presetSel.addEventListener('change', () => {
         state.preset = presetSel.value;
         updatePresetVisibility();
-        if ($('toggle-stamp')) $('toggle-stamp').checked = state.preset === 'employer' || state.preset === 'student';
+        if ($('toggle-stamp')) $('toggle-stamp').checked = state.preset === 'employer' || state.preset === 'student' || state.preset === 'selfemployed';
         if ($('toggle-notary')) $('toggle-notary').checked = state.preset === 'parents';
         renderPreview();
       });
